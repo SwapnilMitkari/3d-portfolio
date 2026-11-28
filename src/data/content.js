@@ -5,6 +5,9 @@ export const profile = {
   lastName: "Mitkari",
   name: "Swapnil Mitkari",
   role: "Product Manager",
+  // The chip above the hero headline: the non-standard path, on purpose.
+  origin: "Tier-2 engg · Alt MBA · 6 yrs shipping",
+  originNote: "Not the usual PM path. That's the point.",
   email: "swapnil.mitkari2027@mastersunion.org",
   phone: "+91 8329924760",
   linkedin: "https://www.linkedin.com/in/swapnil-mitkari-4ab337171",

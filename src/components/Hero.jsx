@@ -51,10 +51,13 @@ const Hero = () => {
 
       <div className="relative mx-auto grid max-w-6xl gap-14 px-6 pb-10 pt-16 sm:px-10 md:grid-cols-[1.35fr_1fr] md:items-center md:pt-24">
         <div>
-          <span className="inline-flex animate-fade-up items-center gap-2 rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs">
-            <span className="h-3 w-3 rounded-sm bg-accent" />
-            {profile.role}
-          </span>
+          <div className="flex animate-fade-up flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="inline-flex items-center gap-2 rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs">
+              <span className="h-3 w-3 rounded-sm bg-accent" />
+              {profile.origin}
+            </span>
+            <span className="font-serif text-lg italic text-accent">{profile.originNote}</span>
+          </div>
 
           <h1 className="mt-4 animate-fade-up text-5xl font-semibold leading-[1.02] tracking-tight [animation-delay:100ms] sm:text-7xl">
             <span className="border-b-2 border-dotted border-accent/50 pb-1">{profile.firstName}</span>{" "}
