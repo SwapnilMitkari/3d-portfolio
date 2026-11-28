@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
+import SectionTitle from "./SectionTitle";
 
 import Alert from "./Alert";
 import useAlert from "../hooks/useAlert";
@@ -53,7 +54,7 @@ const Contact = () => {
     <section id="contact" className="section border-t border-line text-center">
       {alert.show && <Alert {...alert} />}
 
-      <h2 className="heading">Let's Connect</h2>
+      <SectionTitle lead="Let's" accent="connect" />
       <p className="mt-4 text-lg text-muted">Feel free to reach out for collaborations or just a friendly hello 😃</p>
       <a href={`mailto:${profile.email}`} className="mt-4 inline-block text-lg font-medium text-accent hover:underline">
         {profile.email}

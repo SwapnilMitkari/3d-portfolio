@@ -70,7 +70,7 @@ h1, h2, h3 {
 }
 
 .viz-line {
-  stroke: #2563eb;
+  stroke: #ff2b3a;
   stroke-width: 3;
   stroke-linecap: round;
   stroke-dasharray: 100;
@@ -117,12 +117,12 @@ h1, h2, h3 {
 
 @keyframes viz-pop {
   0%, 100% { transform: scale(0.8); background-color: rgb(37 99 235 / 0.2); }
-  40% { transform: scale(1.25); background-color: #2563eb; }
+  40% { transform: scale(1.25); background-color: #ff2b3a; }
 }
 
 @keyframes viz-light {
   0%, 100% { background-color: rgb(21 21 28 / 0.1); }
-  30%, 70% { background-color: #2563eb; }
+  30%, 70% { background-color: #ff2b3a; }
 }
 
 @keyframes viz-grow {
@@ -275,12 +275,12 @@ h1, h2, h3 {
 
 @keyframes exp-select {
   0%, 25% { border-color: transparent; }
-  40%, 100% { border-color: #2563eb; }
+  40%, 100% { border-color: #ff2b3a; }
 }
 
 @keyframes exp-pay {
   0%, 40% { background-color: #ff2b3a; }
-  55%, 100% { background-color: #2563eb; }
+  55%, 100% { background-color: #ff2b3a; }
 }
 
 @keyframes exp-status-a {
@@ -316,7 +316,7 @@ h1, h2, h3 {
 
 @keyframes flow-pulse {
   0%, 100% { background-color: #fff; }
-  12%, 24% { background-color: #2563eb; }
+  12%, 24% { background-color: #ff2b3a; }
 }
 
 @keyframes flow-move {

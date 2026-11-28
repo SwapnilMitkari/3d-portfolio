@@ -1,6 +1,7 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
+import Experience from "./components/Experience";
 import Work from "./components/Work";
 import Experiments from "./components/Experiments";
 import Growth from "./components/Growth";
@@ -15,6 +16,7 @@ const App = () => {
       <main>
         <Hero />
         <About />
+        <Experience />
         <Work />
         <Experiments />
         <Growth />

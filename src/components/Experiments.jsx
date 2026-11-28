@@ -1,10 +1,11 @@
 import { experiments } from "../data/experiments";
 import ExperimentScene from "./ExperimentScene";
+import SectionTitle from "./SectionTitle";
 
 const Experiments = () => {
   return (
     <section id="experiments" className="section">
-      <h2 className="heading">Experiments</h2>
+      <SectionTitle lead="The" accent="experiments" />
       <p className="mt-4 max-w-2xl text-muted">
         Concept video designs for the apps and platforms I work with. These are speculative pieces for practice and are not affiliated with any of these brands.
       </p>

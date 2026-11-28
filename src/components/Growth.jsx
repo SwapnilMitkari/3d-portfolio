@@ -1,9 +1,10 @@
 import { growth } from "../data/growth";
+import SectionTitle from "./SectionTitle";
 
 const Growth = () => {
   return (
     <section id="growth" className="section">
-      <h2 className="heading">Growth and partnerships</h2>
+      <SectionTitle lead="Growth &" accent="partnerships" />
       <p className="mt-4 max-w-2xl text-muted">
         Where I've turned partner, merchant and customer conversations into measurable results.
       </p>

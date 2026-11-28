@@ -1,5 +1,6 @@
 import { projects } from "../data";
 import ProjectVisual from "./ProjectVisual";
+import SectionTitle from "./SectionTitle";
 
 const tints = ["bg-surface", "bg-surface", "bg-surface", "bg-surface", "bg-surface", "bg-surface", "bg-surface"];
 
@@ -12,7 +13,7 @@ const ExternalLink = ({ href, children }) => (
 const Work = () => {
   return (
     <section id="work" className="section">
-      <h2 className="heading">Selected work</h2>
+      <SectionTitle lead="Selected" accent="work" />
       <p className="mt-4 max-w-2xl text-muted">Shipped product work, research, and a few things I built just because they were fun.</p>
 
       <div className="mt-14 grid gap-6 md:grid-cols-2">
