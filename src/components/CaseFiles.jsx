@@ -1,13 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import Reveal from "./Reveal";
+import VaultModal from "./VaultModal";
 import { caseFiles } from "../data/content";
 
 const variants = {
-  dark: { card: "bg-ink text-white", meta: "text-white/60", open: "bg-white text-ink hover:bg-accent hover:text-white" },
-  red: { card: "bg-accent text-white", meta: "text-white/75", open: "bg-ink text-white hover:bg-white hover:text-ink" },
-  light: { card: "border border-line bg-surface text-ink", meta: "text-muted", open: "bg-ink text-white hover:bg-accent" },
-  soft: { card: "bg-accent-soft text-ink", meta: "text-muted", open: "bg-ink text-white hover:bg-accent" },
+  dark: { card: "bg-ink text-white", meta: "text-white/60", open: "bg-white text-ink hover:bg-accent hover:text-white", vault: "bg-white/10 text-white ring-1 ring-white/30 hover:bg-white/20" },
+  red: { card: "bg-accent text-white", meta: "text-white/75", open: "bg-ink text-white hover:bg-white hover:text-ink", vault: "bg-white/20 text-white ring-1 ring-white/40 hover:bg-white/30" },
+  light: { card: "border border-line bg-surface text-ink", meta: "text-muted", open: "bg-ink text-white hover:bg-accent", vault: "bg-ink/5 text-ink ring-1 ring-ink/20 hover:bg-ink/10" },
+  soft: { card: "bg-accent-soft text-ink", meta: "text-muted", open: "bg-ink text-white hover:bg-accent", vault: "bg-white/60 text-ink ring-1 ring-ink/20 hover:bg-white" },
 };
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -105,6 +106,9 @@ const CaseModal = ({ study, index, onClose }) => {
 
 const CaseFiles = () => {
   const [openIndex, setOpenIndex] = useState(null);
+  const [vaultIndex, setVaultIndex] = useState(null);
+  const closeCase = useCallback(() => setOpenIndex(null), []);
+  const closeVault = useCallback(() => setVaultIndex(null), []);
 
   return (
     <section id="work" className="section">
@@ -149,19 +153,21 @@ const CaseFiles = () => {
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setOpenIndex(index)}
-                className={`mt-8 self-start rounded-full px-5 py-2.5 text-sm font-medium transition ${look.open}`}
-              >
-                Open the case →
-              </button>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <button type="button" onClick={() => setVaultIndex(index)} className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${look.vault}`}>
+                  See the real numbers 🔒
+                </button>
+                <button type="button" onClick={() => setOpenIndex(index)} className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${look.open}`}>
+                  Open the case →
+                </button>
+              </div>
             </Reveal>
           );
         })}
       </div>
 
-      {openIndex !== null && <CaseModal study={caseFiles[openIndex]} index={openIndex} onClose={() => setOpenIndex(null)} />}
+      {openIndex !== null && <CaseModal study={caseFiles[openIndex]} index={openIndex} onClose={closeCase} />}
+      {vaultIndex !== null && <VaultModal caseTitle={caseFiles[vaultIndex].product} onClose={closeVault} />}
     </section>
   );
 };

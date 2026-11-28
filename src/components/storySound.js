@@ -1,48 +1,12 @@
 // Sound for the "Who was it built for?" story, synthesised with the Web Audio API.
 // Each cue is timed to its scene's animation in StoryPlayer.jsx and index.css.
 
+import { createSynth } from "./synth";
+
 export const createStorySound = () => {
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if (!AudioCtx) return null;
-
-  const ctx = new AudioCtx();
-  const master = ctx.createGain();
-  master.gain.value = 0.35;
-  master.connect(ctx.destination);
-
-  const tone = (freq, at, dur, { type = "sine", gain = 0.3, slideTo } = {}) => {
-    const osc = ctx.createOscillator();
-    const env = ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, at);
-    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, at + dur);
-    env.gain.setValueAtTime(0.0001, at);
-    env.gain.exponentialRampToValueAtTime(gain, at + 0.015);
-    env.gain.exponentialRampToValueAtTime(0.0001, at + dur);
-    osc.connect(env).connect(master);
-    osc.start(at);
-    osc.stop(at + dur + 0.05);
-  };
-
-  // Filtered white noise, swept from one frequency to another: a whoosh.
-  const whoosh = (at, dur, { gain = 0.15, from = 300, to = 2500 } = {}) => {
-    const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * dur), ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < data.length; i += 1) data[i] = Math.random() * 2 - 1;
-    const src = ctx.createBufferSource();
-    src.buffer = buffer;
-    const filter = ctx.createBiquadFilter();
-    filter.type = "bandpass";
-    filter.frequency.setValueAtTime(from, at);
-    filter.frequency.exponentialRampToValueAtTime(to, at + dur);
-    const env = ctx.createGain();
-    env.gain.setValueAtTime(0.0001, at);
-    env.gain.exponentialRampToValueAtTime(gain, at + dur * 0.4);
-    env.gain.exponentialRampToValueAtTime(0.0001, at + dur);
-    src.connect(filter).connect(env).connect(master);
-    src.start(at);
-    src.stop(at + dur);
-  };
+  const synth = createSynth();
+  if (!synth) return null;
+  const { ctx, master, tone, whoosh } = synth;
 
   const cues = {
     // Soft pops as the crowd of dots appears
