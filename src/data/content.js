@@ -249,15 +249,16 @@ export const toolkit = {
   technical: ["Python", "Node.js", "Tableau", "IBM ACE", "CRMNext", "Figma", "JIRA", "AI stack"],
 };
 
-// The 45-second story behind "Who was it built for?" in the hero.
+// The story behind "Who was it built for?" in the hero: how Swapnil thinks about products.
 // Each scene shows for 5 seconds. `em` is the word set in red italics.
 export const story = [
-  { art: "crowd", text: "Lakhs of people tap Pay every", em: "day." },
-  { art: "fail", text: "One in five of those payments", em: "failed." },
-  { art: "log", text: "To the system, it was a", em: "status code." },
-  { art: "person", text: "To the customer, it was their", em: "money." },
-  { art: "trace", text: "So I traced the pain to its", em: "root cause." },
-  { art: "back", text: "Then we built a way", em: "back." },
-  { art: "result", text: "Drop-off after a failed payment fell from 18% to", em: "12%." },
-  { art: "end", text: "Swapnil Mitkari turns customer pain into products that feel", em: "effortless." },
+  { art: "crowd", text: "Every product is built for a", em: "crowd." },
+  { art: "fail", text: "But pain shows up one person", em: "at a time." },
+  { art: "log", text: "To a dashboard, it's a", em: "metric." },
+  { art: "person", text: "To a person, it's a bad", em: "day." },
+  { art: "pile", text: "So teams add another", em: "banner." },
+  { art: "trace", text: "I'd rather ask why until I find the", em: "root cause." },
+  { art: "back", text: "Then build the thing that makes the pain", em: "disappear." },
+  { art: "result", text: "Fewer steps. Fewer calls. Fewer", em: "sighs." },
+  { art: "end", text: "Swapnil turns customer pain into products that feel", em: "effortless." },
 ];

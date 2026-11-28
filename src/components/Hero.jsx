@@ -57,9 +57,9 @@ const Hero = () => {
           </span>
 
           <h1 className="mt-4 animate-fade-up text-5xl font-semibold leading-[1.02] tracking-tight [animation-delay:100ms] sm:text-7xl">
-            <span className="border-b-2 border-dotted border-accent/50 pb-1">{profile.name}</span>
+            <span className="border-b-2 border-dotted border-accent/50 pb-1">{profile.firstName}</span>{" "}
+            <span className="text-ink/80">turns</span>
             <span className="mt-3 block text-ink/80">
-              turns{" "}
               <span className="relative inline-block">
                 <span className="relative z-10 border border-accent/60 bg-accent/5 px-1.5">customer pain</span>
                 {["-left-1 -top-1", "-right-1 -top-1", "-bottom-1 -left-1", "-bottom-1 -right-1"].map((spot) => (
@@ -69,7 +69,7 @@ const Hero = () => {
                   8 lakh+ users
                 </span>
                 <span
-                  className="avatar-bob absolute -top-[4.5rem] right-2 z-30 sm:-bottom-2 sm:left-full sm:right-auto sm:top-auto sm:ml-1"
+                  className="avatar-bob absolute -bottom-2 left-full z-30 ml-1 hidden sm:block"
                   aria-hidden="true"
                 >
                   <Avatar className="h-20 w-auto sm:h-24" />
