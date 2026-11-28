@@ -1,3 +1,4 @@
+import Avatar from "./Avatar";
 import Reveal from "./Reveal";
 import { beyond, poems, profile } from "../data/content";
 
@@ -30,11 +31,19 @@ const Beyond = () => {
       </Reveal>
 
       <div className="mt-14 grid gap-5 md:grid-cols-3">
-        <Reveal className="relative overflow-hidden rounded-3xl bg-ink md:row-span-2">
-          <img src={profile.photo} alt={profile.name} className="h-full min-h-[420px] w-full object-cover object-[50%_25%]" loading="lazy" />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent p-6 text-white">
+        <Reveal className="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl bg-accent-soft p-7 md:row-span-2">
+          <div
+            className="pointer-events-none absolute inset-0 opacity-50"
+            style={{ backgroundImage: "radial-gradient(rgba(225,38,45,0.25) 1.5px, transparent 1.5px)", backgroundSize: "18px 18px" }}
+            aria-hidden="true"
+          />
+          <p className="relative font-mono text-xs uppercase tracking-[0.18em] text-accent">Mini me</p>
+          <div className="avatar-bob relative flex justify-center">
+            <Avatar className="h-56 w-auto" />
+          </div>
+          <div className="relative">
             <p className="font-serif text-3xl italic">Hello, I'm {profile.firstName}.</p>
-            <p className="text-sm text-white/70">Product manager, rider, poet.</p>
+            <p className="text-sm text-muted">Product manager, rider, poet.</p>
           </div>
         </Reveal>
 

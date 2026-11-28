@@ -29,7 +29,7 @@ const Contact = () => {
           Say <em className="font-serif font-normal">hello.</em>
         </h2>
         <p className="mt-6 max-w-xl text-lg text-white/90">
-          Hiring for payments, banking or growth product? Want a walkthrough of a case file? Or just want to talk about horses and poems? Write to me.
+          Hiring a product manager who starts from the customer? Want a walkthrough of a case file? Or just want to talk about horses and poems? Write to me.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">

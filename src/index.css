@@ -324,3 +324,94 @@ body {
   0%, 62% { opacity: 0; }
   68%, 100% { opacity: 1; }
 }
+
+/* Story player (see src/components/StoryPlayer.jsx) */
+.story-scene {
+  animation: story-in 0.6s ease both;
+}
+
+.story-progress {
+  animation-name: story-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.story-dot {
+  animation: story-dot 0.5s ease both;
+  animation-delay: calc(var(--i) * 25ms);
+}
+
+.story-fail {
+  background-color: #e1262d;
+}
+
+.story-type {
+  animation: story-type 1.8s steps(30) both;
+}
+
+.story-shake {
+  animation: story-shake 0.5s ease-in-out infinite;
+}
+
+.story-pop {
+  animation: story-pop 0.5s ease 0.6s both;
+}
+
+.story-return {
+  stroke-dasharray: 100;
+  animation: story-draw 2.5s ease-in-out 0.3s both;
+}
+
+.story-arrive {
+  fill: #111;
+  animation: story-arrive 2.8s ease both;
+}
+
+.story-pulse {
+  animation: habit-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes story-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+@keyframes story-progress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes story-dot {
+  from { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes story-type {
+  from { max-width: 0; }
+  to { max-width: 24rem; }
+}
+
+@keyframes story-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+@keyframes story-pop {
+  from { opacity: 0; transform: scale(0.6); }
+}
+
+@keyframes story-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes story-arrive {
+  0%, 85% { fill: #111; }
+  100% { fill: #22c55e; }
+}
+
+/* Keep the story's pacing even with reduced motion, so scenes don't skip */
+@media (prefers-reduced-motion: reduce) {
+  .story-progress {
+    animation-duration: 5000ms !important;
+  }
+}

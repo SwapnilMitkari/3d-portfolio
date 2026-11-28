@@ -28,7 +28,7 @@ const Path = () => {
           </h2>
         </div>
         <p className="text-lg text-muted md:max-w-md md:justify-self-end">
-          A startup of my own, then nearly six years at one bank, from trainee to AVP. Now back in the classroom. The titles changed. The work kept getting closer to the money.
+          A startup of my own, then nearly six years at one bank, from trainee to AVP. Now back in the classroom. The titles changed. The work kept getting closer to the customer.
         </p>
       </Reveal>
 

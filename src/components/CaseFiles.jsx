@@ -63,7 +63,7 @@ const CaseModal = ({ study, index, onClose }) => {
         </dl>
 
         <section className="mt-10">
-          <h4 className="font-serif text-3xl italic text-accent">The problem</h4>
+          <h4 className="font-serif text-3xl italic text-accent">The pain point</h4>
           <p className="mt-3 text-lg leading-relaxed text-muted">{study.problem}</p>
         </section>
 
@@ -116,7 +116,7 @@ const CaseFiles = () => {
           </h2>
         </div>
         <p className="text-lg text-muted md:max-w-md md:justify-self-end">
-          Five fintech stories from six years at RBL Bank. Each opens into the problem, what I did, and what changed.
+          Five products, each built from a customer pain point. Open one to see the pain, what I did, and what changed.
         </p>
       </Reveal>
 
@@ -139,8 +139,10 @@ const CaseFiles = () => {
                 </p>
               </div>
 
-              <div className="mt-14">
-                <p className="text-6xl font-semibold tracking-tight sm:text-7xl">{study.metric}</p>
+              <div className="mt-10">
+                <p className={`font-mono text-[11px] uppercase tracking-[0.18em] ${look.meta}`}>Pain point</p>
+                <p className="mt-1 text-lg">{study.pain}</p>
+                <p className="mt-8 text-6xl font-semibold tracking-tight sm:text-7xl">{study.metric}</p>
                 <p className="mt-4 max-w-xl text-xl font-semibold leading-snug">{study.hook}</p>
                 <p className={`mt-3 text-sm ${look.meta}`}>
                   {study.role} · {study.period}

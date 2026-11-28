@@ -1,7 +1,6 @@
 // A payment dot travels from the customer to the bank, with each stop lighting up in turn.
 
 const nodes = ["Card / UPI", "Payment app", "Gateway", "Bank"];
-const architecture = ["Tokenisation", "3-D Secure", "Settlement", "Reconciliation"];
 
 const PaymentFlow = () => {
   return (
@@ -16,14 +15,6 @@ const PaymentFlow = () => {
             <span className="flow-node" style={{ "--i": i }} />
             <span className="text-[11px] font-medium text-ink">{node}</span>
           </div>
-        ))}
-      </div>
-
-      <div className="mt-6 flex flex-wrap gap-2">
-        {architecture.map((item) => (
-          <span key={item} className="chip">
-            {item}
-          </span>
         ))}
       </div>
     </div>

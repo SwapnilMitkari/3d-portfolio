@@ -4,18 +4,17 @@ export const profile = {
   firstName: "Swapnil",
   lastName: "Mitkari",
   name: "Swapnil Mitkari",
-  role: "Product Manager · Digital Payments & Banking",
+  role: "Product Manager · Fintech",
   email: "swapnil.mitkari2027@mastersunion.org",
   phone: "+91 8329924760",
   linkedin: "https://www.linkedin.com/in/swapnil-mitkari-4ab337171",
   github: "https://github.com/SwapnilMitkari",
-  photo: "/swapnil-web.jpg",
 };
 
 // Sections the nav guide follows, in page order.
 export const guide = [
   { id: "home", title: "Hi, I'm mini Swapnil", note: "Scroll and I'll walk you through" },
-  { id: "work", title: "Case files", note: "Five fintech stories" },
+  { id: "work", title: "Case files", note: "Five pain points, five products" },
   { id: "archive", title: "The archive", note: "More work, told quickly" },
   { id: "path", title: "The path", note: "From trainee to AVP" },
   { id: "habits", title: "How I work", note: "Four habits, all with receipts" },
@@ -35,6 +34,7 @@ export const navLinks = [
 export const caseFiles = [
   {
     id: "upi",
+    pain: "Payments failing one time in five.",
     org: "RBL Bank",
     product: "UPI Payments",
     metric: "79→92%",
@@ -57,6 +57,7 @@ export const caseFiles = [
   },
   {
     id: "recovery",
+    pain: "No way forward after a failed payment.",
     org: "RBL Bank",
     product: "Digital Payments",
     metric: "18→12%",
@@ -80,6 +81,7 @@ export const caseFiles = [
   },
   {
     id: "settlement",
+    pain: "Corporate settlement stuck on manual work.",
     org: "RBL Bank",
     product: "Corporate Payments",
     metric: "₹50 Cr+",
@@ -100,6 +102,7 @@ export const caseFiles = [
   },
   {
     id: "deposits",
+    pain: "No simple digital way to open a deposit.",
     org: "RBL Bank",
     product: "Term Deposits",
     metric: "₹192 Cr+",
@@ -121,6 +124,7 @@ export const caseFiles = [
   },
   {
     id: "api",
+    pain: "Partners waiting too long to integrate.",
     org: "RBL Bank",
     product: "API Banking",
     metric: "320+ APIs",
@@ -244,3 +248,16 @@ export const toolkit = {
   business: ["Roadmap planning", "GTM strategy", "Strategic partnerships", "Release management", "Stakeholder management", "Customer experience"],
   technical: ["Python", "Node.js", "Tableau", "IBM ACE", "CRMNext", "Figma", "JIRA", "AI stack"],
 };
+
+// The 45-second story behind "Who was it built for?" in the hero.
+// Each scene shows for 5 seconds. `em` is the word set in red italics.
+export const story = [
+  { art: "crowd", text: "Lakhs of people tap Pay every", em: "day." },
+  { art: "fail", text: "One in five of those payments", em: "failed." },
+  { art: "log", text: "To the system, it was a", em: "status code." },
+  { art: "person", text: "To the customer, it was their", em: "money." },
+  { art: "trace", text: "So I traced the pain to its", em: "root cause." },
+  { art: "back", text: "Then we built a way", em: "back." },
+  { art: "result", text: "Drop-off after a failed payment fell from 18% to", em: "12%." },
+  { art: "end", text: "Swapnil Mitkari turns customer pain into products that feel", em: "effortless." },
+];
