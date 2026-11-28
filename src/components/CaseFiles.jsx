@@ -1,0 +1,167 @@
+import { useEffect, useRef, useState } from "react";
+
+import Reveal from "./Reveal";
+import { caseFiles } from "../data/content";
+
+const variants = {
+  dark: { card: "bg-ink text-white", meta: "text-white/60", open: "bg-white text-ink hover:bg-accent hover:text-white" },
+  red: { card: "bg-accent text-white", meta: "text-white/75", open: "bg-ink text-white hover:bg-white hover:text-ink" },
+  light: { card: "border border-line bg-surface text-ink", meta: "text-muted", open: "bg-ink text-white hover:bg-accent" },
+  soft: { card: "bg-accent-soft text-ink", meta: "text-muted", open: "bg-ink text-white hover:bg-accent" },
+};
+
+const pad = (n) => String(n).padStart(2, "0");
+
+const CaseModal = ({ study, index, onClose }) => {
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/60 backdrop-blur-sm sm:items-center sm:p-6" onClick={onClose}>
+      <article
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`case-${study.id}-title`}
+        className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl bg-surface p-7 shadow-2xl sm:rounded-3xl sm:p-10"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-6">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
+            Case {pad(index + 1)} · {study.org} · {study.product}
+          </p>
+          <button ref={closeRef} type="button" onClick={onClose} className="rounded-full border border-line px-3 py-1 text-sm hover:border-ink">
+            Close ✕
+          </button>
+        </div>
+
+        <h3 id={`case-${study.id}-title`} className="mt-5 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+          {study.hook}
+        </h3>
+
+        <dl className="mt-8 grid gap-4 rounded-2xl bg-paper p-5 text-sm sm:grid-cols-3">
+          {[
+            ["Role", study.role],
+            ["When", study.period],
+            ["Scope", study.scope],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">{label}</dt>
+              <dd className="mt-1 font-medium">{value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <section className="mt-10">
+          <h4 className="font-serif text-3xl italic text-accent">The problem</h4>
+          <p className="mt-3 text-lg leading-relaxed text-muted">{study.problem}</p>
+        </section>
+
+        <section className="mt-10">
+          <h4 className="font-serif text-3xl italic text-accent">What I did</h4>
+          <ol className="mt-4 grid gap-4">
+            {study.steps.map((step, i) => (
+              <li key={step} className="flex gap-4">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-xs text-white">{i + 1}</span>
+                <span className="leading-relaxed">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="mt-10">
+          <h4 className="font-serif text-3xl italic text-accent">What changed</h4>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {study.results.map((result) => (
+              <div key={result.label} className="rounded-2xl border border-line p-5">
+                <p className="text-4xl font-semibold tracking-tight">{result.value}</p>
+                <p className="mt-2 text-sm text-muted">{result.label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <div className="mt-8 flex flex-wrap gap-2">
+          {study.tags.map((tag) => (
+            <span key={tag} className="chip">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </article>
+    </div>
+  );
+};
+
+const CaseFiles = () => {
+  const [openIndex, setOpenIndex] = useState(null);
+
+  return (
+    <section id="work" className="section">
+      <Reveal className="grid gap-6 md:grid-cols-2 md:items-end">
+        <div>
+          <p className="eyebrow">Selected work</p>
+          <h2 className="title">
+            Five case <em>files.</em>
+          </h2>
+        </div>
+        <p className="text-lg text-muted md:max-w-md md:justify-self-end">
+          Five fintech stories from six years at RBL Bank. Each opens into the problem, what I did, and what changed.
+        </p>
+      </Reveal>
+
+      <div className="mt-14 grid gap-5 md:grid-cols-2">
+        {caseFiles.map((study, index) => {
+          const look = variants[study.variant];
+          return (
+            <Reveal
+              key={study.id}
+              delay={(index % 2) * 120}
+              className={`flex flex-col justify-between rounded-3xl p-7 sm:p-9 ${look.card} ${index === caseFiles.length - 1 ? "md:col-span-2" : ""}`}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-lg font-semibold">{study.org}</p>
+                  <p className={`text-sm ${look.meta}`}>{study.product}</p>
+                </div>
+                <p className={`font-mono text-xs ${look.meta}`}>
+                  {pad(index + 1)} / {pad(caseFiles.length)}
+                </p>
+              </div>
+
+              <div className="mt-14">
+                <p className="text-6xl font-semibold tracking-tight sm:text-7xl">{study.metric}</p>
+                <p className="mt-4 max-w-xl text-xl font-semibold leading-snug">{study.hook}</p>
+                <p className={`mt-3 text-sm ${look.meta}`}>
+                  {study.role} · {study.period}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setOpenIndex(index)}
+                className={`mt-8 self-start rounded-full px-5 py-2.5 text-sm font-medium transition ${look.open}`}
+              >
+                Open the case →
+              </button>
+            </Reveal>
+          );
+        })}
+      </div>
+
+      {openIndex !== null && <CaseModal study={caseFiles[openIndex]} index={openIndex} onClose={() => setOpenIndex(null)} />}
+    </section>
+  );
+};
+
+export default CaseFiles;

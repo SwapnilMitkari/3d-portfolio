@@ -1,0 +1,246 @@
+// All copy on the site lives here. Every number comes from Swapnil's resume.
+
+export const profile = {
+  firstName: "Swapnil",
+  lastName: "Mitkari",
+  name: "Swapnil Mitkari",
+  role: "Product Manager · Digital Payments & Banking",
+  email: "swapnil.mitkari2027@mastersunion.org",
+  phone: "+91 8329924760",
+  linkedin: "https://www.linkedin.com/in/swapnil-mitkari-4ab337171",
+  github: "https://github.com/SwapnilMitkari",
+  photo: "/swapnil-web.jpg",
+};
+
+// Sections the nav guide follows, in page order.
+export const guide = [
+  { id: "home", title: "Hi, I'm mini Swapnil", note: "Scroll and I'll walk you through" },
+  { id: "work", title: "Case files", note: "Five fintech stories" },
+  { id: "archive", title: "The archive", note: "More work, told quickly" },
+  { id: "path", title: "The path", note: "From trainee to AVP" },
+  { id: "habits", title: "How I work", note: "Four habits, all with receipts" },
+  { id: "playground", title: "Playground", note: "Concept screens for apps I use" },
+  { id: "numbers", title: "At scale", note: "The numbers behind the work" },
+  { id: "beyond", title: "Beyond the desk", note: "Horses, poems, people" },
+  { id: "contact", title: "Say hello", note: "My inbox is open" },
+];
+
+export const navLinks = [
+  { label: "Work", href: "#work" },
+  { label: "Path", href: "#path" },
+  { label: "Habits", href: "#habits" },
+  { label: "Beyond", href: "#beyond" },
+];
+
+export const caseFiles = [
+  {
+    id: "upi",
+    org: "RBL Bank",
+    product: "UPI Payments",
+    metric: "79→92%",
+    hook: "One in five UPI payments failed. Four months later, fewer than one in ten did.",
+    role: "AVP, Digital Payments & Acquiring",
+    period: "Oct 2024 – Jun 2026",
+    scope: "UPI payments · 6–12 month roadmap",
+    variant: "dark",
+    problem:
+      "UPI transaction success sat at 79%, so roughly one payment in five failed. Roadmap decision cycle time across digital channels stood at 65%.",
+    steps: [
+      "Took ownership of the 6–12 month product roadmap for UPI payments.",
+      "Built a RICE-based prioritisation framework across digital channels, scoring every request on the same reach, impact, confidence and effort.",
+    ],
+    results: [
+      { value: "79→92%", label: "UPI transaction success, in 4 months" },
+      { value: "65→40%", label: "Roadmap decision cycle time" },
+    ],
+    tags: ["UPI", "Roadmap", "RICE prioritisation"],
+  },
+  {
+    id: "recovery",
+    org: "RBL Bank",
+    product: "Digital Payments",
+    metric: "18→12%",
+    hook: "When a payment failed, people walked away. We built them a way back.",
+    role: "AVP, Digital Payments & Acquiring",
+    period: "Oct 2024 – Jun 2026",
+    scope: "Failed-transaction journeys · 8 lakh users",
+    variant: "red",
+    problem:
+      "After a failed transaction, 18% of users dropped off, across a base of 8 lakh users.",
+    steps: [
+      "Ran root-cause analysis on failed transactions to find where users were being lost.",
+      "Designed and shipped a failed-transaction recovery flow.",
+      "Iterated on the flow after launch.",
+    ],
+    results: [
+      { value: "18→12%", label: "Drop-off after a failed transaction" },
+      { value: "8 lakh", label: "Users with a better failure experience" },
+    ],
+    tags: ["Root-cause analysis", "Recovery flow", "Conversion"],
+  },
+  {
+    id: "settlement",
+    org: "RBL Bank",
+    product: "Corporate Payments",
+    metric: "₹50 Cr+",
+    hook: "Corporate settlement ran on manual effort. We made it real time.",
+    role: "AVP, Digital Payments & Acquiring",
+    period: "Oct 2024 – Jun 2026",
+    scope: "Real-time settlement · corporate clients",
+    variant: "light",
+    problem: "Settlement for corporate payments depended on heavy manual work.",
+    steps: [
+      "Defined the requirements for a real-time settlement system for corporate payments.",
+    ],
+    results: [
+      { value: "80%", label: "Less manual effort" },
+      { value: "₹50 Cr+", label: "Revenue unlocked" },
+    ],
+    tags: ["Settlement", "Requirements", "Corporate payments"],
+  },
+  {
+    id: "deposits",
+    org: "RBL Bank",
+    product: "Term Deposits",
+    metric: "₹192 Cr+",
+    hook: "Two new ways to open a deposit: on WhatsApp, and through GIFT City fund transfers.",
+    role: "Senior Manager, Digital Payments",
+    period: "Oct 2023 – Oct 2024",
+    scope: "WhatsApp Banking · GIFT City · digital term deposits",
+    variant: "soft",
+    problem: "Term deposits and GIFT City fund transfers needed new digital journeys.",
+    steps: [
+      "Led WhatsApp Banking from product discovery to launch, optimising the process along the way.",
+      "Owned the product roadmap for the GIFT City fund transfer and digital term deposit journeys.",
+    ],
+    results: [
+      { value: "5,000+", label: "Term deposits through WhatsApp in 2 months" },
+      { value: "₹192 Cr+", label: "Business revenue from GIFT City and digital deposits" },
+    ],
+    tags: ["Discovery to launch", "WhatsApp Banking", "GIFT City"],
+  },
+  {
+    id: "api",
+    org: "RBL Bank",
+    product: "API Banking",
+    metric: "320+ APIs",
+    hook: "A bank's APIs only matter if partners can plug in fast. We made it twice as fast.",
+    role: "Manager → Senior Manager → AVP",
+    period: "Oct 2021 – Jun 2026",
+    scope: "Enterprise API portal · partner ecosystem",
+    variant: "dark",
+    problem:
+      "The enterprise API portal held 320+ APIs, but partner integration was slow, usage was hard to see, and support teams lacked visibility into middleware.",
+    steps: [
+      "Managed the 320+ API portfolio and cut partner integration time in half while scaling to 20 lakh daily calls.",
+      "Drove the API banking platform strategy and onboarded 30 strategic partners, including Pine Labs, CRED and Razorpay.",
+      "Scoped JWT tokenisation for enterprise API access, for full usage visibility and rate limiting in line with RBI compliance.",
+      "Closed a middleware visibility gap with a metadata-tracking dashboard.",
+      "Launched a 0-to-1 digital Key Fact Statement journey with e-sign and e-stamping in 1.5 months.",
+    ],
+    results: [
+      { value: "50%", label: "Faster partner integration" },
+      { value: "30", label: "Strategic partners onboarded" },
+      { value: "3×", label: "Growth in API banking clients" },
+      { value: "60→80%", label: "Support resolution success rate" },
+    ],
+    tags: ["API banking", "Partnerships", "Security"],
+  },
+];
+
+export const archive = [
+  { label: "Paytm POS onboarding · CEO Award '24" },
+  { label: "Protectt.ai mobile banking security" },
+  { label: "Disaster recovery · RTO/RPO 30→18 min" },
+  { label: "Darpan access tool · 3 days → 4 hours" },
+  { label: "CRMNext across 400 branches" },
+  { label: "QuickFarm · ₹0 → 4 lakh in 6 months" },
+  { label: "Micro-Confidence app", href: "https://my-confidence-quest.lovable.app/" },
+  { label: "Siemens onboarding in n8n", href: "/supplier-onboarding-workflow.json" },
+  { label: "PoshanSetu GTM pitch", href: "/poshansetu-pitch.pptx" },
+  { label: "Industrial automation sector map", href: "/sector-map-industrial-automation.pdf" },
+  { label: "E20 Nash equilibrium article", href: "/e20-nash-equilibrium-article.pdf" },
+  { label: "Edureka growth case", href: "/edureka-growth-strategy.pdf" },
+  { label: "Gmail translation PRD", href: "/gmail-translation-prd.pdf" },
+  { label: "Smart Visual Eye · YOLO on a Raspberry Pi" },
+  { label: "Satellite weather forecasting with SDR" },
+];
+
+export const path = [
+  { org: "Masters' Union", role: "PGP, Technology & Business Management", note: "Back in the classroom, in Gurugram.", period: "2026 · now", now: true },
+  { org: "RBL Bank", role: "AVP, Digital Payments & Acquiring", note: "UPI roadmap, failed-transaction recovery, real-time settlement, Paytm POS onboarding.", period: "Oct '24 – Jun '26" },
+  { org: "RBL Bank", role: "Senior Manager, Digital Payments", note: "WhatsApp Banking, GIFT City and digital deposits, API partner strategy.", period: "Oct '23 – Oct '24" },
+  { org: "RBL Bank", role: "Manager, Digital Technology & API", note: "A 320+ API portfolio, mobile banking security, disaster recovery.", period: "Oct '21 – Oct '23" },
+  { org: "RBL Bank", role: "Technology Trainee, API & Middleware", note: "Darpan access governance and the CRMNext rollout across 400 branches.", period: "Oct '20 – Oct '21" },
+  { org: "QuickFarm", role: "Co-founder", note: "An online grocery store: ₹0 to 4 lakh revenue in 6 months, 180 customers in 3 weeks.", period: "May '20 – Oct '20" },
+  { org: "Grad2Live", role: "Business Development Intern", note: "100+ leads from market research and 5 client demos.", period: "Aug '20 – Oct '20" },
+  { org: "PICT, Pune", role: "BE, Information Technology · 8.36 CGPA", note: "President of IEEE '18, Vice President of Inc '19.", period: "2017 – 2020" },
+];
+
+export const habits = [
+  {
+    title: "Find the root cause first.",
+    body: "Failed payments looked like one problem. Root-cause analysis split them into fixable ones, and drop-off fell from 18% to 12%.",
+    art: "scan",
+  },
+  {
+    title: "Score the roadmap in the open.",
+    body: "A RICE framework put every channel's request on the same scale. Roadmap decision time went from 65% to 40%.",
+    art: "bars",
+  },
+  {
+    title: "Ship small, ship often.",
+    body: "A pod of six shipped 25+ user stories at a four-day cycle and halved release delays, from 12 days to 6.",
+    art: "cards",
+  },
+  {
+    title: "Grow people with the product.",
+    body: "A buddy programme and a holiday planner lifted sprint velocity from 40% to 72%.",
+    art: "people",
+  },
+];
+
+export const numbers = {
+  hero: { value: "₹197 Cr+", label: "Business impact through GTM strategy, partnerships, platform modernisation and cross-functional execution." },
+  tiles: [
+    { value: "8 lakh+", label: "Customers reached by 3 product launches" },
+    { value: "80+", label: "Product features owned" },
+    { value: "20 lakh", label: "API calls a day on the portal I managed" },
+    { value: "400", label: "Branches on tools I rolled out" },
+  ],
+  recognition: [
+    { title: "CEO Award '24", note: "Paytm POS: 400+ merchants and ₹30 Cr in 6 months" },
+    { title: "Sensei Award", note: "Payments CSAT from 40% to 80%" },
+    { title: "Star Performer × 3", note: "Fast-track promotion to AVP" },
+    { title: "Smart India Hackathon", note: "Finalist, 2018 · top 1,296 of 1 lakh+ ideas" },
+  ],
+};
+
+export const beyond = {
+  rider: {
+    title: "Rider",
+    body: "Professional horse rider and trainer. One of 1,030 EFI-registered members, with the Horse Riding School Club, Pune.",
+  },
+  poet: {
+    title: "Poet",
+    body: "I write poetry. Once, I turned a whole marketing syllabus into a Hinglish rap: Need, Want, Demand, STP, the 4 Ps, Porter, BCG and Ansoff.",
+    audio: "/Seedhi_Si_Baat.mp3",
+    audioTitle: "Seedhi Si Baat",
+  },
+  speaker: {
+    title: "Speaker",
+    body: "2nd of 450 in Maharashtra's state-level speech competition. Won a state-level Java vs Python debate against 800 participants.",
+  },
+  volunteer: {
+    title: "Volunteer",
+    body: "Managed hostel logistics for 1,000+ visitors at ISHA Foundation's Maha Shivratri. Tutored 50 children weekly with Bhoomi Foundation.",
+  },
+};
+
+// Add poems here as { title, body } to show them in the Poet card.
+export const poems = [];
+
+export const toolkit = {
+  business: ["Roadmap planning", "GTM strategy", "Strategic partnerships", "Release management", "Stakeholder management", "Customer experience"],
+  technical: ["Python", "Node.js", "Tableau", "IBM ACE", "CRMNext", "Figma", "JIRA", "AI stack"],
+};

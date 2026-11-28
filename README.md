@@ -1,16 +1,28 @@
-# Swapnil Mitkari — 3D Portfolio
+# Swapnil Mitkari — Portfolio
 
-An interactive 3D developer-style portfolio built with React, Three.js (via
-react-three-fiber) and Tailwind CSS. Fly around an island, browse real work
-history, and get in touch.
+Personal portfolio of Swapnil Mitkari, Product Manager in digital payments and
+banking. Built with React, Vite and Tailwind CSS.
 
 ## Sections
-- **Home** — interactive 3D island/plane/bird scene
-- **About** — skills + work experience timeline (RBL Bank, internships)
-- **Projects** — Micro-Confidence, Siemens supplier-onboarding n8n automation,
-  PoshanSetu, industrial-automation research, published research article,
-  a GTM concept rap, and two product-management case studies
-- **Contact** — direct contact details + a working contact form (via EmailJS)
+- **Hero** — headline with design-tool annotations, "mini Swapnil" (an SVG
+  avatar), and an animated payment-flow card
+- **Case files** — five fintech case studies from RBL Bank (UPI success rate,
+  failed-transaction recovery, real-time settlement, term deposits, API banking).
+  Each opens into the problem, what was done, and what changed
+- **Archive** — more work and side projects, with links to the documents in `public/`
+- **Path** — roles and education
+- **Habits** — four ways of working, each with the number it moved
+- **Playground** — concept phone screens for everyday apps (not affiliated)
+- **At scale** — key numbers and recognition
+- **Beyond the desk** — rider, poet, speaker, volunteer
+- **Say hello** — contact
+
+The nav guide pill follows the section in view.
+
+## Editing content
+All copy lives in `src/data/content.js`. Concept screens are in
+`src/data/experiments.js`. To show poems in the Poet card, add them to `poems`
+in `content.js` as `{ title, body }`.
 
 ## Run locally
 
@@ -19,16 +31,6 @@ npm install
 npm run dev
 ```
 
-## Set up the contact form (optional)
-
-Copy `.env.example` to `.env` and fill in your own free EmailJS credentials
-from [emailjs.com](https://www.emailjs.com/) — the form won't send email
-without this.
-
 ## Deploy
 
-Push to GitHub, then import the repo on [Vercel](https://vercel.com) or
-[Netlify](https://netlify.com) — no config needed, it's a standard Vite app.
-
----
-Built on top of the open-source 3D portfolio template by JavaScript Mastery.
+Pushes to `main` deploy on Vercel. It's a standard Vite app.

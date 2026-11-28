@@ -1,0 +1,73 @@
+import Reveal from "./Reveal";
+import { beyond, poems, profile } from "../data/content";
+
+const Card = ({ label, title, children, className = "" }) => (
+  <Reveal className={`rounded-3xl border border-line bg-surface p-7 ${className}`}>
+    <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">{label}</p>
+    <h3 className="mt-3 font-serif text-4xl italic">{title}</h3>
+    <div className="mt-3 leading-relaxed text-muted">{children}</div>
+  </Reveal>
+);
+
+// A horseshoe, drawn simply.
+const Horseshoe = () => (
+  <svg viewBox="0 0 64 64" className="h-14 w-14 shrink-0" aria-hidden="true">
+    <path d="M14 52 L14 30 A18 18 0 0 1 50 30 L50 52" fill="none" stroke="#e1262d" strokeWidth="8" strokeLinecap="round" />
+    {[[14, 36], [14, 46], [50, 36], [50, 46], [22, 18], [42, 18]].map(([x, y]) => (
+      <circle key={`${x}-${y}`} cx={x} cy={y} r="1.8" fill="#fff" />
+    ))}
+  </svg>
+);
+
+const Beyond = () => {
+  return (
+    <section id="beyond" className="section">
+      <Reveal>
+        <p className="eyebrow">Off the clock</p>
+        <h2 className="title">
+          Beyond the <em>desk.</em>
+        </h2>
+      </Reveal>
+
+      <div className="mt-14 grid gap-5 md:grid-cols-3">
+        <Reveal className="relative overflow-hidden rounded-3xl bg-ink md:row-span-2">
+          <img src={profile.photo} alt={profile.name} className="h-full min-h-[420px] w-full object-cover object-[50%_25%]" loading="lazy" />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent p-6 text-white">
+            <p className="font-serif text-3xl italic">Hello, I'm {profile.firstName}.</p>
+            <p className="text-sm text-white/70">Product manager, rider, poet.</p>
+          </div>
+        </Reveal>
+
+        <Card label="Equestrian" title={beyond.rider.title}>
+          <div className="flex items-start gap-4">
+            <Horseshoe />
+            <p>{beyond.rider.body}</p>
+          </div>
+        </Card>
+
+        <Card label="Words" title={beyond.poet.title}>
+          <p>{beyond.poet.body}</p>
+          <p className="mt-4 text-sm font-medium text-ink">{beyond.poet.audioTitle}</p>
+          <audio controls preload="none" className="mt-2 w-full">
+            <source src={beyond.poet.audio} type="audio/mpeg" />
+          </audio>
+          {poems.map((poem) => (
+            <blockquote key={poem.title} className="mt-5 whitespace-pre-line border-l-2 border-accent pl-4 font-serif text-xl italic text-ink">
+              {poem.body}
+            </blockquote>
+          ))}
+        </Card>
+
+        <Card label="Stage" title={beyond.speaker.title}>
+          <p>{beyond.speaker.body}</p>
+        </Card>
+
+        <Card label="Giving back" title={beyond.volunteer.title}>
+          <p>{beyond.volunteer.body}</p>
+        </Card>
+      </div>
+    </section>
+  );
+};
+
+export default Beyond;

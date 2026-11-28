@@ -1,53 +1,123 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-import { profile, stats } from "../data";
+import Avatar from "./Avatar";
 import PaymentFlow from "./PaymentFlow";
+import { profile } from "../data/content";
 
-const PHOTO = "/swapnil-web.jpg";
+// Live cursor position, shown like a design tool's coordinate readout.
+const Coords = () => {
+  const [pos, setPos] = useState({ x: 0, y: 0 });
 
-const Hero = () => {
-  const [photoMissing, setPhotoMissing] = useState(false);
+  useEffect(() => {
+    let frame = 0;
+    const onMove = (e) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setPos({ x: Math.round(e.clientX), y: Math.round(e.clientY) }));
+    };
+    window.addEventListener("mousemove", onMove);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("mousemove", onMove);
+    };
+  }, []);
 
   return (
-    <section id="home" className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-10 sm:px-10 md:grid-cols-[1.25fr_1fr] md:pt-16">
-      <div>
-        <h1 className="animate-fade-up font-display text-6xl leading-[0.95] sm:text-7xl lg:text-8xl">
-          I'm {profile.firstName}, a Product Manager in <span className="text-accent">digital payments</span> and banking.
-        </h1>
+    <span className="font-mono text-xs text-muted">
+      x {pos.x}&nbsp;&nbsp;y {pos.y}
+    </span>
+  );
+};
 
-        <p className="animate-fade-up mt-8 text-lg text-muted [animation-delay:150ms]">
-          Previously at <span className="font-medium text-accent">RBL Bank</span>, Grad2Live and Zenex Partners.
-        </p>
+const Hero = () => {
+  const [askedWho, setAskedWho] = useState(false);
 
-        <PaymentFlow />
+  return (
+    <section id="home" className="relative overflow-hidden">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-60"
+        style={{ backgroundImage: "radial-gradient(circle at 70% 20%, rgba(225,38,45,0.08), transparent 45%)" }}
+        aria-hidden="true"
+      />
 
-        <dl className="animate-fade-up mt-12 grid grid-cols-2 gap-x-6 gap-y-8 font-display [animation-delay:300ms]">
-          {stats.map((stat) => (
-            <div key={stat.label}>
-              <dt className="sr-only">{stat.label}</dt>
-              <dd className="font-display text-3xl font-semibold text-accent">{stat.value}</dd>
-              <p className="mt-1 text-sm leading-snug text-muted">{stat.label}</p>
-            </div>
-          ))}
-        </dl>
+      <div className="relative mx-auto grid max-w-6xl gap-14 px-6 pb-10 pt-16 sm:px-10 md:grid-cols-[1.35fr_1fr] md:items-center md:pt-24">
+        <div>
+          <span className="inline-flex animate-fade-up items-center gap-2 rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs">
+            <span className="h-3 w-3 rounded-sm bg-accent" />
+            #E1262D · accent
+          </span>
+
+          <h1 className="mt-4 animate-fade-up text-5xl font-semibold leading-[1.02] tracking-tight [animation-delay:100ms] sm:text-7xl">
+            <span className="border-b-2 border-dotted border-accent/50 pb-1">{profile.name}</span>
+            <span className="mt-3 block text-ink/80">
+              builds{" "}
+              <span className="relative inline-block">
+                <span className="relative z-10 border border-accent/60 bg-accent/5 px-1.5">payments</span>
+                {["-left-1 -top-1", "-right-1 -top-1", "-bottom-1 -left-1", "-bottom-1 -right-1"].map((spot) => (
+                  <span key={spot} className={`absolute z-20 h-2 w-2 border border-accent bg-surface ${spot}`} aria-hidden="true" />
+                ))}
+                <span className="absolute -top-3 left-3 z-20 hidden whitespace-nowrap rounded bg-accent sm:inline px-1.5 py-0.5 font-mono text-[11px] font-medium leading-none tracking-normal text-white">
+                  ₹197 Cr+ impact
+                </span>
+                <span
+                  className="avatar-bob absolute -top-[4.5rem] right-2 z-30 sm:-bottom-2 sm:left-full sm:right-auto sm:top-auto sm:ml-1"
+                  aria-hidden="true"
+                >
+                  <Avatar className="h-20 w-auto sm:h-24" />
+                </span>
+              </span>
+            </span>
+            <span className="block text-ink/80">
+              that feel{" "}
+              <em className="bg-[linear-gradient(transparent_60%,rgba(225,38,45,0.22)_60%)] px-1 font-serif font-normal text-ink">
+                effortless.
+              </em>
+            </span>
+          </h1>
+
+          <div className="mt-10 flex animate-fade-up items-start gap-3 [animation-delay:200ms]">
+            <span className="mt-1 flex flex-col items-center font-mono text-[10px] text-accent" aria-hidden="true">
+              <span className="h-5 w-px bg-accent" />
+              6+ yrs
+            </span>
+            <p className="max-w-xl text-lg leading-relaxed text-muted">
+              Six years inside a bank's payment rails, from trainee to AVP. I work on what decides the screen: the rails, the rules, the partners and the handoffs.
+            </p>
+          </div>
+
+          <div className="mt-8 flex animate-fade-up flex-wrap items-center gap-5 [animation-delay:300ms]">
+            <a href="#work" className="btn-dark !bg-accent !px-6 !py-3 hover:!bg-ink">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20">▶</span>
+              Open the case files
+              <span className="border-l border-white/30 pl-3 text-white/70">5</span>
+            </a>
+            <a href="#beyond" className="text-sm font-medium text-accent hover:underline">
+              or meet the person behind them →
+            </a>
+          </div>
+        </div>
+
+        <div className="animate-fade-up rounded-3xl border border-line bg-surface/80 p-6 shadow-sm backdrop-blur [animation-delay:250ms]">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">How a payment moves</p>
+          <div className="mt-6">
+            <PaymentFlow />
+          </div>
+          <button
+            type="button"
+            onClick={() => setAskedWho((v) => !v)}
+            className="mt-8 w-full rounded-full bg-paper px-4 py-3 text-sm font-medium text-accent transition hover:bg-accent-soft"
+            aria-expanded={askedWho}
+          >
+            {askedWho ? "8 lakh+ customers, across 3 product launches" : "Who was it built for?"}
+          </button>
+        </div>
       </div>
 
-      <div className="animate-fade-up relative mx-auto w-full max-w-sm p-8 [animation-delay:200ms]">
-        <div className="absolute -right-6 -top-6 h-72 w-72 rounded-full bg-accent" />
-        <span className="absolute -left-10 top-4 rotate-[-8deg] font-script text-2xl text-accent">Hello!</span>
-
-        <div className="relative aspect-[4/5] overflow-hidden rounded-none border-4 border-ink shadow-[10px_10px_0_#ff2b3a]">
-          {photoMissing ? (
-            <div className="flex h-full items-center justify-center bg-line font-display text-6xl font-semibold text-muted">SM</div>
-          ) : (
-            <img
-              src={PHOTO}
-              alt={profile.name}
-              onError={() => setPhotoMissing(true)}
-              className="h-full w-full scale-110 object-cover object-[50%_25%]"
-            />
-          )}
-        </div>
+      <div className="relative mx-auto flex max-w-6xl items-center justify-between px-6 pb-8 sm:px-10">
+        <span className="flex items-center gap-2 text-sm text-muted">
+          <span className="h-2 w-2 rounded-full bg-green-500" />
+          Mini Swapnil online
+        </span>
+        <Coords />
       </div>
     </section>
   );

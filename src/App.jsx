@@ -1,26 +1,31 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import About from "./components/About";
-import Experience from "./components/Experience";
-import Work from "./components/Work";
-import Experiments from "./components/Experiments";
-import Growth from "./components/Growth";
-import Skills from "./components/Skills";
+import CaseFiles from "./components/CaseFiles";
+import Archive from "./components/Archive";
+import Path from "./components/Path";
+import Habits from "./components/Habits";
+import Playground from "./components/Playground";
+import Numbers from "./components/Numbers";
+import Beyond from "./components/Beyond";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
 const App = () => {
   return (
     <>
+      <a href="#work" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
+        Skip to content
+      </a>
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Experience />
-        <Work />
-        <Experiments />
-        <Growth />
-        <Skills />
+        <CaseFiles />
+        <Archive />
+        <Path />
+        <Habits />
+        <Playground />
+        <Numbers />
+        <Beyond />
         <Contact />
       </main>
       <Footer />

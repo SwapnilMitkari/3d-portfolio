@@ -4,19 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: "#0b0b0b",
-        surface: "#141414",
-        ink: "#f5f5f5",
-        muted: "#a3a3a3",
-        line: "#2a2a2a",
-        accent: "#ff2b3a",
-        accent2: "#ff6b6b",
+        paper: "#F6F5F2",
+        surface: "#FFFFFF",
+        ink: "#111111",
+        muted: "#5E5E66",
+        line: "#E4E1DB",
+        accent: "#E1262D",
+        accent2: "#B91C1C",
+        "accent-soft": "#FBE4E2",
       },
       fontFamily: {
-        sans: ["Archivo", "system-ui", "sans-serif"],
-        mono: ["\"Space Mono\"", "monospace"],
-        display: ["Anton", "Impact", "sans-serif"],
-        script: ["\"Permanent Marker\"", "cursive"],
+        sans: ["Inter", "system-ui", "sans-serif"],
+        serif: ['"Instrument Serif"', "Georgia", "serif"],
+        mono: ['"JetBrains Mono"', "monospace"],
       },
       keyframes: {
         fadeUp: {
