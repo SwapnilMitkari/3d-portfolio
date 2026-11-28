@@ -4,16 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#2e3340",
-        muted: "#6b6b78",
-        line: "#ebe7f0",
-        accent: "#2563eb",
-        accent2: "#0ea5a4",
+        paper: "#0b0b0b",
+        surface: "#141414",
+        ink: "#f5f5f5",
+        muted: "#a3a3a3",
+        line: "#2a2a2a",
+        accent: "#ff2b3a",
+        accent2: "#ff6b6b",
       },
       fontFamily: {
         sans: ["Archivo", "system-ui", "sans-serif"],
         mono: ["\"Space Mono\"", "monospace"],
         display: ["Anton", "Impact", "sans-serif"],
+        script: ["\"Permanent Marker\"", "cursive"],
       },
       keyframes: {
         fadeUp: {

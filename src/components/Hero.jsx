@@ -2,7 +2,6 @@ import { useState } from "react";
 
 import { profile, stats } from "../data";
 import PaymentFlow from "./PaymentFlow";
-import StationeryBackdrop from "./StationeryBackdrop";
 
 const PHOTO = "/swapnil-web.jpg";
 
@@ -34,9 +33,10 @@ const Hero = () => {
       </div>
 
       <div className="animate-fade-up relative mx-auto w-full max-w-sm p-8 [animation-delay:200ms]">
-        <StationeryBackdrop />
+        <div className="absolute -right-6 -top-6 h-72 w-72 rounded-full bg-accent" />
+        <span className="absolute -left-10 top-4 rotate-[-8deg] font-script text-2xl text-accent">Hello!</span>
 
-        <div className="relative aspect-[4/5] overflow-hidden rounded-none border-4 border-ink shadow-[10px_10px_0_#2e3340]">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-none border-4 border-ink shadow-[10px_10px_0_#ff2b3a]">
           {photoMissing ? (
             <div className="flex h-full items-center justify-center bg-line font-display text-6xl font-semibold text-muted">SM</div>
           ) : (

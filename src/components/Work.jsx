@@ -1,7 +1,7 @@
 import { projects } from "../data";
 import ProjectVisual from "./ProjectVisual";
 
-const tints = ["bg-violet-100", "bg-emerald-100", "bg-orange-100", "bg-sky-100", "bg-fuchsia-100", "bg-amber-100", "bg-rose-100"];
+const tints = ["bg-surface", "bg-surface", "bg-surface", "bg-surface", "bg-surface", "bg-surface", "bg-surface"];
 
 const ExternalLink = ({ href, children }) => (
   <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent hover:underline">
@@ -17,7 +17,7 @@ const Work = () => {
 
       <div className="mt-14 grid gap-6 md:grid-cols-2">
         {projects.map((project, index) => (
-          <article key={project.name} className={`flex flex-col rounded-none border-2 border-ink shadow-[6px_6px_0_#2e3340] p-8 transition hover:-translate-y-1 ${tints[index % tints.length]}`}>
+          <article key={project.name} className={`flex flex-col rounded-none border-2 border-ink shadow-[6px_6px_0_#ff2b3a] p-8 transition hover:-translate-y-1 ${tints[index % tints.length]}`}>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{project.tag}</p>
             <h3 className="mt-4 font-display text-2xl font-semibold leading-snug">{project.name}</h3>
             <p className="mt-4 text-sm leading-relaxed text-ink/75">{project.description}</p>

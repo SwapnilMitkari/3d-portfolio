@@ -10,7 +10,7 @@ const Growth = () => {
 
       <div className="mt-14 grid gap-6 md:grid-cols-2">
         {growth.map((item) => (
-          <article key={item.title} className="rounded-none border-2 border-ink bg-white shadow-[6px_6px_0_#2e3340] p-8">
+          <article key={item.title} className="rounded-none border-2 border-ink bg-surface shadow-[6px_6px_0_#ff2b3a] p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{item.label}</p>
             <h3 className="mt-4 font-display text-2xl font-semibold leading-snug">{item.title}</h3>
             <p className="mt-4 text-sm leading-relaxed text-muted">{item.body}</p>
