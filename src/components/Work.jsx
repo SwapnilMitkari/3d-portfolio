@@ -17,7 +17,7 @@ const Work = () => {
 
       <div className="mt-14 grid gap-6 md:grid-cols-2">
         {projects.map((project, index) => (
-          <article key={project.name} className={`flex flex-col rounded-3xl p-8 transition hover:-translate-y-1 ${tints[index % tints.length]}`}>
+          <article key={project.name} className={`flex flex-col rounded-none border-2 border-ink shadow-[6px_6px_0_#2e3340] p-8 transition hover:-translate-y-1 ${tints[index % tints.length]}`}>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{project.tag}</p>
             <h3 className="mt-4 font-display text-2xl font-semibold leading-snug">{project.name}</h3>
             <p className="mt-4 text-sm leading-relaxed text-ink/75">{project.description}</p>

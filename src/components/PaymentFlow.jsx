@@ -6,7 +6,7 @@ const architecture = ["Tokenisation", "3-D Secure", "Settlement", "Reconciliatio
 
 const PaymentFlow = () => {
   return (
-    <div className="animate-fade-up mt-10 rounded-2xl border border-line bg-white p-5 shadow-sm [animation-delay:250ms]">
+    <div className="animate-fade-up mt-10 rounded-none border-2 border-ink bg-white p-5 shadow-[6px_6px_0_#2e3340] [animation-delay:250ms]">
       <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">How a payment moves</p>
 
       <div className="relative mt-6 flex items-start justify-between px-2">

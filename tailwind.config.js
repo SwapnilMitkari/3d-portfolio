@@ -11,8 +11,9 @@ export default {
         accent2: "#0ea5a4",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Poppins", "Inter", "sans-serif"],
+        sans: ["Archivo", "system-ui", "sans-serif"],
+        mono: ["\"Space Mono\"", "monospace"],
+        display: ["Anton", "Impact", "sans-serif"],
       },
       keyframes: {
         fadeUp: {

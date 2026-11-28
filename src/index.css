@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -13,25 +13,29 @@ body {
   @apply bg-white text-ink font-sans antialiased;
 }
 
+h1, h2, h3 {
+  text-transform: uppercase;
+}
+
 @layer components {
   .section {
     @apply mx-auto max-w-5xl px-6 sm:px-10 py-20 sm:py-24;
   }
 
   .heading {
-    @apply font-display text-3xl sm:text-4xl font-semibold leading-tight;
+    @apply font-display text-5xl sm:text-7xl leading-none tracking-tight;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-full bg-accent px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition hover:bg-accent2;
+    @apply inline-flex items-center justify-center rounded-none border-2 border-ink bg-accent px-7 py-3 font-mono text-sm font-bold uppercase tracking-wide text-white shadow-[5px_5px_0_#2e3340] transition hover:bg-accent2;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center rounded-full border border-ink px-7 py-3 text-sm font-semibold transition hover:bg-ink hover:text-white;
+    @apply inline-flex items-center justify-center rounded-none border-2 border-ink bg-white px-7 py-3 font-mono text-sm font-bold uppercase tracking-wide shadow-[5px_5px_0_#2e3340] transition hover:bg-ink hover:text-white;
   }
 
   .chip {
-    @apply rounded-full border border-line bg-white px-4 py-2 text-sm font-medium;
+    @apply rounded-none border-2 border-ink bg-white px-3 py-1.5 font-mono text-xs font-bold uppercase;
   }
 
   .field {

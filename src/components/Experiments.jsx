@@ -11,7 +11,7 @@ const Experiments = () => {
 
       <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {experiments.map((experiment) => (
-          <article key={experiment.brand} className={`flex flex-col items-center rounded-3xl p-8 text-center transition hover:-translate-y-1 ${experiment.tint}`}>
+          <article key={experiment.brand} className={`flex flex-col items-center rounded-none border-2 border-ink shadow-[6px_6px_0_#2e3340] p-8 text-center transition hover:-translate-y-1 ${experiment.tint}`}>
             <div className="phone">
               <ExperimentScene scene={experiment.scene} />
             </div>
