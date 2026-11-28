@@ -4,7 +4,7 @@ export const profile = {
   firstName: "Swapnil",
   lastName: "Mitkari",
   name: "Swapnil Mitkari",
-  role: "Product Manager · Fintech",
+  role: "Product Manager",
   email: "swapnil.mitkari2027@mastersunion.org",
   phone: "+91 8329924760",
   linkedin: "https://www.linkedin.com/in/swapnil-mitkari-4ab337171",
@@ -31,6 +31,7 @@ export const navLinks = [
   { label: "Beyond", href: "#beyond" },
 ];
 
+// Cases marked `confidential` keep their revenue figures out of the site entirely.
 export const caseFiles = [
   {
     id: "upi",
@@ -81,10 +82,11 @@ export const caseFiles = [
   },
   {
     id: "settlement",
+    confidential: true,
     pain: "Corporate settlement stuck on manual work.",
     org: "RBL Bank",
     product: "Corporate Payments",
-    metric: "₹50 Cr+",
+    metric: "",
     hook: "Corporate settlement ran on manual effort. We made it real time.",
     role: "AVP, Digital Payments & Acquiring",
     period: "Oct 2024 – Jun 2026",
@@ -96,16 +98,17 @@ export const caseFiles = [
     ],
     results: [
       { value: "80%", label: "Less manual effort" },
-      { value: "₹50 Cr+", label: "Revenue unlocked" },
+      { value: "", label: "Revenue unlocked", hidden: true },
     ],
     tags: ["Settlement", "Requirements", "Corporate payments"],
   },
   {
     id: "deposits",
+    confidential: true,
     pain: "No simple digital way to open a deposit.",
     org: "RBL Bank",
     product: "Term Deposits",
-    metric: "₹192 Cr+",
+    metric: "",
     hook: "Two new ways to open a deposit: on WhatsApp, and through GIFT City fund transfers.",
     role: "Senior Manager, Digital Payments",
     period: "Oct 2023 – Oct 2024",
@@ -118,7 +121,7 @@ export const caseFiles = [
     ],
     results: [
       { value: "5,000+", label: "Term deposits through WhatsApp in 2 months" },
-      { value: "₹192 Cr+", label: "Business revenue from GIFT City and digital deposits" },
+      { value: "", label: "Business revenue from GIFT City and digital deposits", hidden: true },
     ],
     tags: ["Discovery to launch", "WhatsApp Banking", "GIFT City"],
   },
@@ -156,7 +159,7 @@ export const archive = [
   { label: "Paytm POS onboarding · CEO Award '24" },
   { label: "Protectt.ai mobile banking security" },
   { label: "Disaster recovery · RTO/RPO 30→18 min" },
-  { label: "Darpan access tool · 3 days → 4 hours" },
+  { label: "Darpan · access for 400 branches, 3 days → 4 hours" },
   { label: "CRMNext across 400 branches" },
   { label: "QuickFarm · ₹0 → 4 lakh in 6 months" },
   { label: "Micro-Confidence app", href: "https://my-confidence-quest.lovable.app/" },
@@ -231,6 +234,10 @@ export const beyond = {
     audio: "/Seedhi_Si_Baat.mp3",
     audioTitle: "Seedhi Si Baat",
   },
+  cook: {
+    title: "Cook",
+    body: "I'm a good cook. It's the same instinct as product: taste as you go, and make it for the people at the table.",
+  },
   speaker: {
     title: "Speaker",
     body: "2nd of 450 in Maharashtra's state-level speech competition. Won a state-level Java vs Python debate against 800 participants.",
@@ -249,16 +256,17 @@ export const toolkit = {
   technical: ["Python", "Node.js", "Tableau", "IBM ACE", "CRMNext", "Figma", "JIRA", "AI stack"],
 };
 
-// The story behind "Who was it built for?" in the hero: how Swapnil thinks about products.
+// The story behind "Who was it built for?" in the hero: who Swapnil is, as a product manager and a person.
 // Each scene shows for 5 seconds. `em` is the word set in red italics.
 export const story = [
-  { art: "crowd", text: "Every product is built for a", em: "crowd." },
-  { art: "fail", text: "But pain shows up one person", em: "at a time." },
-  { art: "log", text: "To a dashboard, it's a", em: "metric." },
-  { art: "person", text: "To a person, it's a bad", em: "day." },
-  { art: "pile", text: "So teams add another", em: "banner." },
-  { art: "trace", text: "I'd rather ask why until I find the", em: "root cause." },
-  { art: "back", text: "Then build the thing that makes the pain", em: "disappear." },
-  { art: "result", text: "Fewer steps. Fewer calls. Fewer", em: "sighs." },
+  { art: "intro", text: "Hi, I'm Swapnil. I build", em: "products." },
+  { art: "fail", text: "Every product serves a crowd. But pain shows up one person", em: "at a time." },
+  { art: "person", text: "To a dashboard, it's a metric. To a person, it's a bad", em: "day." },
+  { art: "pile", text: "Most teams add another", em: "banner." },
+  { art: "trace", text: "I keep asking why until I hit the", em: "root cause." },
+  { art: "darpan", text: "Before AI was everywhere, I built Darpan. Access for 400 branches went from 3 days to", em: "4 hours." },
+  { art: "tap", text: "And I love payments, where one failed tap is someone's", em: "money." },
+  { art: "result", text: "So I build the fix, not the", em: "workaround." },
+  { art: "life", text: "Off the clock, I cook, write poems and ride", em: "horses." },
   { art: "end", text: "Swapnil turns customer pain into products that feel", em: "effortless." },
 ];

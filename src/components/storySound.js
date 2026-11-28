@@ -9,12 +9,14 @@ export const createStorySound = () => {
   const { ctx, master, tone, whoosh } = synth;
 
   const cues = {
-    // Soft pops as the crowd of dots appears
-    crowd: (t) => [0, 1, 2, 3, 4, 5].forEach((i) => tone(620 + i * 45, t + 0.15 + i * 0.14, 0.12, { gain: 0.1 })),
+    // A friendly hello, with a little sparkle
+    intro: (t) => {
+      [523.25, 659.25, 783.99].forEach((f, i) => tone(f, t + 0.2 + i * 0.12, 0.25, { type: "triangle", gain: 0.15 }));
+      tone(1567.98, t + 0.7, 0.2, { gain: 0.08 });
+      tone(2093, t + 0.82, 0.25, { gain: 0.06 });
+    },
     // A single error buzz as one person in the crowd turns red
     fail: (t) => tone(140, t + 0.6, 0.3, { type: "square", gain: 0.08 }),
-    // Keyboard ticks while the status line types out
-    log: (t) => Array.from({ length: 14 }, (_, i) => tone(1700 + (i % 3) * 160, t + 0.1 + i * 0.12, 0.03, { type: "square", gain: 0.035 })),
     // An anxious heartbeat
     person: (t) =>
       [0, 0.9, 1.8, 2.7].forEach((d) => {
@@ -29,16 +31,27 @@ export const createStorySound = () => {
       }),
     // A rising ping each time "why?" gets closer to the root cause
     trace: (t) => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, t + 0.3 + i * 1.1, 0.25, { type: "triangle", gain: 0.16 })),
-    // A whoosh along the way back, then a chime on arrival
-    back: (t) => {
-      whoosh(t + 0.3, 2.4);
-      tone(880, t + 2.8, 0.3, { type: "triangle", gain: 0.18 });
-      tone(1318.5, t + 2.95, 0.45, { type: "triangle", gain: 0.18 });
+    // Branches clicking on one by one, then a ding as 3 days becomes 4 hours
+    darpan: (t) => {
+      Array.from({ length: 20 }, (_, i) => tone(1100 + i * 30, t + 0.3 + i * 0.1, 0.03, { type: "square", gain: 0.03 }));
+      tone(1046.5, t + 2.6, 0.4, { type: "triangle", gain: 0.18 });
+      tone(1567.98, t + 2.72, 0.5, { type: "triangle", gain: 0.14 });
+    },
+    // A tap on Pay, then the payment fails
+    tap: (t) => {
+      tone(1800, t + 0.5, 0.03, { type: "square", gain: 0.08 });
+      tone(140, t + 0.9, 0.35, { type: "square", gain: 0.08 });
     },
     // A falling thud for the old steps, then a bright arpeggio for one tap
     result: (t) => {
       tone(196, t + 0.15, 0.35, { type: "sawtooth", gain: 0.05, slideTo: 98 });
       [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, t + 0.6 + i * 0.1, 0.3, { type: "triangle", gain: 0.14 }));
+    },
+    // A pan sizzling, a page turning, then hooves
+    life: (t) => {
+      whoosh(t + 0.3, 0.7, { gain: 0.1, from: 3000, to: 6000, type: "highpass" });
+      whoosh(t + 1.0, 0.25, { gain: 0.12, from: 800, to: 3000 });
+      [1.7, 1.9, 2.2, 2.4].forEach((d, i) => tone(i % 2 ? 300 : 380, t + d, 0.08, { gain: 0.3 }));
     },
     // A warm closing chord
     end: (t) => [261.63, 329.63, 392, 523.25].forEach((f) => tone(f, t + 0.2, 2.6, { gain: 0.08 })),

@@ -355,10 +355,6 @@ body {
   background-color: #e1262d;
 }
 
-.story-type {
-  animation: story-type 1.8s steps(30) both;
-}
-
 .story-shake {
   animation: story-shake 0.5s ease-in-out infinite;
 }
@@ -367,18 +363,35 @@ body {
   animation: story-pop 0.5s ease 0.6s both;
 }
 
-.story-return {
-  stroke-dasharray: 100;
-  animation: story-draw 2.5s ease-in-out 0.3s both;
-}
-
-.story-arrive {
-  fill: #111;
-  animation: story-arrive 2.8s ease both;
-}
-
 .story-pulse {
   animation: habit-pulse 2.4s ease-in-out infinite;
+}
+
+.story-light {
+  background-color: rgb(17 17 17 / 0.15);
+  animation: story-light 0.3s ease both;
+  animation-delay: calc(0.3s + var(--i) * 0.1s);
+}
+
+.story-tap {
+  animation: story-tap 0.4s ease 0.4s both;
+}
+
+.story-steam {
+  animation: story-steam 1.4s ease-in-out infinite;
+}
+
+@keyframes story-light {
+  to { background-color: #e1262d; }
+}
+
+@keyframes story-tap {
+  50% { transform: scale(0.88); }
+}
+
+@keyframes story-steam {
+  0%, 100% { opacity: 0.3; transform: translateY(2px); }
+  50% { opacity: 1; transform: translateY(-2px); }
 }
 
 @keyframes story-in {
@@ -394,11 +407,6 @@ body {
   from { opacity: 0; transform: scale(0.4); }
 }
 
-@keyframes story-type {
-  from { max-width: 0; }
-  to { max-width: 24rem; }
-}
-
 @keyframes story-shake {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-3px); }
@@ -407,16 +415,6 @@ body {
 
 @keyframes story-pop {
   from { opacity: 0; transform: scale(0.6); }
-}
-
-@keyframes story-draw {
-  from { stroke-dashoffset: 100; }
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes story-arrive {
-  0%, 85% { fill: #111; }
-  100% { fill: #22c55e; }
 }
 
 /* Keep the story's pacing even with reduced motion, so scenes don't skip */

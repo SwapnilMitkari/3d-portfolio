@@ -43,7 +43,7 @@ const Beyond = () => {
           </div>
           <div className="relative">
             <p className="font-serif text-3xl italic">Hello, I'm {profile.firstName}.</p>
-            <p className="text-sm text-muted">Product manager, rider, poet.</p>
+            <p className="text-sm text-muted">Product manager, poet, rider, cook.</p>
           </div>
         </Reveal>
 
@@ -67,11 +67,15 @@ const Beyond = () => {
           ))}
         </Card>
 
+        <Card label="Kitchen" title={beyond.cook.title}>
+          <p>{beyond.cook.body}</p>
+        </Card>
+
         <Card label="Stage" title={beyond.speaker.title}>
           <p>{beyond.speaker.body}</p>
         </Card>
 
-        <Card label="Giving back" title={beyond.volunteer.title}>
+        <Card label="Giving back" title={beyond.volunteer.title} className="md:col-span-3">
           <p>{beyond.volunteer.body}</p>
         </Card>
       </div>

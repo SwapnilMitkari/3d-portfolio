@@ -90,7 +90,7 @@ const Hero = () => {
               6+ yrs
             </span>
             <p className="max-w-xl text-lg leading-relaxed text-muted">
-              Most product problems start as a customer complaint. I find the pain, trace it to its root cause, and ship the fix, from failed payments to slow partner onboarding. Six years in fintech, from trainee to AVP.
+              Most product problems start as a customer complaint. I find the pain, trace it to its root cause, and ship the fix, from failed payments to slow partner onboarding. Six years building products, from trainee to AVP.
             </p>
           </div>
 

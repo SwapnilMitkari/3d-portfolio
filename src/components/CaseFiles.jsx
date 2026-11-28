@@ -13,6 +13,16 @@ const variants = {
 
 const pad = (n) => String(n).padStart(2, "0");
 
+// A blurred stand-in for a revenue figure that stays confidential. The real number is not in the page.
+const Masked = () => (
+  <span aria-label="Revenue figure kept confidential">
+    ₹
+    <span className="select-none blur-md" aria-hidden="true">
+      88 Cr+
+    </span>
+  </span>
+);
+
 const CaseModal = ({ study, index, onClose }) => {
   const closeRef = useRef(null);
 
@@ -85,8 +95,9 @@ const CaseModal = ({ study, index, onClose }) => {
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {study.results.map((result) => (
               <div key={result.label} className="rounded-2xl border border-line p-5">
-                <p className="text-4xl font-semibold tracking-tight">{result.value}</p>
+                <p className="text-4xl font-semibold tracking-tight">{result.hidden ? <Masked /> : result.value}</p>
                 <p className="mt-2 text-sm text-muted">{result.label}</p>
+                {result.hidden && <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">🔒 Kept in the vault</p>}
               </div>
             ))}
           </div>
@@ -146,7 +157,7 @@ const CaseFiles = () => {
               <div className="mt-10">
                 <p className={`font-mono text-[11px] uppercase tracking-[0.18em] ${look.meta}`}>Pain point</p>
                 <p className="mt-1 text-lg">{study.pain}</p>
-                <p className="mt-8 text-6xl font-semibold tracking-tight sm:text-7xl">{study.metric}</p>
+                <p className="mt-8 text-6xl font-semibold tracking-tight sm:text-7xl">{study.confidential ? <Masked /> : study.metric}</p>
                 <p className="mt-4 max-w-xl text-xl font-semibold leading-snug">{study.hook}</p>
                 <p className={`mt-3 text-sm ${look.meta}`}>
                   {study.role} · {study.period}
@@ -154,9 +165,11 @@ const CaseFiles = () => {
               </div>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <button type="button" onClick={() => setVaultIndex(index)} className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${look.vault}`}>
-                  See the real numbers 🔒
-                </button>
+                {study.confidential && (
+                  <button type="button" onClick={() => setVaultIndex(index)} className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${look.vault}`}>
+                    See the real numbers 🔒
+                  </button>
+                )}
                 <button type="button" onClick={() => setOpenIndex(index)} className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${look.open}`}>
                   Open the case →
                 </button>
