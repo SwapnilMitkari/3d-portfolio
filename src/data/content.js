@@ -273,3 +273,19 @@ export const story = [
   { art: "life", text: "Off the clock, I cook, write poems and ride", em: "horses." },
   { art: "end", text: "Swapnil turns customer pain into products that feel", em: "effortless." },
 ];
+
+// Mini Swapnil's guided tour from the nav pill. Each step scrolls to `target` and stays for 5 seconds.
+export const tourSteps = [
+  { target: '[data-tour="headline"]', title: "Hello", text: "Hi, I'm mini Swapnil. I'll walk you through Swapnil's work in about a minute." },
+  { target: '[data-tour="origin"]', title: "The path", text: "A Tier-2 engineering grad, an alt MBA, and six years of shipping. Not the usual route, on purpose." },
+  { target: '[data-tour="story"]', title: "Start here", text: "This 50-second story is the fastest way to know him. Sound on.", action: "story" },
+  { target: "#work", title: "Case files", text: "Five case files. Every one starts with a customer pain point." },
+  { target: '[data-tour="case-1"]', title: "Inside a case", text: "Open one to see the pain, what he did, and what changed." },
+  { target: "#archive", title: "The archive", text: "Fifteen more pieces of work, from Darpan to a grocery startup he co-founded." },
+  { target: "#path", title: "The path", text: "From Technology Trainee to AVP at RBL Bank, and now back in the classroom." },
+  { target: "#habits", title: "How he works", text: "Four habits, each with the number it moved." },
+  { target: "#playground", title: "Playground", text: "Concept screens he made for apps he uses every day." },
+  { target: "#numbers", title: "At scale", text: "The receipts: 8 lakh+ customers, 80+ features and a few awards." },
+  { target: "#beyond", title: "Off the clock", text: "Off the clock, he rides horses, writes poems and cooks well." },
+  { target: "#contact", title: "That's the tour", text: "That's everything. His inbox is open." },
+];

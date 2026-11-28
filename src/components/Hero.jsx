@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import Avatar from "./Avatar";
 import StoryPlayer from "./StoryPlayer";
@@ -39,6 +39,37 @@ const Crowd = () => (
 
 const Hero = () => {
   const [storyOpen, setStoryOpen] = useState(false);
+  const [showNudge, setShowNudge] = useState(false);
+
+  // First-time visitors get a nudge towards the story. Once they've watched it, it stops.
+  useEffect(() => {
+    let seen = false;
+    try {
+      seen = localStorage.getItem("story-seen") === "1";
+    } catch {
+      seen = false;
+    }
+    if (seen) return undefined;
+    const timer = setTimeout(() => setShowNudge(true), 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const openStory = useCallback(() => {
+    setStoryOpen(true);
+    setShowNudge(false);
+    try {
+      localStorage.setItem("story-seen", "1");
+    } catch {
+      // Private mode or blocked storage: the nudge simply shows again next time.
+    }
+  }, []);
+  const closeStory = useCallback(() => setStoryOpen(false), []);
+
+  // The guided tour can open the story too.
+  useEffect(() => {
+    window.addEventListener("story:open", openStory);
+    return () => window.removeEventListener("story:open", openStory);
+  }, [openStory]);
   const storySeconds = (story.length * 5).toString();
 
   return (
@@ -51,7 +82,7 @@ const Hero = () => {
 
       <div className="relative mx-auto grid max-w-6xl gap-14 px-6 pb-10 pt-16 sm:px-10 md:grid-cols-[1.35fr_1fr] md:items-center md:pt-24">
         <div>
-          <div className="flex animate-fade-up flex-wrap items-center gap-x-3 gap-y-1">
+          <div data-tour="origin" className="flex animate-fade-up flex-wrap items-center gap-x-3 gap-y-1">
             <span className="inline-flex items-center gap-2 rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs">
               <span className="h-3 w-3 rounded-sm bg-accent" />
               {profile.origin}
@@ -59,7 +90,7 @@ const Hero = () => {
             <span className="font-serif text-lg italic text-accent">{profile.originNote}</span>
           </div>
 
-          <h1 className="mt-4 animate-fade-up text-5xl font-semibold leading-[1.02] tracking-tight [animation-delay:100ms] sm:text-7xl">
+          <h1 data-tour="headline" className="mt-4 animate-fade-up text-5xl font-semibold leading-[1.02] tracking-tight [animation-delay:100ms] sm:text-7xl">
             <span className="border-b-2 border-dotted border-accent/50 pb-1">{profile.firstName}</span>{" "}
             <span className="text-ink/80">turns</span>
             <span className="mt-3 block text-ink/80">
@@ -98,28 +129,40 @@ const Hero = () => {
           </div>
 
           <div className="mt-8 flex animate-fade-up flex-wrap items-center gap-5 [animation-delay:300ms]">
-            <a href="#work" className="btn-dark !bg-accent !px-6 !py-3 hover:!bg-ink">
+            <button type="button" onClick={() => window.dispatchEvent(new Event("tour:start"))} className="btn-dark !bg-accent !px-6 !py-3 hover:!bg-ink">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20">▶</span>
-              Open the case files
-              <span className="border-l border-white/30 pl-3 text-white/70">5</span>
-            </a>
-            <a href="#beyond" className="text-sm font-medium text-accent hover:underline">
-              or meet the person behind them →
+              Take the tour
+              <span className="border-l border-white/30 pl-3 font-mono text-xs text-white/70">1:00</span>
+            </button>
+            <a href="#work" className="text-sm font-medium text-accent hover:underline">
+              or go straight to the case files →
             </a>
           </div>
         </div>
 
-        <div className="animate-fade-up rounded-3xl border border-line bg-surface/80 p-6 shadow-sm backdrop-blur [animation-delay:250ms]">
+        <div data-tour="story" className="relative animate-fade-up rounded-3xl border border-line bg-surface/80 p-6 shadow-sm backdrop-blur [animation-delay:250ms]">
+          {showNudge && (
+            <button
+              type="button"
+              onClick={openStory}
+              className="nudge-in absolute -top-6 left-4 flex items-center gap-2 rounded-2xl rounded-bl-none bg-ink py-1.5 pl-1.5 pr-3 text-sm font-medium text-white shadow-lg"
+            >
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white">
+                <Avatar face className="h-6 w-6" />
+              </span>
+              Psst! 50 seconds. Sound on 🔊
+            </button>
+          )}
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">One customer in the crowd</p>
           <div className="mt-8 flex justify-center">
             <Crowd />
           </div>
           <button
             type="button"
-            onClick={() => setStoryOpen(true)}
+            onClick={openStory}
             className="mt-10 flex w-full items-center justify-center gap-3 rounded-full bg-paper px-4 py-3 text-sm font-medium text-accent transition hover:bg-accent-soft"
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-[10px] text-white">▶</span>
+            <span className="cta-ping relative flex h-6 w-6 items-center justify-center rounded-full bg-accent text-[10px] text-white">▶</span>
             Who was it built for?
             <span className="font-mono text-xs text-muted">{storySeconds}s</span>
           </button>
@@ -134,7 +177,7 @@ const Hero = () => {
         <Coords />
       </div>
 
-      {storyOpen && <StoryPlayer onClose={() => setStoryOpen(false)} />}
+      {storyOpen && <StoryPlayer onClose={closeStory} />}
     </section>
   );
 };

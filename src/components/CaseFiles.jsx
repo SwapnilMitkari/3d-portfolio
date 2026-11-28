@@ -141,6 +141,7 @@ const CaseFiles = () => {
           return (
             <Reveal
               key={study.id}
+              data-tour={index === 0 ? "case-1" : undefined}
               delay={(index % 2) * 120}
               className={`flex flex-col justify-between rounded-3xl p-7 sm:p-9 ${look.card} ${index === caseFiles.length - 1 ? "md:col-span-2" : ""}`}
             >

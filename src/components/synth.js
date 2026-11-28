@@ -62,3 +62,11 @@ export const playVaultSound = () => {
 
   return ctx;
 };
+
+// A soft blip for each step of the guided tour.
+export const tourBlip = (synth) => {
+  if (!synth) return;
+  const t = synth.ctx.currentTime + 0.02;
+  synth.tone(880, t, 0.09, { type: "triangle", gain: 0.12 });
+  synth.tone(1318.5, t + 0.07, 0.12, { type: "triangle", gain: 0.08 });
+};
