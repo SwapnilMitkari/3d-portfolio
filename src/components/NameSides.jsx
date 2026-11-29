@@ -79,11 +79,6 @@ const NameSides = ({ onRolledChange }) => {
         </span>
       )}
 
-      {rolled && (
-        <span className="absolute -top-6 left-0 hidden whitespace-nowrap font-mono text-[11px] sm:inline font-normal tracking-normal text-muted" aria-hidden="true">
-          side {index + 1} of {sides.length}
-        </span>
-      )}
     </span>
   );
 };
