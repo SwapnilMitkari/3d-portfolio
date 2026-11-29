@@ -20,7 +20,7 @@ export const guide = [
   { id: "work", title: "Case files", note: "Five pain points, five products" },
   { id: "archive", title: "The archive", note: "More work, told quickly" },
   { id: "path", title: "The path", note: "From trainee to AVP" },
-  { id: "habits", title: "How I work", note: "Four habits, all with receipts" },
+  { id: "habits", title: "How I work", note: "Six habits, all with receipts" },
   { id: "playground", title: "Playground", note: "Concept screens for apps I use" },
   { id: "numbers", title: "At scale", note: "The numbers behind the work" },
   { id: "beyond", title: "Beyond the desk", note: "Horses, poems, people" },
@@ -124,6 +124,7 @@ export const caseFiles = [
     ],
     results: [
       { value: "5,000+", label: "Term deposits through WhatsApp in 2 months" },
+      { value: "+35%", label: "User engagement on WhatsApp Banking, with a 4% better ARPPU" },
       { value: "", label: "Business revenue from GIFT City and digital deposits", hidden: true },
     ],
     tags: ["Discovery to launch", "WhatsApp Banking", "GIFT City"],
@@ -187,26 +188,52 @@ export const path = [
   { org: "PICT, Pune", role: "BE, Information Technology · 8.36 CGPA", note: "President of IEEE '18, Vice President of Inc '19.", period: "2017 – 2020" },
 ];
 
+// How Swapnil works. Titles come from his LinkedIn About section; every number is his.
+export const habitsQuote =
+  "My focus is simple: turn complex banking problems into clean, scalable digital solutions that people actually use.";
+
 export const habits = [
   {
-    title: "Find the root cause first.",
-    body: "Failed payments looked like one problem. Root-cause analysis split them into fixable ones, and drop-off fell from 18% to 12%.",
+    title: "Build the right thing first.",
+    body: "Before anything gets built, I find out what's actually broken. On failed payments, root-cause analysis split one big problem into fixable ones.",
+    metric: "18% → 12%",
+    metricLabel: "drop-off after a failed payment",
     art: "scan",
   },
   {
+    title: "Meet customers where they already live.",
+    body: "WhatsApp Banking reimagined how customers interact with their bank, on a platform they already live on.",
+    metric: "+35%",
+    metricLabel: "user engagement, and a 4% better ARPPU",
+    art: "chat",
+  },
+  {
+    title: "Make internal tools as good as consumer products.",
+    body: "The people inside the bank are users too. The Employee Reference Feature gave branch teams the context to serve customers better, and Darpan cut access for 400 branches from 3 days to 4 hours.",
+    metric: "+40%",
+    metricLabel: "branch employee engagement",
+    art: "tool",
+  },
+  {
     title: "Score the roadmap in the open.",
-    body: "A RICE framework put every channel's request on the same scale. Roadmap decision time went from 65% to 40%.",
+    body: "A RICE framework put every channel's request on the same scale, so each one was judged on the same criteria.",
+    metric: "65% → 40%",
+    metricLabel: "roadmap decision cycle time",
     art: "bars",
   },
   {
     title: "Ship small, ship often.",
-    body: "A pod of six shipped 25+ user stories at a four-day cycle and halved release delays, from 12 days to 6.",
+    body: "A pod of six shipped 25+ user stories on a four-day cycle.",
+    metric: "12 → 6 days",
+    metricLabel: "release delays, halved",
     art: "cards",
   },
   {
-    title: "Grow people with the product.",
-    body: "A buddy programme and a holiday planner lifted sprint velocity from 40% to 72%.",
-    art: "people",
+    title: "Look after what's already shipped.",
+    body: "I built a product monitoring framework to track and govern maintenance investments across the products we'd shipped.",
+    metric: "−72%",
+    metricLabel: "product maintenance costs",
+    art: "cost",
   },
 ];
 
@@ -257,6 +284,7 @@ export const poems = [];
 export const toolkit = {
   business: ["Roadmap planning", "GTM strategy", "Strategic partnerships", "Release management", "Stakeholder management", "Customer experience"],
   technical: ["Python", "Node.js", "Tableau", "IBM ACE", "CRMNext", "Figma", "JIRA", "AI stack"],
+  certifications: ["CSPO", "PMP", "AlgoExpert"],
 };
 
 // The story behind "Who was it built for?" in the hero: who Swapnil is, as a product manager and a person.
@@ -283,7 +311,7 @@ export const tourSteps = [
   { target: '[data-tour="case-1"]', title: "Inside a case", text: "Open one to see the pain, what he did, and what changed." },
   { target: "#archive", title: "The archive", text: "Fifteen more pieces of work, from Darpan to a grocery startup he co-founded." },
   { target: "#path", title: "The path", text: "From Technology Trainee to AVP at RBL Bank, and now back in the classroom." },
-  { target: "#habits", title: "How he works", text: "Four habits, each with the number it moved." },
+  { target: "#habits", title: "How he works", text: "Six habits, each with the number it moved." },
   { target: "#playground", title: "Playground", text: "Concept screens he made for apps he uses every day." },
   { target: "#numbers", title: "At scale", text: "The receipts: 8 lakh+ customers, 80+ features and a few awards." },
   { target: "#beyond", title: "Off the clock", text: "Off the clock, he rides horses, writes poems and cooks well." },

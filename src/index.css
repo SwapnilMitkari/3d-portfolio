@@ -648,3 +648,14 @@ body {
 @keyframes pill-up {
   from { opacity: 0; transform: translateY(24px); }
 }
+
+/* Habits: maintenance cost bar shrinking by 72% (see Habits.jsx) */
+.habit-shrink {
+  width: 28%;
+  animation: habit-shrink 3s ease-in-out infinite alternate;
+}
+
+@keyframes habit-shrink {
+  0%, 15% { width: 100%; }
+  85%, 100% { width: 28%; }
+}

@@ -1,5 +1,5 @@
 import Reveal from "./Reveal";
-import { habits } from "../data/content";
+import { habits, habitsQuote } from "../data/content";
 
 const range = (n) => Array.from({ length: n }, (_, i) => i);
 
@@ -45,14 +45,59 @@ const Art = ({ type }) => {
       </div>
     );
 
-  // Two people, growing together
+  if (type === "chat")
+    // A banking chat on WhatsApp: the customer asks, the bank answers, done
+    return (
+      <div className="flex h-full flex-col justify-center gap-2 px-10">
+        {[
+          ["me", "Hi! Can I open an FD here?"],
+          ["bank", "Sure. How much, and for how long?"],
+          ["me", "1 lakh, 1 year"],
+          ["bank", "Done ✓ Your FD is open."],
+        ].map(([who, text], i) => (
+          <span
+            key={text}
+            className={`story-pop max-w-[80%] rounded-2xl px-3 py-1.5 text-xs ${who === "me" ? "self-end rounded-br-sm bg-[#d9fdd3] text-ink" : "self-start rounded-bl-sm bg-surface text-ink ring-1 ring-line"}`}
+            style={{ animationDelay: `${0.4 + i * 0.6}s` }}
+          >
+            {text}
+          </span>
+        ))}
+      </div>
+    );
+
+  if (type === "tool")
+    // An internal tool given a consumer-grade finish, with branch teams lighting up
+    return (
+      <div className="flex h-full items-center justify-center gap-6 px-6">
+        <div className="w-40 rounded-xl bg-surface p-3 shadow ring-1 ring-line">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-muted">Employee view</p>
+          <p className="mt-1 text-sm font-semibold">Customer context</p>
+          <div className="mt-2 grid gap-1">
+            {range(3).map((i) => (
+              <span key={i} className="habit-bar block h-1.5 rounded-full bg-accent/70" style={{ "--i": i, width: `${90 - i * 20}%` }} />
+            ))}
+          </div>
+        </div>
+        <div className="grid grid-cols-3 gap-1.5">
+          {range(9).map((i) => (
+            <span key={i} className="story-light h-4 w-4 rounded" style={{ "--i": i }} />
+          ))}
+        </div>
+      </div>
+    );
+
+  // Maintenance cost shrinking as the monitoring framework kicks in
   return (
-    <div className="flex h-full items-center justify-center gap-6">
-      {range(3).map((i) => (
-        <span key={i} className={`habit-pulse flex h-14 w-14 items-center justify-center rounded-full font-mono text-xs ${i === 1 ? "bg-accent text-white" : "bg-ink text-white"}`} style={{ "--i": i }}>
-          {["40%", "→", "72%"][i]}
-        </span>
-      ))}
+    <div className="flex h-full flex-col justify-center gap-3 px-10">
+      <span className="font-mono text-xs text-muted">Maintenance cost</span>
+      <span className="h-4 overflow-hidden rounded-full bg-surface ring-1 ring-line">
+        <span className="habit-shrink block h-full rounded-full bg-accent" />
+      </span>
+      <span className="flex justify-between font-mono text-[10px] text-muted">
+        <span>before</span>
+        <span>after · −72%</span>
+      </span>
     </div>
   );
 };
@@ -63,9 +108,13 @@ const Habits = () => {
       <Reveal>
         <p className="eyebrow">How I work</p>
         <h2 className="title">
-          Four <em>habits.</em>
+          Six <em>habits.</em>
         </h2>
         <p className="mt-4 max-w-2xl text-lg text-muted">Not principles on a poster. Each one comes with the number it moved.</p>
+        <blockquote className="mt-8 max-w-3xl border-l-4 border-accent pl-5">
+          <p className="font-serif text-2xl italic leading-snug sm:text-3xl">"{habitsQuote}"</p>
+          <footer className="mt-2 font-mono text-xs uppercase tracking-[0.18em] text-muted">From my LinkedIn</footer>
+        </blockquote>
       </Reveal>
 
       <div className="mt-14 border-t border-line">
@@ -75,6 +124,10 @@ const Habits = () => {
               <p className="font-serif text-7xl italic leading-none text-ink">{String(index + 1).padStart(2, "0")}</p>
               <h3 className="mt-4 text-3xl font-semibold tracking-tight">{habit.title}</h3>
               <p className="mt-3 max-w-md text-lg leading-relaxed text-muted">{habit.body}</p>
+              <p className="mt-5 flex flex-wrap items-baseline gap-x-3">
+                <span className="text-4xl font-semibold tracking-tight text-accent">{habit.metric}</span>
+                <span className="text-sm text-muted">{habit.metricLabel}</span>
+              </p>
             </div>
             <div className="h-52 rounded-3xl bg-paper ring-1 ring-line">
               <Art type={habit.art} />

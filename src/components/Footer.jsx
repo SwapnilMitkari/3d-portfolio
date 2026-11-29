@@ -19,6 +19,7 @@ const Footer = () => {
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Technical</p>
           <p className="mt-2 leading-relaxed">{toolkit.technical.join(" · ")}</p>
+          <p className="mt-2 text-muted">Certified: {toolkit.certifications.join(" · ")}</p>
         </div>
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Colour</p>
