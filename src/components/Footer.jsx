@@ -31,7 +31,7 @@ const Footer = () => {
         </div>
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Made with</p>
-          <p className="mt-2 leading-relaxed text-muted">React and Tailwind. Mini Swapnil is my own pixel-art mascot, redrawn in SVG.</p>
+          <p className="mt-2 leading-relaxed text-muted">React and Tailwind. Mini Swapnil is my own pixel-art mascot, redrawn in SVG, now in a hard hat.</p>
         </div>
       </div>
 

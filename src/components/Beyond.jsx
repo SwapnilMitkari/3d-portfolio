@@ -39,7 +39,7 @@ const Beyond = () => {
           />
           <p className="relative font-mono text-xs uppercase tracking-[0.18em] text-accent">Mini me</p>
           <div className="avatar-bob relative flex justify-center">
-            <Avatar className="h-56 w-auto" />
+            <Avatar className="h-auto w-full max-w-[18rem]" />
           </div>
           <div className="relative">
             <p className="font-serif text-3xl italic">Hello, I'm {profile.firstName}.</p>

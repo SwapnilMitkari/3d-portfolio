@@ -77,7 +77,7 @@ body {
   animation: avatar-bob 3.2s ease-in-out infinite;
 }
 
-/* Pixel mascot: glancing pupils, a blink, and a flickering idea spark */
+/* Pixel mascot: glancing pupils and a blink */
 .pixel-look {
   animation: pixel-look 5s steps(1) infinite;
 }
@@ -85,10 +85,6 @@ body {
 .pixel-blink {
   opacity: 0;
   animation: pixel-blink 4.6s steps(1) infinite;
-}
-
-.pixel-spark {
-  animation: pixel-spark 1.4s steps(1) infinite;
 }
 
 @keyframes avatar-bob {
@@ -106,12 +102,6 @@ body {
   0%, 93% { opacity: 0; }
   94%, 97% { opacity: 1; }
   98%, 100% { opacity: 0; }
-}
-
-@keyframes pixel-spark {
-  0%, 60% { opacity: 1; }
-  61%, 99% { opacity: 0.25; }
-  100% { opacity: 1; }
 }
 
 /* Guide pill spinner in the nav */
@@ -604,4 +594,48 @@ body {
   .cur * {
     transition: none !important;
   }
+}
+
+/* Builder mascot: the hammer swings, lands on the MVP brick, sparks fly (see Avatar.jsx) */
+.build-hammer {
+  transform-box: view-box;
+  transform-origin: 20px 19.6px;
+  animation: build-swing 1.4s ease-in-out infinite;
+}
+
+.build-sparks {
+  opacity: 0;
+  animation: build-sparks 1.4s steps(1) infinite;
+}
+
+.build-brick {
+  transform-box: view-box;
+  transform-origin: 28.5px 27px;
+  animation: build-brick 1.4s ease-out infinite;
+}
+
+@keyframes build-swing {
+  0%, 45% { transform: rotate(-42deg); }
+  68% { transform: rotate(5deg); }
+  76% { transform: rotate(-3deg); }
+  100% { transform: rotate(-42deg); }
+}
+
+@keyframes build-sparks {
+  0%, 67% { opacity: 0; }
+  68%, 80% { opacity: 1; }
+  81%, 100% { opacity: 0; }
+}
+
+@keyframes build-brick {
+  0%, 67% { transform: scaleY(1); }
+  70% { transform: scaleY(0.9); }
+  80%, 100% { transform: scaleY(1); }
+}
+
+/* With reduced motion, the hammer rests on the brick instead of freezing mid-air */
+@media (prefers-reduced-motion: reduce) {
+  .build-hammer { animation: none; transform: rotate(-12deg); }
+  .build-sparks { animation: none; opacity: 0; }
+  .build-brick { animation: none; }
 }
