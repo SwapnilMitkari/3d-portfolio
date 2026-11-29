@@ -520,3 +520,88 @@ body {
     animation-duration: 5000ms !important;
   }
 }
+
+/* Custom ring cursor (see src/components/Cursor.jsx) */
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+
+.cur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.cur.off {
+  opacity: 0;
+}
+
+.cur-ring {
+  position: absolute;
+  left: -11px;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #111;
+  box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff;
+  transition: left 0.18s ease, top 0.18s ease, width 0.18s ease, height 0.18s ease, border-color 0.18s, transform 0.12s;
+}
+
+.cur.hov .cur-ring {
+  left: -17px;
+  top: -17px;
+  width: 34px;
+  height: 34px;
+  border-color: #e1262d;
+}
+
+.cur.down .cur-ring {
+  transform: scale(0.82);
+}
+
+.cur-pill {
+  position: absolute;
+  left: 26px;
+  top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 8px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font: 600 13px/1.2 Inter, system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 0 0 2px #fff, 0 4px 14px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px) scale(0.96);
+  transition: opacity 0.15s, transform 0.18s ease, visibility 0s linear 0.15s;
+}
+
+.cur.hov.hasv .cur-pill {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.15s, transform 0.18s ease, visibility 0s;
+}
+
+.cur.fl .cur-pill {
+  left: auto;
+  right: 26px;
+}
+
+.cur.fb .cur-pill {
+  top: auto;
+  bottom: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cur * {
+    transition: none !important;
+  }
+}

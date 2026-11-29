@@ -1,4 +1,5 @@
 import Backdrop from "./components/Backdrop";
+import Cursor from "./components/Cursor";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import CaseFiles from "./components/CaseFiles";
@@ -18,6 +19,7 @@ const App = () => {
         Skip to content
       </a>
       <Backdrop />
+      <Cursor />
       <Navbar />
       <main>
         <Hero />

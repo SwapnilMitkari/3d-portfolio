@@ -36,7 +36,7 @@ const Contact = () => {
           <a href={`mailto:${profile.email}`} className="rounded-full bg-white px-5 py-2.5 text-sm font-medium text-accent transition hover:bg-ink hover:text-white">
             {profile.email}
           </a>
-          <button type="button" onClick={copyEmail} className="btn-light">
+          <button type="button" data-cursor="copy" onClick={copyEmail} className="btn-light">
             {copied ? "Copied ✓" : "Copy email"}
           </button>
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn-light">

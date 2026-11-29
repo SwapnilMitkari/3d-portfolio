@@ -167,11 +167,11 @@ const CaseFiles = () => {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 {study.confidential && (
-                  <button type="button" onClick={() => setVaultIndex(index)} className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${look.vault}`}>
+                  <button type="button" data-cursor="peek" onClick={() => setVaultIndex(index)} className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${look.vault}`}>
                     See the real numbers 🔒
                   </button>
                 )}
-                <button type="button" onClick={() => setOpenIndex(index)} className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${look.open}`}>
+                <button type="button" data-cursor="open" onClick={() => setOpenIndex(index)} className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${look.open}`}>
                   Open the case →
                 </button>
               </div>

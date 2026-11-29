@@ -129,7 +129,7 @@ const Hero = () => {
           </div>
 
           <div className="mt-8 flex animate-fade-up flex-wrap items-center gap-5 [animation-delay:300ms]">
-            <button type="button" onClick={() => window.dispatchEvent(new Event("tour:start"))} className="btn-dark !bg-accent !px-6 !py-3 hover:!bg-ink">
+            <button type="button" data-cursor="tour" onClick={() => window.dispatchEvent(new Event("tour:start"))} className="btn-dark !bg-accent !px-6 !py-3 hover:!bg-ink">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20">▶</span>
               Take the tour
               <span className="border-l border-white/30 pl-3 font-mono text-xs text-white/70">1:00</span>
@@ -144,6 +144,7 @@ const Hero = () => {
           {showNudge && (
             <button
               type="button"
+              data-cursor="play"
               onClick={openStory}
               className="nudge-in absolute -top-6 left-4 flex items-center gap-2 rounded-2xl rounded-bl-none bg-ink py-1.5 pl-1.5 pr-3 text-sm font-medium text-white shadow-lg"
             >
@@ -159,6 +160,7 @@ const Hero = () => {
           </div>
           <button
             type="button"
+            data-cursor="play"
             onClick={openStory}
             className="mt-10 flex w-full items-center justify-center gap-3 rounded-full bg-paper px-4 py-3 text-sm font-medium text-accent transition hover:bg-accent-soft"
           >

@@ -115,7 +115,7 @@ const VaultModal = ({ caseTitle, onClose }) => {
             <p className="font-serif text-xl italic text-accent">No vault. Just coffee.</p>
             <p className="text-sm text-muted">
               {profile.email}{" "}
-              <button type="button" onClick={copyEmail} className="font-semibold text-accent hover:underline">
+              <button type="button" data-cursor="copy" onClick={copyEmail} className="font-semibold text-accent hover:underline">
                 {copied ? "Copied ✓" : "Copy"}
               </button>
             </p>
