@@ -183,7 +183,7 @@ const Navbar = () => {
   return (
     <header className="sticky top-0 z-30 border-b border-line/70 bg-paper/90 backdrop-blur">
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3 sm:px-10">
-        <a href="#home" className="text-lg font-semibold tracking-tight">
+        <a href="#home" className="py-1.5 text-lg font-semibold tracking-tight">
           {profile.firstName[0]}.{profile.lastName}
         </a>
 

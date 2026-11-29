@@ -639,3 +639,12 @@ body {
   .build-sparks { animation: none; opacity: 0; }
   .build-brick { animation: none; }
 }
+
+/* Floating "Who was it built for?" pill for first-time visitors (see Hero.jsx) */
+.pill-up {
+  animation: pill-up 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+@keyframes pill-up {
+  from { opacity: 0; transform: translateY(24px); }
+}

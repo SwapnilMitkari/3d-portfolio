@@ -33,7 +33,7 @@ const Contact = () => {
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={`mailto:${profile.email}`} className="rounded-full bg-white px-5 py-2.5 text-sm font-medium text-accent transition hover:bg-ink hover:text-white">
+          <a href={`mailto:${profile.email}`} className="max-w-full break-all rounded-full bg-white px-5 py-2.5 text-sm font-medium text-accent transition hover:bg-ink hover:text-white">
             {profile.email}
           </a>
           <button type="button" data-cursor="copy" onClick={copyEmail} className="btn-light">
@@ -56,7 +56,7 @@ const Contact = () => {
           <div>
             <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">Elsewhere</dt>
             <dd className="mt-2">
-              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-block py-2 underline underline-offset-4">
                 GitHub
               </a>{" "}
               · {profile.phone}

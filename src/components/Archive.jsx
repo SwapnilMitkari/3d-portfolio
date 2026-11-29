@@ -19,7 +19,7 @@ const Archive = () => {
           <div className="mt-5 flex flex-wrap gap-2">
             {archive.map((item) =>
               item.href ? (
-                <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" className="chip border-ink/30 hover:border-accent hover:text-accent">
+                <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" className="chip border-ink/30 py-2 hover:border-accent hover:text-accent">
                   {item.label} ↗
                 </a>
               ) : (

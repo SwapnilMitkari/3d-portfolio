@@ -37,7 +37,7 @@ const Footer = () => {
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <p>© {new Date().getFullYear()} {profile.name}</p>
-        <a href="#home" className="hover:text-ink">
+        <a href="#home" className="inline-block py-2 hover:text-ink">
           Back to top ↑
         </a>
       </div>

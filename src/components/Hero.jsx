@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import Avatar from "./Avatar";
 import StoryPlayer from "./StoryPlayer";
@@ -37,9 +37,33 @@ const Crowd = () => (
   </div>
 );
 
+// A silent preview of the story inside its card: a few of its lines cycle, like a muted autoplay.
+const PREVIEW = story.slice(1, 5);
+const Preview = () => {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => setI((n) => (n + 1) % PREVIEW.length), 2800);
+    return () => clearInterval(timer);
+  }, []);
+  const line = PREVIEW[i];
+  return (
+    <p className="mt-6 flex min-h-[3.5rem] items-start justify-center gap-2 text-center text-sm font-medium text-ink/80" aria-hidden="true">
+      <span className="mt-0.5 shrink-0 rounded bg-ink px-1.5 py-0.5 font-mono text-[10px] text-white">PREVIEW 🔇</span>
+      <span key={i} className="tour-text">
+        {line.text} <em className="font-serif font-normal text-accent">{line.em}</em>
+      </span>
+    </p>
+  );
+};
+
 const Hero = () => {
   const [storyOpen, setStoryOpen] = useState(false);
   const [showNudge, setShowNudge] = useState(false);
+  const [seen, setSeen] = useState(true);
+  const [pillDismissed, setPillDismissed] = useState(false);
+  const [cardVisible, setCardVisible] = useState(true);
+  const [pillReady, setPillReady] = useState(false);
+  const cardRef = useRef(null);
 
   // First-time visitors get a nudge towards the story. Once they've watched it, it stops.
   useEffect(() => {
@@ -49,14 +73,20 @@ const Hero = () => {
     } catch {
       seen = false;
     }
+    setSeen(seen);
     if (seen) return undefined;
     const timer = setTimeout(() => setShowNudge(true), 1500);
-    return () => clearTimeout(timer);
+    const pillTimer = setTimeout(() => setPillReady(true), 4000);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(pillTimer);
+    };
   }, []);
 
   const openStory = useCallback(() => {
     setStoryOpen(true);
     setShowNudge(false);
+    setSeen(true);
     try {
       localStorage.setItem("story-seen", "1");
     } catch {
@@ -71,6 +101,17 @@ const Hero = () => {
     return () => window.removeEventListener("story:open", openStory);
   }, [openStory]);
   const storySeconds = (story.length * 5).toString();
+
+  // The floating pill only shows while the story card itself is off screen.
+  useEffect(() => {
+    const node = cardRef.current;
+    if (!node || !("IntersectionObserver" in window)) return undefined;
+    const observer = new IntersectionObserver(([entry]) => setCardVisible(entry.isIntersecting), { threshold: 0.4 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  const showPill = pillReady && !seen && !pillDismissed && !cardVisible && !storyOpen;
 
   return (
     <section id="home" className="relative overflow-hidden">
@@ -134,13 +175,13 @@ const Hero = () => {
               Take the tour
               <span className="border-l border-white/30 pl-3 font-mono text-xs text-white/70">1:00</span>
             </button>
-            <a href="#work" className="text-sm font-medium text-accent hover:underline">
+            <a href="#work" className="py-2 text-sm font-medium text-accent hover:underline">
               or go straight to the case files →
             </a>
           </div>
         </div>
 
-        <div data-tour="story" className="relative animate-fade-up rounded-3xl border border-line bg-surface/80 p-6 shadow-sm backdrop-blur [animation-delay:250ms]">
+        <div ref={cardRef} data-tour="story" className="relative animate-fade-up rounded-3xl border border-line bg-surface/80 p-6 shadow-sm backdrop-blur [animation-delay:250ms]">
           {showNudge && (
             <button
               type="button"
@@ -158,11 +199,12 @@ const Hero = () => {
           <div className="mt-8 flex justify-center">
             <Crowd />
           </div>
+          <Preview />
           <button
             type="button"
             data-cursor="play"
             onClick={openStory}
-            className="mt-10 flex w-full items-center justify-center gap-3 rounded-full bg-paper px-4 py-3 text-sm font-medium text-accent transition hover:bg-accent-soft"
+            className="mt-4 flex w-full items-center justify-center gap-3 rounded-full bg-paper px-4 py-3 text-sm font-medium text-accent transition hover:bg-accent-soft"
           >
             <span className="cta-ping relative flex h-6 w-6 items-center justify-center rounded-full bg-accent text-[10px] text-white">▶</span>
             Who was it built for?
@@ -178,6 +220,28 @@ const Hero = () => {
         </span>
         <Coords />
       </div>
+
+      {showPill && (
+        <div className="pill-up fixed inset-x-0 bottom-4 z-40 flex justify-center px-4">
+          <div className="flex items-center gap-1 rounded-full bg-ink p-1.5 pr-2 text-white shadow-2xl">
+            <button type="button" data-cursor="play" onClick={openStory} className="flex items-center gap-3 rounded-full py-1 pl-1 pr-3 text-left">
+              <span className="cta-ping relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-xs">▶</span>
+              <span className="leading-tight">
+                <span className="block text-sm font-semibold">Who was it built for?</span>
+                <span className="block text-[11px] text-white/60">A {storySeconds}-second story · sound on</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setPillDismissed(true)}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm text-white/60 hover:bg-white/10 hover:text-white"
+              aria-label="Close"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
 
       {storyOpen && <StoryPlayer onClose={closeStory} />}
     </section>
