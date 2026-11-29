@@ -151,11 +151,6 @@ body {
   animation-delay: calc(var(--i) * 0.2s);
 }
 
-.habit-card {
-  animation: habit-card 3.6s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -1.2s);
-}
-
 .habit-pulse {
   animation: habit-pulse 2.4s ease-in-out infinite;
   animation-delay: calc(var(--i) * 0.6s);
@@ -169,12 +164,6 @@ body {
 @keyframes habit-bar {
   from { transform: scaleX(0.35); }
   to { transform: scaleX(1); }
-}
-
-@keyframes habit-card {
-  0% { transform: translateX(-60px); opacity: 0; }
-  20%, 70% { transform: translateX(0); opacity: 1; }
-  100% { transform: translateX(60px); opacity: 0; }
 }
 
 @keyframes habit-pulse {
@@ -667,4 +656,20 @@ body {
 
 @keyframes side-letter {
   from { opacity: 0; transform: translateY(0.35em) rotate(6deg); }
+}
+
+/* QuickFarm habit: vegetables dropping into the basket (see Habits.jsx) */
+.veg-drop {
+  animation: veg-drop 2.8s ease-in infinite;
+  animation-delay: calc(var(--i) * 0.6s);
+}
+
+@keyframes veg-drop {
+  0% { transform: translateY(-10px); opacity: 0; }
+  15% { opacity: 1; }
+  55%, 100% { transform: translateY(80px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veg-drop { animation: none; transform: translateY(70px); opacity: 1; }
 }

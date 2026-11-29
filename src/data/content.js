@@ -185,7 +185,7 @@ export const path = [
   { org: "RBL Bank", role: "Senior Manager, Digital Payments", note: "WhatsApp Banking, GIFT City and digital deposits, API partner strategy.", period: "Oct '23 – Oct '24" },
   { org: "RBL Bank", role: "Manager, Digital Technology & API", note: "A 320+ API portfolio, mobile banking security, disaster recovery.", period: "Oct '21 – Oct '23" },
   { org: "RBL Bank", role: "Technology Trainee, API & Middleware", note: "Darpan access governance and the CRMNext rollout across 400 branches.", period: "Oct '20 – Oct '21" },
-  { org: "QuickFarm", role: "Co-founder", note: "An online grocery store: ₹0 to 4 lakh revenue in 6 months, 180 customers in 3 weeks.", period: "May '20 – Oct '20" },
+  { org: "QuickFarm", role: "Co-founder", note: "Organic vegetables delivered to your door, before Zepto: ₹0 to 4 lakh revenue in 6 months, 180 customers in 3 weeks.", period: "May '20 – Oct '20" },
   { org: "Grad2Live", role: "Business Development Intern", note: "100+ leads from market research and 5 client demos.", period: "Aug '20 – Oct '20" },
   { org: "PICT, Pune", role: "BE, Information Technology · 8.36 CGPA", note: "President of IEEE '18, Vice President of Inc '19.", period: "2017 – 2020" },
 ];
@@ -224,11 +224,11 @@ export const habits = [
     art: "bars",
   },
   {
-    title: "Ship small, ship often.",
-    body: "A pod of six shipped 25+ user stories on a four-day cycle.",
-    metric: "12 → 6 days",
-    metricLabel: "release delays, halved",
-    art: "cards",
+    title: "Spot the need before the market does.",
+    body: "In 2020, before Zepto, I co-founded QuickFarm: organic vegetables delivered to your door, grown from zero.",
+    metric: "₹0 → 4 lakh",
+    metricLabel: "revenue in 6 months, with 180 customers in the first 3 weeks",
+    art: "veg",
   },
   {
     title: "Look after what's already shipped.",

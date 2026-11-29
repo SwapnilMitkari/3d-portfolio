@@ -33,15 +33,25 @@ const Art = ({ type }) => {
       </div>
     );
 
-  if (type === "cards")
-    // User stories sliding through a short cycle
+  if (type === "veg")
+    // QuickFarm: organic vegetables dropping into a delivery basket, customers counting up
     return (
-      <div className="relative flex h-full items-center justify-center overflow-hidden">
-        {range(3).map((i) => (
-          <span key={i} className="habit-card absolute rounded-xl bg-surface px-5 py-3 text-sm font-medium shadow ring-1 ring-line" style={{ "--i": i }}>
-            Story #{24 + i} · 4 days
-          </span>
-        ))}
+      <div className="flex h-full items-center justify-center gap-8 px-6">
+        <div className="relative flex h-36 w-36 flex-col items-center justify-end">
+          {["🥕", "🥬", "🍅", "🌽"].map((veg, i) => (
+            <span key={veg} className="veg-drop absolute top-0 text-2xl" style={{ "--i": i, left: `${12 + i * 20}%` }}>
+              {veg}
+            </span>
+          ))}
+          <div className="relative z-10 w-full rounded-b-3xl rounded-t-md border-4 border-ink bg-[#d9a066] py-2 text-center font-mono text-[10px] font-bold uppercase tracking-wider text-ink">
+            QuickFarm
+          </div>
+        </div>
+        <div className="text-center">
+          <p className="text-3xl font-semibold tracking-tight text-ink">180</p>
+          <p className="font-mono text-[10px] uppercase tracking-wider text-muted">customers · 3 weeks</p>
+          <p className="mt-2 rounded-full bg-[#d9fdd3] px-2 py-0.5 text-[10px] font-semibold text-green-800">Organic · at your door</p>
+        </div>
       </div>
     );
 
