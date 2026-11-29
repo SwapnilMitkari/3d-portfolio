@@ -133,7 +133,7 @@ const Hero = () => {
             <span className="font-serif text-lg italic text-accent">{profile.originNote}</span>
           </div>
 
-          <h1 data-tour="headline" className="mt-4 animate-fade-up text-5xl font-semibold leading-[1.02] tracking-tight [animation-delay:100ms] sm:text-7xl">
+          <h1 data-tour="headline" className="mt-4 animate-fade-up text-[2.3rem] min-[380px]:text-5xl font-semibold leading-[1.02] tracking-tight [animation-delay:100ms] sm:text-7xl">
             <NameSides onRolledChange={setNameRolled} />{" "}
             <span className={`text-ink/80 transition-opacity duration-300 ${nameRolled ? "opacity-0" : ""}`}>turns</span>
             <span className="mt-3 block text-ink/80">

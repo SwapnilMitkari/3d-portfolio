@@ -44,7 +44,7 @@ const CaseModal = ({ study, index, onClose }) => {
         role="dialog"
         aria-modal="true"
         aria-labelledby={`case-${study.id}-title`}
-        className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl bg-surface p-7 shadow-2xl sm:rounded-3xl sm:p-10"
+        className="max-h-[92vh] w-full min-w-0 max-w-3xl overflow-y-auto rounded-t-3xl bg-surface p-7 shadow-2xl sm:rounded-3xl sm:p-10"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-6">
@@ -158,7 +158,7 @@ const CaseFiles = () => {
               <div className="mt-10">
                 <p className={`font-mono text-[11px] uppercase tracking-[0.18em] ${look.meta}`}>Pain point</p>
                 <p className="mt-1 text-lg">{study.pain}</p>
-                <p className="mt-8 text-6xl font-semibold tracking-tight sm:text-7xl">{study.confidential ? <Masked /> : study.metric}</p>
+                <p className="mt-8 text-5xl font-semibold tracking-tight min-[380px]:text-6xl sm:text-7xl">{study.confidential ? <Masked /> : study.metric}</p>
                 <p className="mt-4 max-w-xl text-xl font-semibold leading-snug">{study.hook}</p>
                 <p className={`mt-3 text-sm ${look.meta}`}>
                   {study.role} · {study.period}

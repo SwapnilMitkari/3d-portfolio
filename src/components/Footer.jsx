@@ -2,7 +2,7 @@ import { profile, toolkit } from "../data/content";
 
 const Footer = () => {
   return (
-    <footer className="mx-auto max-w-6xl px-6 pb-10 sm:px-10">
+    <footer className="mx-auto max-w-6xl px-6 pb-28 sm:px-10 sm:pb-10">
       <p className="text-[19vw] font-semibold leading-none tracking-tighter sm:text-[10rem] lg:text-[12rem]">
         {profile.firstName[0]}.<em className="font-serif font-normal text-accent">{profile.lastName}</em>
       </p>

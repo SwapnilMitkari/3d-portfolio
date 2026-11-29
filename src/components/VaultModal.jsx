@@ -67,7 +67,7 @@ const VaultModal = ({ caseTitle, onClose }) => {
         role="dialog"
         aria-modal="true"
         aria-labelledby="vault-title"
-        className="vault-in relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl border-4 border-ink bg-surface shadow-[10px_10px_0_#111]"
+        className="vault-in relative max-h-[92vh] w-full min-w-0 max-w-xl overflow-y-auto rounded-3xl border-4 border-ink bg-surface shadow-[10px_10px_0_#111]"
         onClick={(e) => e.stopPropagation()}
       >
         <header

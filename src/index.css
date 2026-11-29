@@ -673,3 +673,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .veg-drop { animation: none; transform: translateY(70px); opacity: 1; }
 }
+
+/* Keep the floating story pill out of the way while any pop-up is open */
+body:has([aria-modal="true"]) .pill-up {
+  display: none;
+}

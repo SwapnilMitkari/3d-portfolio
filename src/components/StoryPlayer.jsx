@@ -208,7 +208,7 @@ const StoryPlayer = ({ onClose }) => {
         role="dialog"
         aria-modal="true"
         aria-label={`Who was it built for? A ${story.length * 5}-second story`}
-        className="relative flex aspect-[3/4] w-full max-w-3xl flex-col rounded-3xl bg-surface p-6 shadow-2xl sm:aspect-[4/3] sm:p-10"
+        className="relative flex aspect-[3/4] w-full min-w-0 max-w-3xl flex-col rounded-3xl bg-surface p-6 shadow-2xl sm:aspect-[4/3] sm:p-10"
         onClick={(e) => e.stopPropagation()}
       >
         <span
