@@ -8,6 +8,8 @@ export const profile = {
   // The chip above the hero headline: the non-standard path, on purpose.
   origin: "Tier-2 engg · Alt MBA · 6 yrs shipping",
   originNote: "Not the usual PM path. That's the point.",
+  // Hover the name in the hero to roll through these.
+  sides: ["product builder", "pain-point hunter", "poet", "horse rider", "home cook"],
   email: "swapnil.mitkari2027@mastersunion.org",
   phone: "+91 8329924760",
   linkedin: "https://www.linkedin.com/in/swapnil-mitkari-4ab337171",
@@ -304,7 +306,7 @@ export const story = [
 
 // Mini Swapnil's guided tour from the nav pill. Each step scrolls to `target` and stays for 5 seconds.
 export const tourSteps = [
-  { target: '[data-tour="headline"]', title: "Hello", text: "Hi, I'm mini Swapnil. I'll walk you through Swapnil's work in about a minute." },
+  { target: '[data-tour="headline"]', title: "Hello", text: "Hi, I'm mini Swapnil. I'll walk you through Swapnil's work in about a minute. Try hovering his name, or tap it on a phone." },
   { target: '[data-tour="origin"]', title: "The path", text: "A Tier-2 engineering grad, an alt MBA, and six years of shipping. Not the usual route, on purpose." },
   { target: '[data-tour="story"]', title: "Start here", text: "This 50-second story is the fastest way to know him. Sound on.", action: "story" },
   { target: "#work", title: "Case files", text: "Five case files. Every one starts with a customer pain point." },

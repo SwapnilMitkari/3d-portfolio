@@ -12,6 +12,12 @@ const ICONS = {
       <path d="M10.5 5.5l-1.5 3.5-3.5 1.5 1.5-3.5z" fill="currentColor" />
     </>
   ),
+  sides: (
+    <>
+      <path d="M1.5 8s2.5-4.5 6.5-4.5S14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" />
+      <circle cx="8" cy="8" r="1.8" />
+    </>
+  ),
   peek: (
     <>
       <path d="M1.5 8s2.5-4.5 6.5-4.5S14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" />
@@ -34,7 +40,7 @@ const ICONS = {
   close: <path d="M4 4l8 8M12 4l-8 8" />,
 };
 
-const LABELS = { play: "Play", open: "Open", tour: "Tour", peek: "Peek", mail: "Email", copy: "Copy", visit: "Visit", go: "Go", close: "Close" };
+const LABELS = { sides: "Sides", play: "Play", open: "Open", tour: "Tour", peek: "Peek", mail: "Email", copy: "Copy", visit: "Visit", go: "Go", close: "Close" };
 
 // What a click on this element will do. An explicit data-cursor wins; links are inferred.
 const kindOf = (el) => {

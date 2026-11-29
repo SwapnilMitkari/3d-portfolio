@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import Avatar from "./Avatar";
+import NameSides from "./NameSides";
 import StoryPlayer from "./StoryPlayer";
 import { profile, story } from "../data/content";
 
@@ -59,6 +60,7 @@ const Preview = () => {
 const Hero = () => {
   const [storyOpen, setStoryOpen] = useState(false);
   const [showNudge, setShowNudge] = useState(false);
+  const [nameRolled, setNameRolled] = useState(false);
   const [seen, setSeen] = useState(true);
   const [pillDismissed, setPillDismissed] = useState(false);
   const [cardVisible, setCardVisible] = useState(true);
@@ -132,8 +134,8 @@ const Hero = () => {
           </div>
 
           <h1 data-tour="headline" className="mt-4 animate-fade-up text-5xl font-semibold leading-[1.02] tracking-tight [animation-delay:100ms] sm:text-7xl">
-            <span className="border-b-2 border-dotted border-accent/50 pb-1">{profile.firstName}</span>{" "}
-            <span className="text-ink/80">turns</span>
+            <NameSides onRolledChange={setNameRolled} />{" "}
+            <span className={`text-ink/80 transition-opacity duration-300 ${nameRolled ? "opacity-0" : ""}`}>turns</span>
             <span className="mt-3 block text-ink/80">
               <span className="relative inline-block">
                 <span className="relative z-10 border border-accent/60 bg-accent/5 px-1.5">customer pain</span>

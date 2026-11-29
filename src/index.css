@@ -659,3 +659,12 @@ body {
   0%, 15% { width: 100%; }
   85%, 100% { width: 28%; }
 }
+
+/* Name sides in the hero: letters drop in one by one (see NameSides.jsx) */
+.side-letter {
+  animation: side-letter 0.35s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+@keyframes side-letter {
+  from { opacity: 0; transform: translateY(0.35em) rotate(6deg); }
+}
