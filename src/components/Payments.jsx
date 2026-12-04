@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import useBackToClose from "./useBackToClose";
 
 import BrandLogo from "./BrandLogo";
 import Reveal from "./Reveal";
@@ -50,6 +51,7 @@ const Globe = ({ onPick }) => {
 
 // One shared shell for every pop-up in this section.
 const Sheet = ({ labelId, onClose, children, wide = true }) => {
+  useBackToClose(onClose);
   const closeRef = useRef(null);
   useEffect(() => {
     const previous = document.body.style.overflow;

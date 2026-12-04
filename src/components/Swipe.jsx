@@ -32,7 +32,7 @@ const Swipe = ({ label, children, grid = "", item = "w-[84%]", bleed = "-mx-6 px
       <ul
         ref={ref}
         aria-label={label}
-        className={`no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain ${gap} ${bleed} sm:mx-0 sm:overflow-visible sm:px-0 ${grid}`}
+        className={`no-scrollbar relative flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain ${gap} ${bleed} sm:mx-0 sm:overflow-visible sm:px-0 ${grid}`}
       >
         {Children.map(children, (child, i) => (
           <li className={`${item} shrink-0 snap-start sm:w-auto ${spans[i] || ""}`}>{child}</li>

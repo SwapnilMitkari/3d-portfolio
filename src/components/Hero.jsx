@@ -103,7 +103,11 @@ const Hero = () => {
   useEffect(() => {
     const node = cardRef.current;
     if (!node || !("IntersectionObserver" in window)) return undefined;
-    const observer = new IntersectionObserver(([entry]) => setCardVisible(entry.isIntersecting), { threshold: 0.4 });
+    const observer = new IntersectionObserver(([entry]) => setCardVisible(entry.isIntersecting), {
+      // Counts as visible while any of it (or the bubble just above it) is on screen, so the two never overlap.
+      threshold: 0,
+      rootMargin: "0px 0px 64px 0px",
+    });
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
@@ -121,7 +125,7 @@ const Hero = () => {
       <div className="relative mx-auto grid max-w-6xl gap-14 px-6 pb-10 pt-16 sm:px-10 md:grid-cols-[1.35fr_1fr] md:items-center md:pt-16">
         <div>
           <div data-tour="origin" className="flex animate-fade-up flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="inline-flex items-center gap-2 rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs">
+            <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-line bg-surface px-2 py-1 font-mono text-[10.5px] min-[380px]:px-2.5 min-[380px]:text-xs">
               <span className="h-3 w-3 rounded-sm bg-accent" />
               {profile.origin}
             </span>
@@ -137,7 +141,7 @@ const Hero = () => {
                 {["-left-1 -top-1", "-right-1 -top-1", "-bottom-1 -left-1", "-bottom-1 -right-1"].map((spot) => (
                   <span key={spot} className={`absolute z-20 h-2 w-2 border border-accent bg-surface ${spot}`} aria-hidden="true" />
                 ))}
-                <span className="absolute -top-3 left-3 z-20 hidden whitespace-nowrap rounded bg-accent px-1.5 py-0.5 font-mono text-[11px] font-medium leading-none tracking-normal text-white sm:inline">
+                <span className="absolute -top-3 left-3 z-20 whitespace-nowrap rounded bg-accent px-1.5 py-0.5 font-mono text-[10px] font-medium leading-none tracking-normal text-white sm:text-[11px]">
                   8 lakh+ users
                 </span>
                 <span

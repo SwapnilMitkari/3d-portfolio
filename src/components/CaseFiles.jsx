@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import useBackToClose from "./useBackToClose";
 
 import Reveal from "./Reveal";
 import Swipe from "./Swipe";
@@ -18,6 +19,7 @@ const Masked = () => (
 );
 
 const CaseModal = ({ study, index, onClose, onVault }) => {
+  useBackToClose(onClose);
   const closeRef = useRef(null);
 
   useEffect(() => {

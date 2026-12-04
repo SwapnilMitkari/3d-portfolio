@@ -437,8 +437,8 @@ body {
 }
 
 @keyframes tour-in {
-  from { opacity: 0; transform: translate(-50%, -8px); }
-  to { opacity: 1; transform: translate(-50%, 0); }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -622,7 +622,8 @@ body {
 }
 
 /* Keep the floating story pill out of the way while any pop-up is open */
-body:has([aria-modal="true"]) .pill-up {
+body:has([aria-modal="true"]) .pill-up,
+body:has([data-tour-panel]) .pill-up {
   display: none;
 }
 
@@ -650,3 +651,14 @@ body:has([aria-modal="true"]) .pill-up {
 /* Swipe rows on phones (see src/components/Swipe.jsx) */
 .no-scrollbar { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Nothing may widen the page on phones: browsers zoom out to fit when something pokes past the edge. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Jump links and the tour land below the sticky header, not under it. */
+html {
+  scroll-padding-top: 5rem;
+}

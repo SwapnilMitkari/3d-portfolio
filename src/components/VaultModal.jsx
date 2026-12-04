@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import useBackToClose from "./useBackToClose";
 
 import Avatar from "./Avatar";
 import { playVaultSound } from "./synth";
@@ -32,6 +33,7 @@ const VaultDoor = () => (
 );
 
 const VaultModal = ({ caseTitle, onClose }) => {
+  useBackToClose(onClose);
   const closeRef = useRef(null);
   const [copied, setCopied] = useState(false);
 

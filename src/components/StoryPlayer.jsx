@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import Avatar from "./Avatar";
+import useBackToClose from "./useBackToClose";
 import { createStorySound } from "./storySound";
 import { story } from "../data/content";
 
@@ -157,6 +158,18 @@ const StoryPlayer = ({ onClose }) => {
   const [playing, setPlaying] = useState(true);
   const closeRef = useRef(null);
   const last = story.length - 1;
+  useBackToClose(onClose);
+
+  // Switching apps, locking the phone or hiding the tab pauses the story and its sound.
+  useEffect(() => {
+    const onHide = () => document.hidden && setPlaying(false);
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", onHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", onHide);
+    };
+  }, []);
 
   useEffect(() => {
     const previous = document.body.style.overflow;
@@ -255,9 +268,16 @@ const StoryPlayer = ({ onClose }) => {
               </button>
             )}
             {index === last && (
-              <a href="#work" onClick={onClose} className="rounded-full border border-line px-4 py-2 text-sm font-medium hover:border-ink">
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  setTimeout(() => document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }), 80);
+                }}
+                className="rounded-full border border-line px-4 py-2 text-sm font-medium hover:border-ink"
+              >
                 See the case files →
-              </a>
+              </button>
             )}
           </div>
           <button ref={closeRef} type="button" onClick={onClose} className="rounded-full border border-line px-3 py-1.5 text-sm hover:border-ink">

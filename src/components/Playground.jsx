@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import useBackToClose from "./useBackToClose";
 
 import BrandLogo, { logosFor } from "./BrandLogo";
 import ExperimentScene from "./ExperimentScene";
@@ -17,6 +18,7 @@ const rows = [
 ];
 
 const ConceptSheet = ({ concept, onClose }) => {
+  useBackToClose(onClose);
   const closeRef = useRef(null);
   useEffect(() => {
     const previous = document.body.style.overflow;
@@ -141,7 +143,7 @@ const Playground = () => {
                 ) : (
                   <span className="h-2 w-2 rounded-full ring-1 ring-white/40" style={{ background: e.tint }} />
                 )}
-                <span className={logosFor[e.brand] ? "sr-only" : ""}>{e.brand}</span>
+                {!logosFor[e.brand] && <span>{e.brand}</span>}
               </span>
               <span className="mt-3 font-semibold leading-snug">{e.title}</span>
               <span className="mt-2 flex-1 text-xs leading-relaxed text-white/55">{e.why}</span>
