@@ -11,7 +11,7 @@ const pad = (n) => String(n).padStart(2, "0");
 const Globe = ({ onPick }) => {
   const at = Object.fromEntries(globePins.map((p) => [p.id, p]));
   return (
-    <svg viewBox="0 0 520 420" className="h-auto w-full" role="img" aria-label="A globe with payment routes between India, China, Brazil, Kenya, the USA and the card networks">
+    <svg viewBox="85 40 370 340" className="h-auto w-full" role="img" aria-label="A globe with payment routes between India, China, Brazil, Kenya, the USA and the card networks">
       <defs>
         <radialGradient id="globe-glow" cx="50%" cy="45%" r="55%">
           <stop offset="0%" stopColor="#E1262D" stopOpacity="0.18" />
@@ -297,30 +297,34 @@ const Payments = () => {
   return (
     <section id="payments" className="section !pt-10">
       <Reveal data-tour="payments" className="overflow-hidden rounded-[2rem] bg-ink text-white">
-        <div className="grid items-center gap-10 p-7 sm:p-12 lg:grid-cols-[1.1fr_1fr]">
+        <div className="grid items-center gap-6 p-6 sm:gap-10 sm:p-12 lg:grid-cols-[1.1fr_1fr]">
           <div className="min-w-0">
-            <div className="flex flex-wrap gap-2 font-mono text-xs">
+            <div className="flex flex-wrap gap-1.5 font-mono text-xs sm:gap-2">
               {paymentsHero.tags.map((t, i) => (
-                <span key={t} className={`rounded-full px-3 py-1 ${i === 0 ? "bg-accent" : "border border-white/25"}`}>
+                <span key={t} className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] sm:px-3 sm:text-xs ${i === 0 ? "bg-accent" : "border border-white/25"}`}>
                   {i === 0 && "● "}
                   {t}
                 </span>
               ))}
             </div>
-            <h3 className="mt-6 text-5xl font-semibold leading-none tracking-tight sm:text-7xl">
+            <h3 className="mt-5 text-[2.6rem] font-semibold leading-none tracking-tight sm:mt-6 sm:text-7xl">
               How payments work, <em className="font-serif font-normal text-accent">globally.</em>
             </h3>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">{paymentsHero.intro}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button type="button" data-cursor="open" onClick={() => openSystem("upi")} className="rounded-full bg-accent px-6 py-3 text-sm font-medium transition hover:bg-white hover:text-ink">
+            <p className="mt-4 max-w-xl leading-relaxed text-white/70 sm:mt-6 sm:text-lg">
+              <span className="sm:hidden">{paymentsHero.short}</span>
+              <span className="hidden sm:inline">{paymentsHero.intro}</span>
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2 sm:mt-8 sm:gap-3">
+              <button type="button" data-cursor="open" onClick={() => openSystem("upi")} className="rounded-full bg-accent px-5 py-2.5 sm:px-6 sm:py-3 text-sm font-medium transition hover:bg-white hover:text-ink">
                 Start with UPI →
               </button>
-              <button type="button" data-cursor="open" onClick={() => setShowBlueprint(true)} className="rounded-full border border-white/30 px-6 py-3 text-sm font-medium transition hover:bg-white hover:text-ink">
-                The 8 steps of any payment
+              <button type="button" data-cursor="open" onClick={() => setShowBlueprint(true)} className="rounded-full border border-white/30 px-5 py-2.5 sm:px-6 sm:py-3 text-sm font-medium transition hover:bg-white hover:text-ink">
+                <span className="sm:hidden">The 8 steps</span>
+                <span className="hidden sm:inline">The 8 steps of any payment</span>
               </button>
             </div>
           </div>
-          <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-3">
+          <div className="mx-auto w-full min-w-0 max-w-[19rem] rounded-3xl border border-white/10 bg-white/[0.03] p-2 sm:max-w-none sm:p-3">
             <Globe onPick={openSystem} />
             <p className="px-3 pb-2 text-center font-mono text-[10px] text-white/45">Tap a city to open its case</p>
           </div>

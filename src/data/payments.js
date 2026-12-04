@@ -3,6 +3,7 @@
 
 export const paymentsHero = {
   tags: ["15 systems", "6 deep dives", "1 blueprint"],
+  short: "Follow one real payment through each country's system, from the tap to the bank, and the design underneath.",
   intro:
     "Every country built its own way to pay. Follow one real payment through each of them, from the tap on a phone to the money landing in a bank, and see the system design that makes it work.",
 };

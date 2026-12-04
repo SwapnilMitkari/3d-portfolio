@@ -80,26 +80,35 @@ const Playground = () => {
   return (
     <section id="playground" className="section">
       <Reveal className="overflow-hidden rounded-[2rem] bg-ink text-white">
-        <div className="grid items-center gap-10 p-7 sm:p-12 lg:grid-cols-[1fr_1.05fr]">
+        <div className="grid items-center gap-6 p-6 sm:gap-10 sm:p-12 lg:grid-cols-[1fr_1.05fr]">
           <div className="min-w-0">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/50">On the side · Playground</p>
-            <h3 className="mt-5 text-5xl font-semibold leading-none tracking-tight sm:text-6xl">
-              Eight everyday apps, redesigned in <em className="font-serif font-normal text-accent">motion.</em>
-            </h3>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/70">
-              Concept screens for apps I use every day. Each one starts with a small moment of doubt, like waiting, paying or a failed payment, and uses motion to remove it.
+            <div className="mt-4 flex items-center gap-4 sm:mt-5 sm:block">
+              <h3 className="min-w-0 flex-1 text-[2.3rem] font-semibold leading-none tracking-tight sm:text-6xl">
+                Eight everyday apps, redesigned in <em className="font-serif font-normal text-accent">motion.</em>
+              </h3>
+              {/* Phones: one live screen beside the headline, at about half size. */}
+              <div className="h-[10.5rem] w-[5.8rem] shrink-0 -rotate-3 sm:hidden" aria-hidden="true">
+                <div className="phone origin-top-left scale-[0.55]">
+                  <ExperimentScene scene="qr" />
+                </div>
+              </div>
+            </div>
+            <p className="mt-4 max-w-lg leading-relaxed text-white/70 sm:mt-6 sm:text-lg">
+              <span className="sm:hidden">Small moments of doubt, like waiting or a failed payment, removed with motion.</span>
+              <span className="hidden sm:inline">Concept screens for apps I use every day. Each one starts with a small moment of doubt, like waiting, paying or a failed payment, and uses motion to remove it.</span>
             </p>
-            <div className="mt-8 flex flex-wrap gap-2 font-mono text-xs">
+            <div className="mt-5 flex flex-wrap gap-1.5 font-mono text-xs sm:mt-8 sm:gap-2">
               {["What it is", "Why it matters", "How the UX changes"].map((label, i) => (
-                <span key={label} className={`rounded-full px-3 py-1 ${i === 2 ? "bg-accent" : "border border-white/25"}`}>
+                <span key={label} className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] sm:px-3 sm:text-xs ${i === 2 ? "bg-accent" : "border border-white/25"}`}>
                   {label}
                 </span>
               ))}
             </div>
           </div>
-          <div className="flex min-w-0 justify-center pb-8 pt-2" aria-hidden="true">
+          <div className="hidden min-w-0 justify-center pb-8 pt-2 sm:flex" aria-hidden="true">
             {featured.map((e, i) => (
-              <div key={e.scene} className={`${i === 1 ? "block" : "hidden min-[420px]:block"} ${fan[i]}`}>
+              <div key={e.scene} className={fan[i]}>
                 <div className="phone">
                   <ExperimentScene scene={e.scene} />
                 </div>
