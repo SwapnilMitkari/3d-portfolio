@@ -6,7 +6,7 @@ export const profile = {
   name: "Swapnil Mitkari",
   role: "Product Manager",
   // The chip above the hero headline: the non-standard path, on purpose.
-  origin: "Tier-2 engg · Alt MBA · 6 yrs shipping",
+  origin: "Tier 2 Engg · 6 Yrs Shipping · Alt MBA",
   originNote: "Not the usual PM path. That's the point.",
   // Hover the name in the hero to roll through these.
   sides: ["product builder", "pain-point hunter", "poet", "horse rider", "home cook"],
