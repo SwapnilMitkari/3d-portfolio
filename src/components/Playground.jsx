@@ -1,3 +1,5 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+
 import ExperimentScene from "./ExperimentScene";
 import Reveal from "./Reveal";
 import { experiments } from "../data/experiments";
@@ -12,64 +14,123 @@ const rows = [
   ["UX", "ux"],
 ];
 
+const ConceptSheet = ({ concept, onClose }) => {
+  const closeRef = useRef(null);
+  useEffect(() => {
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/60 backdrop-blur-sm sm:items-center sm:p-6" onClick={onClose}>
+      <article
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="concept-title"
+        className="relative grid max-h-[92vh] w-full min-w-0 max-w-3xl overflow-y-auto rounded-t-3xl bg-surface shadow-2xl sm:rounded-3xl md:grid-cols-[auto_1fr]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex justify-center p-8" style={{ background: concept.soft }}>
+          <div className="phone phone-lg">
+            <ExperimentScene scene={concept.scene} />
+          </div>
+        </div>
+        <div className="p-7 sm:p-9">
+          <div className="flex items-start justify-between gap-4">
+            <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+              <span className="h-2.5 w-2.5 rounded-full" style={{ background: concept.tint }} />
+              Concept for {concept.brand}
+            </p>
+            <button ref={closeRef} type="button" onClick={onClose} className="rounded-full border border-line px-3 py-1 text-sm hover:border-ink">
+              Close ✕
+            </button>
+          </div>
+          <h3 id="concept-title" className="mt-3 text-3xl font-semibold tracking-tight">
+            {concept.title}
+          </h3>
+          <dl className="mt-6 grid gap-5">
+            {rows.map(([label, key]) => (
+              <div key={key}>
+                <dt className={`font-mono text-[11px] uppercase tracking-[0.18em] ${key === "ux" ? "text-accent" : "text-muted"}`}>
+                  {key === "ux" ? "How the UX changes" : label}
+                </dt>
+                <dd className={`mt-1 leading-relaxed ${key === "ux" ? "text-lg font-medium" : "text-muted"}`}>{concept[key]}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-8 text-xs text-muted">Speculative practice. Not affiliated with {concept.brand}.</p>
+        </div>
+      </article>
+    </div>
+  );
+};
+
 const Playground = () => {
+  const [open, setOpen] = useState(null);
+  const close = useCallback(() => setOpen(null), []);
+
   return (
     <section id="playground" className="section">
-      <Reveal className="grid items-center gap-10 overflow-hidden rounded-[2rem] bg-ink p-7 text-white sm:p-12 lg:grid-cols-[1fr_1.05fr]">
-        <div className="min-w-0">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/50">On the side · Playground</p>
-          <h2 className="mt-5 text-5xl font-semibold leading-none tracking-tight sm:text-6xl">
-            Eight everyday apps, redesigned in <em className="font-serif font-normal text-accent">motion.</em>
-          </h2>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/70">
-            Concept screens for apps I use every day. Each one starts with a small moment of doubt, like waiting, paying or a failed payment, and uses motion to remove it.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-2 font-mono text-xs">
-            {["What it is", "Why it matters", "How the UX changes"].map((label, i) => (
-              <span key={label} className={`rounded-full px-3 py-1 ${i === 2 ? "bg-accent" : "border border-white/25"}`}>
-                {label}
-              </span>
+      <Reveal className="overflow-hidden rounded-[2rem] bg-ink text-white">
+        <div className="grid items-center gap-10 p-7 sm:p-12 lg:grid-cols-[1fr_1.05fr]">
+          <div className="min-w-0">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/50">On the side · Playground</p>
+            <h3 className="mt-5 text-5xl font-semibold leading-none tracking-tight sm:text-6xl">
+              Eight everyday apps, redesigned in <em className="font-serif font-normal text-accent">motion.</em>
+            </h3>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/70">
+              Concept screens for apps I use every day. Each one starts with a small moment of doubt, like waiting, paying or a failed payment, and uses motion to remove it.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-2 font-mono text-xs">
+              {["What it is", "Why it matters", "How the UX changes"].map((label, i) => (
+                <span key={label} className={`rounded-full px-3 py-1 ${i === 2 ? "bg-accent" : "border border-white/25"}`}>
+                  {label}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="flex min-w-0 justify-center pb-8 pt-2" aria-hidden="true">
+            {featured.map((e, i) => (
+              <div key={e.scene} className={`${i === 1 ? "block" : "hidden min-[420px]:block"} ${fan[i]}`}>
+                <div className="phone">
+                  <ExperimentScene scene={e.scene} />
+                </div>
+              </div>
             ))}
           </div>
-          <p className="mt-6 text-xs text-white/40">Speculative practice. Not affiliated with any of these brands.</p>
         </div>
-        <div className="flex min-w-0 justify-center pb-8 pt-2" aria-hidden="true">
-          {featured.map((e, i) => (
-            <div key={e.scene} className={`hidden min-[420px]:block ${fan[i]} ${i === 1 ? "!block" : ""}`}>
-              <div className="phone">
-                <ExperimentScene scene={e.scene} />
-              </div>
-            </div>
-          ))}
-        </div>
-      </Reveal>
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {experiments.map((e, i) => (
-          <Reveal key={e.brand} as="figure" delay={(i % 4) * 90} className="flex flex-col overflow-hidden rounded-3xl border border-line bg-surface">
-            <div className="flex justify-center px-6 pb-6 pt-7" style={{ background: e.soft }}>
-              <div className="phone">
-                <ExperimentScene scene={e.scene} />
-              </div>
-            </div>
-            <figcaption className="flex flex-1 flex-col p-5">
-              <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-                <span className="h-2.5 w-2.5 rounded-full" style={{ background: e.tint }} />
-                Concept for {e.brand}
-              </p>
-              <p className="mt-1 text-lg font-semibold leading-snug">{e.title}</p>
-              <dl className="mt-4 grid gap-3 text-sm">
-                {rows.map(([label, key]) => (
-                  <div key={key} className="grid grid-cols-[2.6rem_1fr] gap-2">
-                    <dt className={`pt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] ${key === "ux" ? "text-accent" : "text-muted"}`}>{label}</dt>
-                    <dd className={`leading-relaxed ${key === "ux" ? "font-medium" : "text-muted"}`}>{e[key]}</dd>
-                  </div>
-                ))}
-              </dl>
-            </figcaption>
-          </Reveal>
-        ))}
-      </div>
+        <ol className="grid grid-cols-2 gap-px bg-white/10 sm:grid-cols-4" aria-label="Eight concepts">
+          {experiments.map((e) => (
+            <li key={e.brand} className="bg-ink">
+              <button
+                type="button"
+                data-cursor="open"
+                onClick={() => setOpen(e)}
+                className="group flex h-full w-full flex-col p-5 text-left transition hover:bg-white/[0.06] focus-visible:bg-white/[0.06] focus-visible:outline-none"
+              >
+                <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">
+                  <span className="h-2 w-2 rounded-full ring-1 ring-white/40" style={{ background: e.tint }} />
+                  {e.brand}
+                </span>
+                <span className="mt-3 font-semibold leading-snug">{e.title}</span>
+                <span className="mt-2 flex-1 text-xs leading-relaxed text-white/55">{e.why}</span>
+                <span className="mt-4 text-sm font-medium text-white/80 group-hover:text-white">See the concept →</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
+      <p className="mt-3 text-xs text-muted">Speculative practice. Not affiliated with any of these brands.</p>
+
+      {open && <ConceptSheet concept={open} onClose={close} />}
     </section>
   );
 };

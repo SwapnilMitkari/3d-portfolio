@@ -114,12 +114,12 @@ const Art = ({ type }) => {
 
 const Habits = () => {
   return (
-    <section id="habits" className="section">
+    <section id="habits" className="section !pt-10">
       <Reveal>
         <p className="eyebrow">How I work</p>
-        <h2 className="title">
+        <h3 className="title">
           Six <em>habits.</em>
-        </h2>
+        </h3>
         <p className="mt-4 max-w-2xl text-lg text-muted">Not principles on a poster. Each one comes with the number it moved.</p>
         <blockquote className="mt-8 max-w-3xl border-l-4 border-accent pl-5">
           <p className="font-serif text-2xl italic leading-snug sm:text-3xl">"{habitsQuote}"</p>
@@ -127,20 +127,20 @@ const Habits = () => {
         </blockquote>
       </Reveal>
 
-      <div className="mt-14 border-t border-line">
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {habits.map((habit, index) => (
-          <Reveal key={habit.title} className="grid gap-8 border-b border-line py-12 md:grid-cols-2 md:items-center">
-            <div className={index % 2 ? "md:order-2" : ""}>
-              <p className="font-serif text-7xl italic leading-none text-ink">{String(index + 1).padStart(2, "0")}</p>
-              <h3 className="mt-4 text-3xl font-semibold tracking-tight">{habit.title}</h3>
-              <p className="mt-3 max-w-md text-lg leading-relaxed text-muted">{habit.body}</p>
-              <p className="mt-5 flex flex-wrap items-baseline gap-x-3">
-                <span className="text-4xl font-semibold tracking-tight text-accent">{habit.metric}</span>
+          <Reveal key={habit.title} delay={(index % 3) * 80} className="flex flex-col overflow-hidden rounded-3xl border border-line bg-surface">
+            <div className="h-48 border-b border-line bg-paper">
+              <Art type={habit.art} />
+            </div>
+            <div className="flex flex-1 flex-col p-6">
+              <p className="font-serif text-3xl italic leading-none text-accent">{String(index + 1).padStart(2, "0")}</p>
+              <h4 className="mt-3 text-xl font-semibold leading-snug tracking-tight">{habit.title}</h4>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{habit.body}</p>
+              <p className="mt-5 border-t border-line pt-4">
+                <span className="block text-3xl font-semibold tracking-tight">{habit.metric}</span>
                 <span className="text-sm text-muted">{habit.metricLabel}</span>
               </p>
-            </div>
-            <div className="h-52 rounded-3xl bg-paper ring-1 ring-line">
-              <Art type={habit.art} />
             </div>
           </Reveal>
         ))}

@@ -4,13 +4,6 @@ import Reveal from "./Reveal";
 import VaultModal from "./VaultModal";
 import { caseFiles } from "../data/content";
 
-const variants = {
-  dark: { card: "bg-ink text-white", meta: "text-white/60", open: "bg-white text-ink hover:bg-accent hover:text-white", vault: "bg-white/10 text-white ring-1 ring-white/30 hover:bg-white/20" },
-  red: { card: "bg-accent text-white", meta: "text-white/75", open: "bg-ink text-white hover:bg-white hover:text-ink", vault: "bg-white/20 text-white ring-1 ring-white/40 hover:bg-white/30" },
-  light: { card: "border border-line bg-surface text-ink", meta: "text-muted", open: "bg-ink text-white hover:bg-accent", vault: "bg-ink/5 text-ink ring-1 ring-ink/20 hover:bg-ink/10" },
-  soft: { card: "bg-accent-soft text-ink", meta: "text-muted", open: "bg-ink text-white hover:bg-accent", vault: "bg-white/60 text-ink ring-1 ring-ink/20 hover:bg-white" },
-};
-
 const pad = (n) => String(n).padStart(2, "0");
 
 // A blurred stand-in for a revenue figure that stays confidential. The real number is not in the page.
@@ -23,7 +16,7 @@ const Masked = () => (
   </span>
 );
 
-const CaseModal = ({ study, index, onClose }) => {
+const CaseModal = ({ study, index, onClose, onVault }) => {
   const closeRef = useRef(null);
 
   useEffect(() => {
@@ -103,6 +96,12 @@ const CaseModal = ({ study, index, onClose }) => {
           </div>
         </section>
 
+        {study.confidential && (
+          <button type="button" data-cursor="peek" onClick={onVault} className="mt-6 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition hover:bg-accent">
+            See the real numbers 🔒
+          </button>
+        )}
+
         <div className="mt-8 flex flex-wrap gap-2">
           {study.tags.map((tag) => (
             <span key={tag} className="chip">
@@ -120,67 +119,62 @@ const CaseFiles = () => {
   const [vaultIndex, setVaultIndex] = useState(null);
   const closeCase = useCallback(() => setOpenIndex(null), []);
   const closeVault = useCallback(() => setVaultIndex(null), []);
+  const openVault = useCallback(() => {
+    setVaultIndex(openIndex);
+    setOpenIndex(null);
+  }, [openIndex]);
 
   return (
-    <section id="work" className="section">
-      <Reveal className="grid gap-6 md:grid-cols-2 md:items-end">
-        <div>
-          <p className="eyebrow">Selected work</p>
-          <h2 className="title">
-            Five case <em>files.</em>
-          </h2>
+    <section id="work" className="section !pt-10">
+      <Reveal className="overflow-hidden rounded-[2rem] bg-ink text-white">
+        <div className="grid gap-8 p-7 sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/50">Selected work · RBL Bank</p>
+            <h3 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+              Five products, each built from a customer <em className="font-serif font-normal text-accent">pain.</em>
+            </h3>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/70">Pick any case to see the pain, what I did and what changed. Each one takes about two minutes to read.</p>
+          </div>
+          <dl className="grid grid-cols-3 gap-3">
+            {[
+              ["79→92%", "UPI success"],
+              ["320+", "APIs for partners"],
+              ["8 lakh+", "customers reached"],
+            ].map(([value, label]) => (
+              <div key={label} className="rounded-2xl bg-white/[0.06] p-4">
+                <dt className="sr-only">{label}</dt>
+                <dd className="text-2xl font-semibold tracking-tight sm:text-3xl">{value}</dd>
+                <dd className="mt-1 text-xs text-white/60">{label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <p className="text-lg text-muted md:max-w-md md:justify-self-end">
-          Five products, each built from a customer pain point. Open one to see the pain, what I did, and what changed.
-        </p>
+
+        <ol className="grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
+          {caseFiles.map((study, index) => (
+            <li key={study.id} className="bg-ink">
+              <button
+                type="button"
+                data-cursor="open"
+                data-tour={index === 0 ? "case-1" : undefined}
+                onClick={() => setOpenIndex(index)}
+                className="group flex h-full w-full flex-col p-6 text-left transition hover:bg-white/[0.06] focus-visible:bg-white/[0.06] focus-visible:outline-none"
+              >
+                <span className="flex items-center justify-between font-mono text-[11px] text-white/50">
+                  <span>Case {pad(index + 1)}</span>
+                  {study.confidential && <span aria-label="Revenue kept confidential">🔒</span>}
+                </span>
+                <span className="mt-4 text-lg font-semibold leading-snug">{study.product}</span>
+                <span className="mt-2 flex-1 text-sm leading-relaxed text-white/60">{study.pain}</span>
+                <span className="mt-5 text-3xl font-semibold tracking-tight text-accent">{study.confidential ? <Masked /> : study.metric}</span>
+                <span className="mt-4 text-sm font-medium text-white/80 group-hover:text-white">Open the case →</span>
+              </button>
+            </li>
+          ))}
+        </ol>
       </Reveal>
 
-      <div className="mt-14 grid gap-5 md:grid-cols-2">
-        {caseFiles.map((study, index) => {
-          const look = variants[study.variant];
-          return (
-            <Reveal
-              key={study.id}
-              data-tour={index === 0 ? "case-1" : undefined}
-              delay={(index % 2) * 120}
-              className={`flex flex-col justify-between rounded-3xl p-7 sm:p-9 ${look.card} ${index === caseFiles.length - 1 ? "md:col-span-2" : ""}`}
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-lg font-semibold">{study.org}</p>
-                  <p className={`text-sm ${look.meta}`}>{study.product}</p>
-                </div>
-                <p className={`font-mono text-xs ${look.meta}`}>
-                  {pad(index + 1)} / {pad(caseFiles.length)}
-                </p>
-              </div>
-
-              <div className="mt-10">
-                <p className={`font-mono text-[11px] uppercase tracking-[0.18em] ${look.meta}`}>Pain point</p>
-                <p className="mt-1 text-lg">{study.pain}</p>
-                <p className="mt-8 text-5xl font-semibold tracking-tight min-[380px]:text-6xl sm:text-7xl">{study.confidential ? <Masked /> : study.metric}</p>
-                <p className="mt-4 max-w-xl text-xl font-semibold leading-snug">{study.hook}</p>
-                <p className={`mt-3 text-sm ${look.meta}`}>
-                  {study.role} · {study.period}
-                </p>
-              </div>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                {study.confidential && (
-                  <button type="button" data-cursor="peek" onClick={() => setVaultIndex(index)} className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${look.vault}`}>
-                    See the real numbers 🔒
-                  </button>
-                )}
-                <button type="button" data-cursor="open" onClick={() => setOpenIndex(index)} className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${look.open}`}>
-                  Open the case →
-                </button>
-              </div>
-            </Reveal>
-          );
-        })}
-      </div>
-
-      {openIndex !== null && <CaseModal study={caseFiles[openIndex]} index={openIndex} onClose={closeCase} />}
+      {openIndex !== null && <CaseModal study={caseFiles[openIndex]} index={openIndex} onClose={closeCase} onVault={openVault} />}
       {vaultIndex !== null && <VaultModal caseTitle={caseFiles[vaultIndex].product} onClose={closeVault} />}
     </section>
   );

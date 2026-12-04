@@ -38,25 +38,6 @@ const Crowd = () => (
   </div>
 );
 
-// A silent preview of the story inside its card: a few of its lines cycle, like a muted autoplay.
-const PREVIEW = story.slice(1, 5);
-const Preview = () => {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const timer = setInterval(() => setI((n) => (n + 1) % PREVIEW.length), 2800);
-    return () => clearInterval(timer);
-  }, []);
-  const line = PREVIEW[i];
-  return (
-    <p className="mt-6 flex min-h-[3.5rem] items-start justify-center gap-2 text-center text-sm font-medium text-ink/80" aria-hidden="true">
-      <span className="mt-0.5 shrink-0 rounded bg-ink px-1.5 py-0.5 font-mono text-[10px] text-white">PREVIEW 🔇</span>
-      <span key={i} className="tour-text">
-        {line.text} <em className="font-serif font-normal text-accent">{line.em}</em>
-      </span>
-    </p>
-  );
-};
-
 const Hero = () => {
   const [storyOpen, setStoryOpen] = useState(false);
   const [showNudge, setShowNudge] = useState(false);
@@ -123,7 +104,7 @@ const Hero = () => {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto grid max-w-6xl gap-14 px-6 pb-10 pt-16 sm:px-10 md:grid-cols-[1.35fr_1fr] md:items-center md:pt-24">
+      <div className="relative mx-auto grid max-w-6xl gap-14 px-6 pb-10 pt-16 sm:px-10 md:grid-cols-[1.35fr_1fr] md:items-center md:pt-16">
         <div>
           <div data-tour="origin" className="flex animate-fade-up flex-wrap items-center gap-x-3 gap-y-1">
             <span className="inline-flex items-center gap-2 rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs">
@@ -201,7 +182,9 @@ const Hero = () => {
           <div className="mt-8 flex justify-center">
             <Crowd />
           </div>
-          <Preview />
+          <p className="mt-6 text-center text-sm font-medium text-ink/80">
+            One red dot in a crowd of 32. A short story about who I build for, and why.
+          </p>
           <button
             type="button"
             data-cursor="play"

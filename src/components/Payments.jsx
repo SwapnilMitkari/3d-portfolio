@@ -5,12 +5,6 @@ import { blueprint, blueprintAlways, globeArcs, globePins, paymentOverviews, pay
 
 const pad = (n) => String(n).padStart(2, "0");
 
-const looks = {
-  red: { card: "bg-accent text-white", meta: "text-white/75", accent: "text-white", btn: "bg-white text-accent hover:bg-ink hover:text-white" },
-  dark: { card: "bg-ink text-white", meta: "text-white/60", accent: "text-white", btn: "bg-white text-ink hover:bg-accent hover:text-white" },
-  light: { card: "border border-line bg-surface text-ink", meta: "text-muted", accent: "text-accent", btn: "bg-ink text-white hover:bg-accent" },
-};
-
 // A hand-drawn style globe with payment arcs between the six deep dives.
 // It holds the spot for the illustration that will be generated later.
 const Globe = ({ onPick }) => {
@@ -300,66 +294,59 @@ const Payments = () => {
   const openSystem = useCallback((id) => setOpen(paymentSystems.find((s) => s.id === id)), []);
 
   return (
-    <section id="payments" className="section">
-      <Reveal data-tour="payments" className="grid items-center gap-10 overflow-hidden rounded-[2rem] bg-ink p-7 text-white sm:p-12 lg:grid-cols-[1.1fr_1fr]">
-        <div className="min-w-0">
-          <div className="flex flex-wrap gap-2 font-mono text-xs">
-            {paymentsHero.tags.map((t, i) => (
-              <span key={t} className={`rounded-full px-3 py-1 ${i === 0 ? "bg-accent" : "border border-white/25"}`}>
-                {i === 0 && "● "}
-                {t}
-              </span>
-            ))}
+    <section id="payments" className="section !pt-10">
+      <Reveal data-tour="payments" className="overflow-hidden rounded-[2rem] bg-ink text-white">
+        <div className="grid items-center gap-10 p-7 sm:p-12 lg:grid-cols-[1.1fr_1fr]">
+          <div className="min-w-0">
+            <div className="flex flex-wrap gap-2 font-mono text-xs">
+              {paymentsHero.tags.map((t, i) => (
+                <span key={t} className={`rounded-full px-3 py-1 ${i === 0 ? "bg-accent" : "border border-white/25"}`}>
+                  {i === 0 && "● "}
+                  {t}
+                </span>
+              ))}
+            </div>
+            <h3 className="mt-6 text-5xl font-semibold leading-none tracking-tight sm:text-7xl">
+              How payments work, <em className="font-serif font-normal text-accent">globally.</em>
+            </h3>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">{paymentsHero.intro}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button type="button" data-cursor="open" onClick={() => openSystem("upi")} className="rounded-full bg-accent px-6 py-3 text-sm font-medium transition hover:bg-white hover:text-ink">
+                Start with UPI →
+              </button>
+              <button type="button" data-cursor="open" onClick={() => setShowBlueprint(true)} className="rounded-full border border-white/30 px-6 py-3 text-sm font-medium transition hover:bg-white hover:text-ink">
+                The 8 steps of any payment
+              </button>
+            </div>
           </div>
-          <h2 className="mt-6 text-5xl font-semibold leading-none tracking-tight sm:text-7xl">
-            How payments work, <em className="font-serif font-normal text-accent">globally.</em>
-          </h2>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">{paymentsHero.intro}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <button type="button" data-cursor="open" onClick={() => openSystem("upi")} className="rounded-full bg-accent px-6 py-3 text-sm font-medium transition hover:bg-white hover:text-ink">
-              Start with UPI →
-            </button>
-            <button type="button" data-cursor="open" onClick={() => setShowBlueprint(true)} className="rounded-full border border-white/30 px-6 py-3 text-sm font-medium transition hover:bg-white hover:text-ink">
-              The 8 steps of any payment
-            </button>
+          <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-3">
+            <Globe onPick={openSystem} />
+            <p className="px-3 pb-2 text-center font-mono text-[10px] text-white/45">Tap a city to open its case</p>
           </div>
         </div>
-        <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-3">
-          <Globe onPick={openSystem} />
-          <p className="px-3 pb-2 text-center font-mono text-[10px] text-white/45">Tap a city to open its case</p>
-        </div>
-      </Reveal>
 
-      <Reveal className="mt-16 flex flex-wrap items-end justify-between gap-4">
-        <h3 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Six case files, one <em className="font-serif font-normal text-accent">payment</em> each.
-        </h3>
-        <p className="text-muted">Tap a card to open the full case.</p>
-      </Reveal>
-
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {paymentSystems.map((s, i) => {
-          const look = looks[s.variant];
-          return (
-            <Reveal key={s.id} delay={(i % 3) * 100} className={`flex flex-col rounded-3xl p-7 ${look.card}`}>
-              <div className="flex items-start justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.12em]">
-                <span className={look.meta}>
+        <ol className="grid grid-cols-2 gap-px bg-white/10 sm:grid-cols-3 lg:grid-cols-6" aria-label="Six deep dives">
+          {paymentSystems.map((s) => (
+            <li key={s.id} className="bg-ink">
+              <button
+                type="button"
+                data-cursor="open"
+                onClick={() => setOpen(s)}
+                className="group flex h-full w-full flex-col p-5 text-left transition hover:bg-white/[0.06] focus-visible:bg-white/[0.06] focus-visible:outline-none"
+              >
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">
                   {s.country} · {s.year}
                 </span>
-                <span className={look.accent}>Deep dive</span>
-              </div>
-              <p className="mt-4 text-3xl font-semibold tracking-tight">{s.name}</p>
-              <p className={`text-sm ${s.variant === "light" ? "text-accent" : look.meta}`}>{s.owner}</p>
-              <p className="mt-4 leading-relaxed">{s.card}</p>
-              <p className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">{s.big}</p>
-              <p className={`text-sm ${look.meta}`}>{s.bigLabel}</p>
-              <button type="button" data-cursor="open" onClick={() => setOpen(s)} className={`mt-6 w-fit rounded-full px-5 py-2.5 text-sm font-medium transition ${look.btn}`}>
-                Open the case →
+                <span className="mt-3 text-lg font-semibold leading-tight">{s.name}</span>
+                <span className="mt-1 flex-1 text-xs leading-relaxed text-white/55">{s.card}</span>
+                <span className="mt-4 text-2xl font-semibold tracking-tight text-accent">{s.big}</span>
+                <span className="text-[11px] text-white/50">{s.bigLabel}</span>
+                <span className="mt-3 text-sm font-medium text-white/80 group-hover:text-white">Open →</span>
               </button>
-            </Reveal>
-          );
-        })}
-      </div>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
 
       <Reveal className="mt-5 rounded-3xl border border-line bg-surface p-6 sm:p-7">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -368,7 +355,7 @@ const Payments = () => {
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           {paymentOverviews.map((o) => (
-            <button key={o.name} type="button" onClick={() => setOverview(o)} className="rounded-full border border-line bg-paper px-3 py-1.5 font-mono text-xs transition hover:border-accent hover:text-accent">
+            <button key={o.name} type="button" onClick={() => setOverview(o)} className="rounded-full border border-line bg-paper px-3 py-2 font-mono text-xs transition hover:border-accent hover:text-accent">
               {o.code} · {o.name}
             </button>
           ))}

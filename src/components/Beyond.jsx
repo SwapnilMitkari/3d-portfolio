@@ -5,7 +5,7 @@ import { beyond, poems, profile } from "../data/content";
 const Card = ({ label, title, children, className = "" }) => (
   <Reveal className={`rounded-3xl border border-line bg-surface p-7 ${className}`}>
     <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">{label}</p>
-    <h3 className="mt-3 font-serif text-4xl italic">{title}</h3>
+    <h4 className="mt-3 font-serif text-4xl italic">{title}</h4>
     <div className="mt-3 leading-relaxed text-muted">{children}</div>
   </Reveal>
 );
@@ -25,9 +25,9 @@ const Beyond = () => {
     <section id="beyond" className="section">
       <Reveal>
         <p className="eyebrow">Off the clock</p>
-        <h2 className="title">
+        <h3 className="title">
           Beyond the <em>desk.</em>
-        </h2>
+        </h3>
       </Reveal>
 
       <div className="mt-14 grid gap-5 md:grid-cols-3">

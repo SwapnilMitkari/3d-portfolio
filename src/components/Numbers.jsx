@@ -7,9 +7,9 @@ const Numbers = () => {
       <Reveal className="grid gap-6 md:grid-cols-2 md:items-end">
         <div>
           <p className="eyebrow">The receipts</p>
-          <h2 className="title">
+          <h3 className="title">
             At <em>scale.</em>
-          </h2>
+          </h3>
         </div>
         <p className="text-lg text-muted md:max-w-md md:justify-self-end">The size of the products I worked on, and what they moved.</p>
       </Reveal>

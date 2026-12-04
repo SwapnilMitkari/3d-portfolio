@@ -23,9 +23,9 @@ const Path = () => {
       <Reveal className="grid gap-6 md:grid-cols-2 md:items-end">
         <div>
           <p className="eyebrow">Six years</p>
-          <h2 className="title">
+          <h3 className="title">
             The <em>path.</em>
-          </h2>
+          </h3>
         </div>
         <p className="text-lg text-muted md:max-w-md md:justify-self-end">
           A startup of my own, then nearly six years at one bank, from trainee to AVP. Now back in the classroom. The titles changed. The work kept getting closer to the customer.
