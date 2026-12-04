@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import BrandLogo from "./BrandLogo";
 import Reveal from "./Reveal";
 import Swipe from "./Swipe";
 import { blueprint, blueprintAlways, globeArcs, globePins, paymentOverviews, paymentsHero, paymentSystems } from "../data/payments";
@@ -95,6 +96,7 @@ const CaseSheet = ({ system, onClose }) => {
   return (
     <Sheet labelId={`pay-${s.id}`} onClose={onClose}>
       <header className="rounded-3xl bg-ink p-6 text-white sm:p-9">
+        <BrandLogo id={s.id} size="lg" className="mb-5" />
         <div className="flex flex-wrap gap-2 font-mono text-[11px]">
           {[s.country, `Launched ${s.year}`, s.owner].map((t) => (
             <span key={t} className="rounded-md bg-white/10 px-2 py-1">
@@ -273,6 +275,7 @@ const BlueprintSheet = ({ onClose }) => (
 
 const OverviewSheet = ({ item, onClose }) => (
   <Sheet labelId="pay-overview" onClose={onClose} wide={false}>
+    <BrandLogo id={item.name} size="lg" className="mb-4" />
     <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
       {item.code} · {item.year} · Overview
     </p>
@@ -347,10 +350,11 @@ const Payments = () => {
               onClick={() => setOpen(s)}
               className="group flex h-full w-full flex-col rounded-2xl bg-white/[0.06] p-5 text-left transition hover:bg-white/[0.1] focus-visible:bg-white/[0.1] focus-visible:outline-none sm:rounded-none sm:bg-ink sm:hover:bg-[#1c1c1c]"
             >
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">
+              <BrandLogo id={s.id} size="sm" className="self-start" />
+              <span className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">
                 {s.country} · {s.year}
               </span>
-              <span className="mt-3 text-lg font-semibold leading-tight">{s.name}</span>
+              <span className="mt-1 text-lg font-semibold leading-tight">{s.name}</span>
               <span className="mt-1 flex-1 text-xs leading-relaxed text-white/55">{s.card}</span>
               <span className="mt-4 text-2xl font-semibold tracking-tight text-accent">{s.big}</span>
               <span className="text-[11px] text-white/50">{s.bigLabel}</span>
@@ -367,7 +371,8 @@ const Payments = () => {
         </div>
         <div className="no-scrollbar -mx-6 mt-4 flex gap-2 overflow-x-auto px-6 sm:mx-0 sm:flex-wrap sm:px-0">
           {paymentOverviews.map((o) => (
-            <button key={o.name} type="button" onClick={() => setOverview(o)} className="shrink-0 whitespace-nowrap rounded-full border border-line bg-paper px-3 py-2 font-mono text-xs transition hover:border-accent hover:text-accent">
+            <button key={o.name} type="button" onClick={() => setOverview(o)} className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-paper px-3 py-2 font-mono text-xs transition hover:border-accent hover:text-accent">
+              <BrandLogo id={o.name} size="sm" className="-my-1 -ml-1.5 !h-6 !rounded-full !px-1.5 [&_img]:!h-3.5" />
               {o.code} · {o.name}
             </button>
           ))}

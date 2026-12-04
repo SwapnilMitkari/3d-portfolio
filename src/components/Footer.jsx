@@ -38,6 +38,9 @@ const Footer = () => {
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <p>© {new Date().getFullYear()} {profile.name}</p>
+        <p className="w-full max-w-xl sm:order-last">
+          All logos and trademarks belong to their respective companies. They are used only to identify the products discussed and do not imply affiliation or endorsement.
+        </p>
         <a href="#home" className="inline-block py-2 hover:text-ink">
           Back to top ↑
         </a>

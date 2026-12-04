@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import BrandLogo, { logosFor } from "./BrandLogo";
 import ExperimentScene from "./ExperimentScene";
 import Reveal from "./Reveal";
 import Swipe from "./Swipe";
@@ -46,7 +47,7 @@ const ConceptSheet = ({ concept, onClose }) => {
         <div className="p-7 sm:p-9">
           <div className="flex items-start justify-between gap-4">
             <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-              <span className="h-2.5 w-2.5 rounded-full" style={{ background: concept.tint }} />
+              {logosFor[concept.brand] ? <BrandLogo id={concept.brand} /> : <span className="h-2.5 w-2.5 rounded-full" style={{ background: concept.tint }} />}
               Concept for {concept.brand}
             </p>
             <button ref={closeRef} type="button" onClick={onClose} className="rounded-full border border-line px-3 py-1 text-sm hover:border-ink">
@@ -134,9 +135,13 @@ const Playground = () => {
               onClick={() => setOpen(e)}
               className="group flex h-full w-full flex-col rounded-2xl bg-white/[0.06] p-5 text-left transition hover:bg-white/[0.1] focus-visible:bg-white/[0.1] focus-visible:outline-none sm:rounded-none sm:bg-ink sm:hover:bg-[#1c1c1c]"
             >
-              <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">
-                <span className="h-2 w-2 rounded-full ring-1 ring-white/40" style={{ background: e.tint }} />
-                {e.brand}
+              <span className="flex h-6 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">
+                {logosFor[e.brand] ? (
+                  <BrandLogo id={e.brand} size="sm" />
+                ) : (
+                  <span className="h-2 w-2 rounded-full ring-1 ring-white/40" style={{ background: e.tint }} />
+                )}
+                <span className={logosFor[e.brand] ? "sr-only" : ""}>{e.brand}</span>
               </span>
               <span className="mt-3 font-semibold leading-snug">{e.title}</span>
               <span className="mt-2 flex-1 text-xs leading-relaxed text-white/55">{e.why}</span>
@@ -145,7 +150,7 @@ const Playground = () => {
           ))}
         </Swipe>
       </Reveal>
-      <p className="mt-3 text-xs text-muted">Speculative practice. Not affiliated with any of these brands.</p>
+      <p className="mt-3 text-xs text-muted">Speculative practice. Not affiliated with any of these brands. Logos belong to their companies.</p>
 
       {open && <ConceptSheet concept={open} onClose={close} />}
     </section>
