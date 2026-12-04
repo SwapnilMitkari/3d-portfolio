@@ -171,147 +171,94 @@ body {
   50% { transform: scale(1.15); }
 }
 
-/* Concept phone screens (see src/components/ExperimentScene.jsx) */
+/* Concept phone screens (see src/components/ExperimentScene.jsx). Every loop is 6 seconds. */
 .phone {
-  @apply relative h-72 w-40 shrink-0 overflow-hidden rounded-[2.2rem] border-[7px] border-ink bg-surface shadow-xl;
+  @apply relative h-[19rem] w-[10.5rem] shrink-0 overflow-hidden rounded-[2.2rem] border-[7px] border-ink bg-surface shadow-[0_24px_50px_-20px_rgba(0,0,0,0.45)];
+}
+.phone-lg {
+  @apply h-[22rem] w-[12rem];
 }
 
-.exp-route-car {
-  animation: exp-route 4s ease-in-out infinite alternate;
+.xp-fill { animation: xp-fill 4s ease-in-out infinite; }
+.xp-race-a { animation: xp-race-a 6s ease-out infinite; }
+.xp-race-b { animation: xp-race-b 6s ease-out infinite; }
+.xp-bike { animation: xp-bike 2.4s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+.xp-streak { animation: xp-bike 2.4s cubic-bezier(0.5, 0, 0.3, 1) infinite; animation-delay: calc(var(--i) * -0.05s - 0.08s); opacity: 0.6; }
+.xp-drop { opacity: 0; animation: xp-drop 6s ease-in infinite; animation-delay: calc(var(--i) * 0.9s); }
+.xp-line { opacity: 0; animation: xp-line 6s ease-out infinite; animation-delay: calc(var(--i) * 0.9s + 0.4s); }
+.xp-total { animation: xp-total 6s ease-in-out infinite; }
+.xp-star { color: #e5e7eb; animation: xp-star 6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.25s); }
+.xp-float { opacity: 0; animation: xp-float 6s ease-out infinite; animation-delay: calc(var(--i) * 1.4s + 1.4s); }
+.xp-ring { animation: xp-ring 6s linear infinite; }
+.xp-pop { animation: xp-pop 6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.5s); }
+.xp-blink { animation: xp-blink 1.2s ease-in-out infinite; }
+.xp-scan { animation: xp-scan 6s ease-in-out infinite; }
+.xp-paid { opacity: 0; animation: xp-paid 6s ease-in-out infinite; }
+.xp-select { animation: xp-select 6s ease-in-out infinite; }
+.xp-radio { animation: xp-radio 6s ease-in-out infinite; }
+.xp-pay { animation: xp-pay 6s ease-in-out infinite; }
+.xp-done { opacity: 0; animation: xp-done 6s ease-in-out infinite; }
+.xp-state-a { animation: xp-state-a 6s ease-in-out infinite; }
+.xp-state-b { animation: xp-state-b 6s ease-in-out infinite; }
+.xp-state-c { animation: xp-state-c 6s ease-in-out infinite; }
+.xp-spin { animation: xp-spin 0.8s linear infinite; }
+
+@keyframes xp-fill { from { width: 8%; } to { width: 92%; } }
+@keyframes xp-race-a { 0% { width: 0; } 30%, 100% { width: 38%; } }
+@keyframes xp-race-b { 0% { width: 0; } 70%, 100% { width: 100%; } }
+@keyframes xp-bike { from { left: -8%; } to { left: 104%; } }
+@keyframes xp-drop {
+  0% { opacity: 0; transform: translateY(-20px); }
+  8% { opacity: 1; }
+  18%, 85% { opacity: 1; transform: translateY(52px) scale(0.9); }
+  95%, 100% { opacity: 0; transform: translateY(52px); }
 }
-
-.exp-route-fill {
-  width: 60%;
-  animation: exp-grow 4s ease-in-out infinite alternate;
+@keyframes xp-line {
+  0% { opacity: 0; transform: translateX(-8px); }
+  8%, 85% { opacity: 1; transform: none; }
+  95%, 100% { opacity: 0; }
 }
-
-.exp-speed {
-  animation: exp-speed 1.2s linear infinite;
-  animation-delay: calc(var(--i) * -0.2s);
+@keyframes xp-total {
+  0%, 60% { transform: scale(1); }
+  66% { transform: scale(1.06); }
+  72%, 100% { transform: scale(1); }
 }
-
-.exp-drop-in {
-  animation: exp-drop 4s ease-in infinite;
-  animation-delay: calc(var(--i) * 0.7s);
+@keyframes xp-star { 0%, 10% { color: #e5e7eb; transform: scale(0.8); } 20% { transform: scale(1.25); } 28%, 90% { color: #f5b301; transform: scale(1); } 100% { color: #e5e7eb; } }
+@keyframes xp-float {
+  0% { opacity: 0; transform: translateY(14px); }
+  10%, 55% { opacity: 1; transform: none; }
+  70%, 100% { opacity: 0; transform: translateY(-14px); }
 }
-
-.exp-star {
-  color: #e5e7eb;
-  animation: exp-star 4s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 0.3s);
+@keyframes xp-ring { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 210; } }
+@keyframes xp-pop { 0%, 100% { transform: scale(0.6); opacity: 0.3; } 12%, 80% { transform: scale(1); opacity: 1; } }
+@keyframes xp-blink { 50% { opacity: 0.3; } }
+@keyframes xp-scan { 0% { top: 6px; } 25% { top: calc(100% - 8px); } 50% { top: 6px; } 100% { top: 6px; } }
+@keyframes xp-paid {
+  0%, 52% { opacity: 0; transform: scale(1.06); }
+  58%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
 }
+@keyframes xp-select { 0%, 15% { border-color: transparent; } 25%, 100% { border-color: #3395ff; } }
+@keyframes xp-radio { 0%, 15% { background: transparent; } 25%, 100% { background: #3395ff; } }
+@keyframes xp-pay { 0%, 30% { background: #9aa6bd; } 38%, 48% { background: #3395ff; transform: none; } 52% { transform: scale(0.95); } 56%, 100% { background: #3395ff; transform: none; } }
+@keyframes xp-done { 0%, 58% { opacity: 0; } 64%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes xp-state-a { 0%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@keyframes xp-state-b { 0%, 28% { opacity: 0; } 33%, 60% { opacity: 1; } 65%, 100% { opacity: 0; } }
+@keyframes xp-state-c { 0%, 60% { opacity: 0; transform: scale(0.95); } 66%, 100% { opacity: 1; transform: none; } }
+@keyframes xp-spin { to { transform: rotate(360deg); } }
 
-.exp-float {
-  animation: exp-float 3.6s ease-out infinite;
-  animation-delay: calc(var(--i) * 1.2s);
-}
+/* Payments globe (see src/components/Payments.jsx) */
+.globe-spin { animation: globe-spin 8s ease-in-out infinite; transform-origin: 260px 210px; }
+.globe-arc { animation: globe-arc 3s linear infinite; }
+.globe-ping { animation: globe-ping 2.4s ease-out infinite; }
+@keyframes globe-spin { 50% { transform: scaleX(0.82); } }
+@keyframes globe-arc { to { stroke-dashoffset: -40; } }
+@keyframes globe-ping { 0% { transform: scale(0.6); opacity: 0.5; } 100% { transform: scale(2); opacity: 0; } }
 
-.exp-shrink {
-  animation: exp-shrink 6s linear infinite;
-}
-
-.exp-pop {
-  animation: exp-pop 3s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 0.5s);
-}
-
-.exp-scan {
-  animation: exp-scan 2.4s ease-in-out infinite;
-}
-
-.exp-paid {
-  animation: exp-fade-in 3s ease-in-out infinite;
-}
-
-.exp-select {
-  animation: exp-select 3s ease-in-out infinite;
-}
-
-.exp-pay {
-  animation: exp-pay 3s ease-in-out infinite;
-}
-
-.exp-status-a { animation: exp-status-a 6s ease-in-out infinite; }
-.exp-status-b { animation: exp-status-b 6s ease-in-out infinite; }
-.exp-status-c { animation: exp-status-c 6s ease-in-out infinite; }
-
-@keyframes exp-route {
-  from { left: 12%; }
-  to { left: 84%; }
-}
-
-@keyframes exp-grow {
-  from { width: 10%; }
-  to { width: 80%; }
-}
-
-@keyframes exp-speed {
-  from { transform: translateX(40%); }
-  to { transform: translateX(-40%); }
-}
-
-@keyframes exp-drop {
-  0% { transform: translateY(-40px); opacity: 0; }
-  20% { opacity: 1; }
-  50%, 100% { transform: translateY(70px); opacity: 0; }
-}
-
-@keyframes exp-star {
-  0%, 15% { color: #e5e7eb; }
-  35%, 100% { color: #f5b301; }
-}
-
-@keyframes exp-float {
-  0% { transform: translateY(12px); opacity: 0; }
-  25% { opacity: 1; }
-  100% { transform: translateY(-50px); opacity: 0; }
-}
-
-@keyframes exp-shrink {
-  from { width: 100%; }
-  to { width: 0%; }
-}
-
-@keyframes exp-pop {
-  0%, 100% { transform: scale(0.6); opacity: 0.3; }
-  30%, 70% { transform: scale(1); opacity: 1; }
-}
-
-@keyframes exp-scan {
-  0% { top: 8px; }
-  50% { top: calc(100% - 12px); }
-  100% { top: 8px; }
-}
-
-@keyframes exp-fade-in {
-  0%, 30% { opacity: 0.2; }
-  50%, 100% { opacity: 1; }
-}
-
-@keyframes exp-select {
-  0%, 25% { border-color: transparent; }
-  40%, 100% { border-color: #e1262d; }
-}
-
-@keyframes exp-pay {
-  0%, 40% { background-color: #111111; }
-  55%, 100% { background-color: #e1262d; }
-}
-
-@keyframes exp-status-a {
-  0%, 30% { opacity: 1; }
-  36%, 100% { opacity: 0; }
-}
-
-@keyframes exp-status-b {
-  0%, 30% { opacity: 0; }
-  36%, 58% { opacity: 1; }
-  64%, 100% { opacity: 0; }
-}
-
-@keyframes exp-status-c {
-  0%, 62% { opacity: 0; }
-  68%, 100% { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  [class*="xp-"], .globe-spin, .globe-arc, .globe-ping { animation: none !important; }
+  .xp-paid, .xp-done, .xp-state-a, .xp-state-b { opacity: 0 !important; }
+  .xp-drop, .xp-line, .xp-float { opacity: 1 !important; }
 }
 
 /* Story player (see src/components/StoryPlayer.jsx) */

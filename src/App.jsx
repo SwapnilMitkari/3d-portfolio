@@ -3,6 +3,7 @@ import Cursor from "./components/Cursor";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import CaseFiles from "./components/CaseFiles";
+import Payments from "./components/Payments";
 import Archive from "./components/Archive";
 import Path from "./components/Path";
 import Habits from "./components/Habits";
@@ -24,6 +25,7 @@ const App = () => {
       <main>
         <Hero />
         <CaseFiles />
+        <Payments />
         <Archive />
         <Path />
         <Habits />

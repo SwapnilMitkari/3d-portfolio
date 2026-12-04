@@ -20,10 +20,11 @@ export const profile = {
 export const guide = [
   { id: "home", title: "Hi, I'm mini Swapnil", note: "Scroll and I'll walk you through" },
   { id: "work", title: "Case files", note: "Five pain points, five products" },
+  { id: "payments", title: "Payments, globally", note: "How 15 systems move money" },
   { id: "archive", title: "The archive", note: "More work, told quickly" },
   { id: "path", title: "The path", note: "From trainee to AVP" },
   { id: "habits", title: "How I work", note: "Six habits, all with receipts" },
-  { id: "playground", title: "Playground", note: "Concept screens for apps I use" },
+  { id: "playground", title: "Playground", note: "Eight apps, redesigned in motion" },
   { id: "numbers", title: "At scale", note: "The numbers behind the work" },
   { id: "beyond", title: "Beyond the desk", note: "Horses, poems, people" },
   { id: "contact", title: "Say hello", note: "My inbox is open" },
@@ -31,6 +32,7 @@ export const guide = [
 
 export const navLinks = [
   { label: "Work", href: "#work" },
+  { label: "Payments", href: "#payments" },
   { label: "Path", href: "#path" },
   { label: "Habits", href: "#habits" },
   { label: "Beyond", href: "#beyond" },
@@ -311,10 +313,11 @@ export const tourSteps = [
   { target: '[data-tour="story"]', title: "Start here", text: "This 50-second story is the fastest way to know him. Sound on.", action: "story" },
   { target: "#work", title: "Case files", text: "Five case files. Every one starts with a customer pain point." },
   { target: '[data-tour="case-1"]', title: "Inside a case", text: "Open one to see the pain, what he did, and what changed." },
+  { target: '[data-tour="payments"]', title: "Payments, globally", text: "How UPI, Alipay, Pix, M-Pesa, cards and FedNow really move money, one payment at a time. Tap a city on the globe." },
   { target: "#archive", title: "The archive", text: "Fifteen more pieces of work, from Darpan to a grocery startup he co-founded." },
   { target: "#path", title: "The path", text: "From Technology Trainee to AVP at RBL Bank, and now back in the classroom." },
   { target: "#habits", title: "How he works", text: "Six habits, each with the number it moved." },
-  { target: "#playground", title: "Playground", text: "Concept screens he made for apps he uses every day." },
+  { target: "#playground", title: "Playground", text: "Eight apps he redesigned in motion, each with what, why and how it changes the experience." },
   { target: "#numbers", title: "At scale", text: "The receipts: 8 lakh+ customers, 80+ features and a few awards." },
   { target: "#beyond", title: "Off the clock", text: "Off the clock, he rides horses, writes poems and cooks well." },
   { target: "#contact", title: "That's the tour", text: "That's everything. His inbox is open." },

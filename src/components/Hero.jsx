@@ -175,7 +175,7 @@ const Hero = () => {
             <button type="button" data-cursor="tour" onClick={() => window.dispatchEvent(new Event("tour:start"))} className="btn-dark !bg-accent !px-6 !py-3 hover:!bg-ink">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20">▶</span>
               Take the tour
-              <span className="border-l border-white/30 pl-3 font-mono text-xs text-white/70">1:00</span>
+              <span className="border-l border-white/30 pl-3 font-mono text-xs text-white/70">1:05</span>
             </button>
             <a href="#work" className="py-2 text-sm font-medium text-accent hover:underline">
               or go straight to the case files →
