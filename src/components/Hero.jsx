@@ -58,11 +58,25 @@ const Hero = () => {
     }
     setSeen(seen);
     if (seen) return undefined;
-    const timer = setTimeout(() => setShowNudge(true), 1500);
-    const pillTimer = setTimeout(() => setPillReady(true), 4000);
+    // Mini Swapnil says hello first. The story nudges wait until he has been answered.
+    let timer;
+    let pillTimer;
+    const begin = () => {
+      timer = setTimeout(() => setShowNudge(true), 1200);
+      pillTimer = setTimeout(() => setPillReady(true), 4000);
+    };
+    let greeted = false;
+    try {
+      greeted = localStorage.getItem("guide-greeted") === "1";
+    } catch {
+      greeted = true;
+    }
+    if (greeted) begin();
+    else window.addEventListener("guide:greeted", begin, { once: true });
     return () => {
       clearTimeout(timer);
       clearTimeout(pillTimer);
+      window.removeEventListener("guide:greeted", begin);
     };
   }, []);
 

@@ -625,3 +625,24 @@ body {
 body:has([aria-modal="true"]) .pill-up {
   display: none;
 }
+
+/* Mini Swapnil's first-visit greeting (see Greeter in src/components/Navbar.jsx) */
+.greeter-in { animation: greeter-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.greeter-wave { animation: greeter-wave 1.6s ease-in-out 0.5s 3; transform-origin: 70% 70%; }
+.guide-face::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid #e1262d;
+  animation: guide-face 2s ease-out infinite;
+}
+@keyframes greeter-in { from { opacity: 0; transform: translateY(-12px) scale(0.95); } to { opacity: 1; transform: none; } }
+@media (min-width: 640px) {
+  @keyframes greeter-in { from { opacity: 0; transform: translate(-50%, -12px) scale(0.95); } to { opacity: 1; transform: translate(-50%, 0); } }
+}
+@keyframes greeter-wave { 0%, 60%, 100% { transform: rotate(0); } 15%, 45% { transform: rotate(18deg); } 30% { transform: rotate(-10deg); } }
+@keyframes guide-face { 0% { transform: scale(0.9); opacity: 0.9; } 100% { transform: scale(1.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .greeter-in, .greeter-wave, .guide-face::after { animation: none; }
+}
