@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import Swipe from "./Swipe";
 import { habits, habitsQuote } from "../data/content";
 
 const range = (n) => Array.from({ length: n }, (_, i) => i);
@@ -122,15 +123,15 @@ const Habits = () => {
         </h3>
         <p className="mt-4 max-w-2xl text-lg text-muted">Not principles on a poster. Each one comes with the number it moved.</p>
         <blockquote className="mt-8 max-w-3xl border-l-4 border-accent pl-5">
-          <p className="font-serif text-2xl italic leading-snug sm:text-3xl">"{habitsQuote}"</p>
+          <p className="font-serif text-xl italic leading-snug sm:text-3xl">"{habitsQuote}"</p>
           <footer className="mt-2 font-mono text-xs uppercase tracking-[0.18em] text-muted">From my LinkedIn</footer>
         </blockquote>
       </Reveal>
 
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <Swipe label="Six habits" className="mt-10" grid="sm:grid sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         {habits.map((habit, index) => (
-          <Reveal key={habit.title} delay={(index % 3) * 80} className="flex flex-col overflow-hidden rounded-3xl border border-line bg-surface">
-            <div className="h-48 border-b border-line bg-paper">
+          <div key={habit.title} className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface">
+            <div className="h-36 overflow-hidden border-b border-line bg-paper sm:h-48">
               <Art type={habit.art} />
             </div>
             <div className="flex flex-1 flex-col p-6">
@@ -142,9 +143,9 @@ const Habits = () => {
                 <span className="text-sm text-muted">{habit.metricLabel}</span>
               </p>
             </div>
-          </Reveal>
+          </div>
         ))}
-      </div>
+      </Swipe>
     </section>
   );
 };

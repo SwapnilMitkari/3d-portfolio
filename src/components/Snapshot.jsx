@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import Swipe from "./Swipe";
 import { profile, snapshot } from "../data/content";
 
 // The 30-second read: four answers a recruiter needs, each linking to its chapter.
@@ -22,21 +23,20 @@ const Snapshot = () => (
         </div>
       </div>
 
-      <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <Swipe label="The 30-second read" className="mt-8" grid="sm:grid sm:grid-cols-2 lg:grid-cols-4" item="w-[78%]">
         {snapshot.map((item, i) => (
-          <li key={item.q}>
-            <a
-              href={item.href}
-              className="group flex h-full flex-col rounded-2xl bg-paper p-5 ring-1 ring-line transition hover:-translate-y-0.5 hover:ring-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
-            >
-              <span className="font-serif text-3xl italic text-accent">{String(i + 1).padStart(2, "0")}</span>
-              <span className="mt-2 text-lg font-semibold">{item.q}</span>
-              <span className="mt-2 flex-1 text-sm leading-relaxed text-muted">{item.a}</span>
-              <span className="mt-4 text-sm font-medium text-accent group-hover:underline">{item.link} →</span>
-            </a>
-          </li>
+          <a
+            key={item.q}
+            href={item.href}
+            className="group flex h-full flex-col rounded-2xl bg-paper p-5 ring-1 ring-line transition hover:-translate-y-0.5 hover:ring-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            <span className="font-serif text-3xl italic text-accent">{String(i + 1).padStart(2, "0")}</span>
+            <span className="mt-2 text-lg font-semibold">{item.q}</span>
+            <span className="mt-2 flex-1 text-sm leading-relaxed text-muted">{item.a}</span>
+            <span className="mt-4 text-sm font-medium text-accent group-hover:underline">{item.link} →</span>
+          </a>
         ))}
-      </ol>
+      </Swipe>
     </Reveal>
   </section>
 );

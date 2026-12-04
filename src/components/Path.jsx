@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import Swipe from "./Swipe";
 import { path } from "../data/content";
 
 // Text badge in place of a company logo.
@@ -32,7 +33,21 @@ const Path = () => {
         </p>
       </Reveal>
 
-      <ol className="mt-14 border-t border-line">
+      <Swipe label="Career path" className="mt-8 sm:hidden" item="w-[80%]">
+        {path.map((step, index) => (
+          <div key={step.role} className={`flex h-full flex-col rounded-3xl p-6 ${step.now ? "bg-accent text-white" : "border border-line bg-surface"}`}>
+            <span className={`font-mono text-[11px] ${step.now ? "text-white/80" : "text-muted"}`}>
+              {step.now && "● "}
+              {step.period} · {String(index + 1).padStart(2, "0")}/{String(path.length).padStart(2, "0")}
+            </span>
+            <span className="mt-4 text-xl font-semibold">{step.org}</span>
+            <span className={`mt-1 text-sm font-medium ${step.now ? "" : "text-accent"}`}>{step.role}</span>
+            <span className={`mt-3 text-sm leading-relaxed ${step.now ? "text-white/85" : "text-muted"}`}>{step.note}</span>
+          </div>
+        ))}
+      </Swipe>
+
+      <ol className="mt-14 hidden border-t border-line sm:block">
         {path.map((step, index) => (
           <Reveal
             as="li"

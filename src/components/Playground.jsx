@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import ExperimentScene from "./ExperimentScene";
 import Reveal from "./Reveal";
+import Swipe from "./Swipe";
 import { experiments } from "../data/experiments";
 
 // The three phones fanned out in the hero card.
@@ -107,26 +108,33 @@ const Playground = () => {
           </div>
         </div>
 
-        <ol className="grid grid-cols-2 gap-px bg-white/10 sm:grid-cols-4" aria-label="Eight concepts">
+        <Swipe
+          label="Eight concepts"
+          dark
+          className="px-7 pb-7 sm:p-0"
+          bleed="-mx-7 px-7 scroll-px-7"
+          gap="gap-3 sm:gap-px"
+          item="w-[66%]"
+          grid="sm:grid sm:grid-cols-4 sm:bg-white/10"
+        >
           {experiments.map((e) => (
-            <li key={e.brand} className="bg-ink">
-              <button
-                type="button"
-                data-cursor="open"
-                onClick={() => setOpen(e)}
-                className="group flex h-full w-full flex-col p-5 text-left transition hover:bg-white/[0.06] focus-visible:bg-white/[0.06] focus-visible:outline-none"
-              >
-                <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">
-                  <span className="h-2 w-2 rounded-full ring-1 ring-white/40" style={{ background: e.tint }} />
-                  {e.brand}
-                </span>
-                <span className="mt-3 font-semibold leading-snug">{e.title}</span>
-                <span className="mt-2 flex-1 text-xs leading-relaxed text-white/55">{e.why}</span>
-                <span className="mt-4 text-sm font-medium text-white/80 group-hover:text-white">See the concept →</span>
-              </button>
-            </li>
+            <button
+              key={e.brand}
+              type="button"
+              data-cursor="open"
+              onClick={() => setOpen(e)}
+              className="group flex h-full w-full flex-col rounded-2xl bg-white/[0.06] p-5 text-left transition hover:bg-white/[0.1] focus-visible:bg-white/[0.1] focus-visible:outline-none sm:rounded-none sm:bg-ink sm:hover:bg-[#1c1c1c]"
+            >
+              <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">
+                <span className="h-2 w-2 rounded-full ring-1 ring-white/40" style={{ background: e.tint }} />
+                {e.brand}
+              </span>
+              <span className="mt-3 font-semibold leading-snug">{e.title}</span>
+              <span className="mt-2 flex-1 text-xs leading-relaxed text-white/55">{e.why}</span>
+              <span className="mt-4 text-sm font-medium text-white/80 group-hover:text-white">See the concept →</span>
+            </button>
           ))}
-        </ol>
+        </Swipe>
       </Reveal>
       <p className="mt-3 text-xs text-muted">Speculative practice. Not affiliated with any of these brands.</p>
 

@@ -5,7 +5,7 @@ const Archive = () => {
   return (
     <section id="archive" className="mx-auto max-w-6xl px-6 sm:px-10">
       <Reveal
-        className="grid gap-8 rounded-3xl border border-line p-7 sm:p-10 md:grid-cols-[auto_1fr_auto] md:items-center"
+        className="grid grid-cols-1 gap-8 rounded-3xl border border-line p-7 sm:p-10 md:grid-cols-[auto_1fr_auto] md:items-center"
         style={{ backgroundImage: "repeating-linear-gradient(135deg, transparent 0 14px, rgba(17,17,17,0.035) 14px 15px)" }}
       >
         <div>
@@ -13,10 +13,10 @@ const Archive = () => {
           <p className="mt-1 text-6xl font-semibold tracking-tight">+{archive.length}</p>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <p className="text-2xl font-semibold tracking-tight">More stories, some best told in person.</p>
           <p className="mt-1 text-muted">Six years of work that didn't fit in five case files. Linked ones open the real thing.</p>
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className="no-scrollbar -mx-7 mt-5 grid auto-cols-max grid-flow-col grid-rows-3 gap-2 overflow-x-auto px-7 sm:mx-0 sm:flex sm:flex-wrap sm:px-0">
             {archive.map((item) =>
               item.href ? (
                 <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" className="chip border-ink/30 py-2 hover:border-accent hover:text-accent">

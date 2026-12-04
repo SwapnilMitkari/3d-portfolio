@@ -1,13 +1,14 @@
 import Avatar from "./Avatar";
 import Reveal from "./Reveal";
+import Swipe from "./Swipe";
 import { beyond, poems, profile } from "../data/content";
 
 const Card = ({ label, title, children, className = "" }) => (
-  <Reveal className={`rounded-3xl border border-line bg-surface p-7 ${className}`}>
+  <div className={`h-full rounded-3xl border border-line bg-surface p-7 ${className}`}>
     <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">{label}</p>
     <h4 className="mt-3 font-serif text-4xl italic">{title}</h4>
     <div className="mt-3 leading-relaxed text-muted">{children}</div>
-  </Reveal>
+  </div>
 );
 
 // A horseshoe, drawn simply.
@@ -30,8 +31,13 @@ const Beyond = () => {
         </h3>
       </Reveal>
 
-      <div className="mt-14 grid gap-5 md:grid-cols-3">
-        <Reveal className="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl bg-accent-soft p-7 md:row-span-2">
+      <Swipe
+        label="Beyond the desk"
+        className="mt-10"
+        grid="sm:grid sm:grid-cols-2 sm:gap-5 md:grid-cols-3"
+        spans={["md:row-span-2", "", "", "", "", "sm:col-span-2 md:col-span-3"]}
+      >
+        <div className="relative flex h-full min-h-[360px] sm:min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl bg-accent-soft p-7 md:row-span-2">
           <div
             className="pointer-events-none absolute inset-0 opacity-50"
             style={{ backgroundImage: "radial-gradient(rgba(225,38,45,0.25) 1.5px, transparent 1.5px)", backgroundSize: "18px 18px" }}
@@ -45,7 +51,7 @@ const Beyond = () => {
             <p className="font-serif text-3xl italic">Hello, I'm {profile.firstName}.</p>
             <p className="text-sm text-muted">Product manager, poet, rider, cook.</p>
           </div>
-        </Reveal>
+        </div>
 
         <Card label="Equestrian" title={beyond.rider.title}>
           <div className="flex items-start gap-4">
@@ -75,10 +81,10 @@ const Beyond = () => {
           <p>{beyond.speaker.body}</p>
         </Card>
 
-        <Card label="Giving back" title={beyond.volunteer.title} className="md:col-span-3">
+        <Card label="Giving back" title={beyond.volunteer.title}>
           <p>{beyond.volunteer.body}</p>
         </Card>
-      </div>
+      </Swipe>
     </section>
   );
 };

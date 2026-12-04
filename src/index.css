@@ -646,3 +646,7 @@ body:has([aria-modal="true"]) .pill-up {
 @media (prefers-reduced-motion: reduce) {
   .greeter-in, .greeter-wave, .guide-face::after { animation: none; }
 }
+
+/* Swipe rows on phones (see src/components/Swipe.jsx) */
+.no-scrollbar { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

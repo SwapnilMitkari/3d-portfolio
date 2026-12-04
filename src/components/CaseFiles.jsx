@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import Reveal from "./Reveal";
+import Swipe from "./Swipe";
 import VaultModal from "./VaultModal";
 import { caseFiles } from "../data/content";
 
@@ -135,43 +136,50 @@ const CaseFiles = () => {
             </h3>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/70">Pick any case to see the pain, what I did and what changed. Each one takes about two minutes to read.</p>
           </div>
-          <dl className="grid grid-cols-3 gap-3">
+          <dl className="grid grid-cols-3 gap-2 sm:gap-3">
             {[
               ["79→92%", "UPI success"],
               ["320+", "APIs for partners"],
               ["8 lakh+", "customers reached"],
             ].map(([value, label]) => (
-              <div key={label} className="rounded-2xl bg-white/[0.06] p-4">
+              <div key={label} className="min-w-0 rounded-2xl bg-white/[0.06] p-3 sm:p-4">
                 <dt className="sr-only">{label}</dt>
-                <dd className="text-2xl font-semibold tracking-tight sm:text-3xl">{value}</dd>
+                <dd className="whitespace-nowrap text-lg font-semibold tracking-tight min-[380px]:text-xl sm:text-3xl">{value}</dd>
                 <dd className="mt-1 text-xs text-white/60">{label}</dd>
               </div>
             ))}
           </dl>
         </div>
 
-        <ol className="grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
+        <Swipe
+          label="Five case files"
+          dark
+          className="px-7 pb-7 sm:p-0"
+          bleed="-mx-7 px-7 scroll-px-7"
+          gap="gap-3 sm:gap-px"
+          item="w-[72%]"
+          grid="sm:grid sm:grid-cols-2 sm:bg-white/10 lg:grid-cols-5"
+        >
           {caseFiles.map((study, index) => (
-            <li key={study.id} className="bg-ink">
-              <button
-                type="button"
-                data-cursor="open"
-                data-tour={index === 0 ? "case-1" : undefined}
-                onClick={() => setOpenIndex(index)}
-                className="group flex h-full w-full flex-col p-6 text-left transition hover:bg-white/[0.06] focus-visible:bg-white/[0.06] focus-visible:outline-none"
-              >
-                <span className="flex items-center justify-between font-mono text-[11px] text-white/50">
-                  <span>Case {pad(index + 1)}</span>
-                  {study.confidential && <span aria-label="Revenue kept confidential">🔒</span>}
-                </span>
-                <span className="mt-4 text-lg font-semibold leading-snug">{study.product}</span>
-                <span className="mt-2 flex-1 text-sm leading-relaxed text-white/60">{study.pain}</span>
-                <span className="mt-5 text-3xl font-semibold tracking-tight text-accent">{study.confidential ? <Masked /> : study.metric}</span>
-                <span className="mt-4 text-sm font-medium text-white/80 group-hover:text-white">Open the case →</span>
-              </button>
-            </li>
+            <button
+              key={study.id}
+              type="button"
+              data-cursor="open"
+              data-tour={index === 0 ? "case-1" : undefined}
+              onClick={() => setOpenIndex(index)}
+              className="group flex h-full w-full flex-col rounded-2xl bg-white/[0.06] p-5 text-left transition hover:bg-white/[0.1] focus-visible:bg-white/[0.1] focus-visible:outline-none sm:rounded-none sm:bg-ink sm:p-6 sm:hover:bg-[#1c1c1c]"
+            >
+              <span className="flex items-center justify-between font-mono text-[11px] text-white/50">
+                <span>Case {pad(index + 1)}</span>
+                {study.confidential && <span aria-label="Revenue kept confidential">🔒</span>}
+              </span>
+              <span className="mt-4 text-lg font-semibold leading-snug">{study.product}</span>
+              <span className="mt-2 flex-1 text-sm leading-relaxed text-white/60">{study.pain}</span>
+              <span className="mt-5 text-3xl font-semibold tracking-tight text-accent">{study.confidential ? <Masked /> : study.metric}</span>
+              <span className="mt-4 text-sm font-medium text-white/80 group-hover:text-white">Open the case →</span>
+            </button>
           ))}
-        </ol>
+        </Swipe>
       </Reveal>
 
       {openIndex !== null && <CaseModal study={caseFiles[openIndex]} index={openIndex} onClose={closeCase} onVault={openVault} />}

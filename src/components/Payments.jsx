@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import Reveal from "./Reveal";
+import Swipe from "./Swipe";
 import { blueprint, blueprintAlways, globeArcs, globePins, paymentOverviews, paymentsHero, paymentSystems } from "../data/payments";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -325,27 +326,34 @@ const Payments = () => {
           </div>
         </div>
 
-        <ol className="grid grid-cols-2 gap-px bg-white/10 sm:grid-cols-3 lg:grid-cols-6" aria-label="Six deep dives">
+        <Swipe
+          label="Six deep dives"
+          dark
+          className="px-7 pb-7 sm:p-0"
+          bleed="-mx-7 px-7 scroll-px-7"
+          gap="gap-3 sm:gap-px"
+          item="w-[62%]"
+          grid="sm:grid sm:grid-cols-3 sm:bg-white/10 lg:grid-cols-6"
+        >
           {paymentSystems.map((s) => (
-            <li key={s.id} className="bg-ink">
-              <button
-                type="button"
-                data-cursor="open"
-                onClick={() => setOpen(s)}
-                className="group flex h-full w-full flex-col p-5 text-left transition hover:bg-white/[0.06] focus-visible:bg-white/[0.06] focus-visible:outline-none"
-              >
-                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">
-                  {s.country} · {s.year}
-                </span>
-                <span className="mt-3 text-lg font-semibold leading-tight">{s.name}</span>
-                <span className="mt-1 flex-1 text-xs leading-relaxed text-white/55">{s.card}</span>
-                <span className="mt-4 text-2xl font-semibold tracking-tight text-accent">{s.big}</span>
-                <span className="text-[11px] text-white/50">{s.bigLabel}</span>
-                <span className="mt-3 text-sm font-medium text-white/80 group-hover:text-white">Open →</span>
-              </button>
-            </li>
+            <button
+              key={s.id}
+              type="button"
+              data-cursor="open"
+              onClick={() => setOpen(s)}
+              className="group flex h-full w-full flex-col rounded-2xl bg-white/[0.06] p-5 text-left transition hover:bg-white/[0.1] focus-visible:bg-white/[0.1] focus-visible:outline-none sm:rounded-none sm:bg-ink sm:hover:bg-[#1c1c1c]"
+            >
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">
+                {s.country} · {s.year}
+              </span>
+              <span className="mt-3 text-lg font-semibold leading-tight">{s.name}</span>
+              <span className="mt-1 flex-1 text-xs leading-relaxed text-white/55">{s.card}</span>
+              <span className="mt-4 text-2xl font-semibold tracking-tight text-accent">{s.big}</span>
+              <span className="text-[11px] text-white/50">{s.bigLabel}</span>
+              <span className="mt-3 text-sm font-medium text-white/80 group-hover:text-white">Open →</span>
+            </button>
           ))}
-        </ol>
+        </Swipe>
       </Reveal>
 
       <Reveal className="mt-5 rounded-3xl border border-line bg-surface p-6 sm:p-7">
@@ -353,9 +361,9 @@ const Payments = () => {
           <p className="text-xl font-semibold">Nine more on the map</p>
           <p className="text-sm text-muted">Each opens a one-page summary</p>
         </div>
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="no-scrollbar -mx-6 mt-4 flex gap-2 overflow-x-auto px-6 sm:mx-0 sm:flex-wrap sm:px-0">
           {paymentOverviews.map((o) => (
-            <button key={o.name} type="button" onClick={() => setOverview(o)} className="rounded-full border border-line bg-paper px-3 py-2 font-mono text-xs transition hover:border-accent hover:text-accent">
+            <button key={o.name} type="button" onClick={() => setOverview(o)} className="shrink-0 whitespace-nowrap rounded-full border border-line bg-paper px-3 py-2 font-mono text-xs transition hover:border-accent hover:text-accent">
               {o.code} · {o.name}
             </button>
           ))}
