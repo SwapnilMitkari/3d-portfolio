@@ -25,246 +25,271 @@ const Tick = ({ className = "" }) => (
 );
 
 const ExperimentScene = ({ scene }) => {
-  if (scene === "route")
+  // Uber: a photo of the exact gate, and the car heading to where riders really meet.
+  if (scene === "gate")
     return (
-      <div className="relative h-full bg-[#1b1b1b]">
+      <div className="relative h-full overflow-hidden bg-[#1b1b1b]">
         <StatusBar dark />
-        <svg viewBox="0 0 146 200" className="absolute inset-x-0 top-6 h-[62%] w-full" aria-hidden="true">
-          {[30, 70, 110, 150].map((y) => (
-            <line key={y} x1="0" y1={y} x2="146" y2={y} stroke="#333" strokeWidth="6" />
+        <svg viewBox="0 0 146 150" className="absolute inset-x-0 top-6 h-[48%] w-full" aria-hidden="true">
+          <rect x="28" y="28" width="90" height="80" rx="6" fill="#2b2b2b" stroke="#444" strokeWidth="2" />
+          <text x="73" y="72" textAnchor="middle" fontSize="8" fill="#777">Tech Park</text>
+          {[
+            [73, 28, "1"],
+            [118, 68, "2"],
+            [73, 108, "3"],
+            [28, 68, "4"],
+          ].map(([x, y, n]) => (
+            <g key={n}>
+              <circle cx={x} cy={y} r={n === "3" ? 7 : 5} fill={n === "3" ? "#E1262D" : "#555"} className={n === "3" ? "xp-blink" : ""} />
+              <text x={x} y={y + 2.5} textAnchor="middle" fontSize="6" fontWeight="700" fill="#fff">
+                {n}
+              </text>
+            </g>
           ))}
-          {[25, 75, 120].map((x) => (
-            <line key={x} x1={x} y1="0" x2={x} y2="200" stroke="#333" strokeWidth="6" />
-          ))}
-          <path id="xp-route" d="M25 170 L25 110 L75 110 L75 70 L120 70 L120 30" fill="none" stroke="#fff" strokeWidth="3" strokeDasharray="5 4" />
-          <circle cx="120" cy="30" r="7" fill="#E1262D" stroke="#fff" strokeWidth="2" />
-          <rect x="-6" y="-4" width="12" height="8" rx="2" fill="#fff">
+          <path id="xp-gate-route" d="M140 140 L140 128 L73 128 L73 116" fill="none" stroke="#fff" strokeWidth="2" strokeDasharray="4 3" />
+          <rect x="-5" y="-3.5" width="10" height="7" rx="2" fill="#fff">
             <animateMotion dur="4s" repeatCount="indefinite" rotate="auto">
-              <mpath href="#xp-route" />
+              <mpath href="#xp-gate-route" />
             </animateMotion>
           </rect>
         </svg>
-        <div className="absolute inset-x-2 bottom-2 rounded-2xl bg-white p-3">
-          <p className="text-[11px] font-bold">Arriving in 4 min</p>
-          <p className="text-[8px] text-muted">White hatchback · MH 12 4821</p>
-          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ink/10">
-            <div className="xp-fill h-full rounded-full bg-ink" />
+        <div className="xp-at1 absolute inset-x-2 bottom-2 rounded-2xl bg-white p-2.5">
+          <div className="flex gap-2">
+            <div className="relative h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-gradient-to-b from-[#9cc3e6] to-[#d9d9d9]">
+              <span className="absolute bottom-0 left-1 h-8 w-1.5 bg-ink/70" />
+              <span className="absolute bottom-0 right-1 h-8 w-1.5 bg-ink/70" />
+              <span className="absolute left-1 right-1 top-2 rounded-sm bg-[#E1262D] py-0.5 text-center text-[6px] font-bold text-white">GATE 3</span>
+              <span className="absolute bottom-0 left-3 right-3 h-3 bg-ink/40" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold leading-tight">Meet at Gate 3</p>
+              <p className="text-[7.5px] leading-tight text-muted">Photo from riders · last week</p>
+              <p className="xp-at2 mt-1 text-[8px] font-semibold text-[#E1262D]">
+                73% of riders meet here
+              </p>
+            </div>
+          </div>
+          <p className="mt-1.5 text-[8px] text-muted">Driver is heading to the same gate</p>
+        </div>
+      </div>
+    );
+
+  // Rapido: rain mode, with a spare raincoat, an honest ETA and a fair way out.
+  if (scene === "rain")
+    return (
+      <div className="relative h-full overflow-hidden bg-[#2f3a45]">
+        {range(14).map((i) => (
+          <span key={i} className="xp-rain absolute top-0 h-5 w-px bg-white/40" style={{ left: `${(i * 37) % 100}%`, "--i": i }} />
+        ))}
+        <StatusBar dark />
+        <div className="mx-3 mt-1 flex items-center gap-1.5 rounded-xl bg-[#F9C935] px-2.5 py-1.5 text-[9px] font-bold text-ink">🌧 It's raining · Rain mode on</div>
+        <div className="mx-3 mt-2 space-y-1.5">
+          <div className="xp-at1 flex items-center justify-between rounded-xl bg-white px-2.5 py-2 text-[9px]">
+            <span className="font-semibold">Captain Ravi · Bike</span>
+            <span className="rounded-full bg-[#FDF3CF] px-1.5 py-0.5 text-[7.5px] font-bold">☂ spare raincoat</span>
+          </div>
+          <div className="xp-at2 flex items-center justify-between rounded-xl bg-white px-2.5 py-2 text-[9px]">
+            <span className="font-semibold">Arrives in 9 min</span>
+            <span className="text-[7.5px] text-muted">+3 min for rain</span>
+          </div>
+        </div>
+        <div className="absolute inset-x-3 bottom-3 space-y-1.5">
+          <div className="rounded-xl bg-ink py-2 text-center text-[10px] font-bold text-[#F9C935]">Book bike · ₹49</div>
+          <div className="xp-at3 rounded-xl border border-white/40 py-1.5 text-center text-[9px] font-semibold text-white">
+            Stay dry: switch to auto · ₹89 max
           </div>
         </div>
       </div>
     );
 
-  if (scene === "speed")
-    return (
-      <div className="relative h-full overflow-hidden bg-[#F9C935]">
-        <StatusBar />
-        <div className="mx-3 mt-1 space-y-1.5 rounded-xl bg-white/80 p-2 text-[8px] font-semibold">
-          {[
-            ["Bike", "12 min", "xp-race-a bg-ink"],
-            ["Cab", "31 min", "xp-race-b bg-ink/30"],
-          ].map(([label, time, bar]) => (
-            <div key={label} className="flex items-center gap-1.5">
-              <span className="w-6">{label}</span>
-              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink/10">
-                <span className={`block h-full rounded-full ${bar}`} />
-              </span>
-              <span className="w-8 text-right">{time}</span>
-            </div>
-          ))}
-        </div>
-        <div className="relative mx-3 mt-3 h-28 rounded-xl bg-[#3a3a3a]">
-          {range(3).map((row) =>
-            range(3).map((col) => (
-              <span key={`${row}-${col}`} className="absolute h-4 w-7 rounded bg-white/25" style={{ top: 10 + row * 34, left: 8 + col * 40 + (row % 2) * 14 }} />
-            ))
-          )}
-          <span className="xp-bike absolute top-[52px] h-3 w-3 rounded-full bg-[#F9C935] shadow-[0_0_0_3px_rgba(249,201,53,0.35)]" />
-          {range(3).map((i) => (
-            <span key={i} className="xp-streak absolute h-px w-8 bg-[#F9C935]" style={{ top: 50 + i * 3, "--i": i }} />
-          ))}
-        </div>
-        <div className="absolute inset-x-3 bottom-3 rounded-xl bg-ink py-2 text-center text-[10px] font-bold text-[#F9C935]">Book bike · ₹49</div>
-      </div>
-    );
-
-  if (scene === "bowl")
+  // Swiggy: spice level as diners actually experienced it.
+  if (scene === "spice")
     return (
       <div className="relative h-full overflow-hidden bg-white">
         <div className="bg-[#FC8019] pb-2 text-white">
           <StatusBar dark />
-          <p className="px-3 text-[11px] font-bold">Build your bowl</p>
+          <p className="px-3 text-[11px] font-bold">Paneer Tikka Masala</p>
         </div>
-        <div className="relative mx-auto mt-2 h-24 w-32">
-          {["#F4D58D", "#7BC67E", "#E4572E", "#8B5E3C"].map((color, i) => (
-            <span key={color} className="xp-drop absolute top-0 h-4 w-4 rounded-full" style={{ background: color, left: `${18 + i * 18}%`, "--i": i }} />
-          ))}
-          <div className="absolute bottom-0 left-1/2 h-12 w-28 -translate-x-1/2 rounded-b-full border-4 border-ink bg-[#FFE8D6]" />
-        </div>
-        <ul className="mx-3 mt-2 space-y-1 text-[9px]">
-          {[
-            ["Brown rice", "₹80"],
-            ["Grilled paneer", "₹90"],
-            ["Salsa", "₹30"],
-            ["Crunchy seeds", "₹49"],
-          ].map(([item, price], i) => (
-            <li key={item} className="xp-line flex justify-between border-b border-ink/10 pb-1" style={{ "--i": i }}>
-              <span>+ {item}</span>
-              <span className="font-semibold">{price}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="xp-total absolute inset-x-3 bottom-3 flex justify-between rounded-xl bg-[#FC8019] px-3 py-2 text-[10px] font-bold text-white">
-          <span>Add to cart</span>
-          <span>₹249</span>
-        </div>
-      </div>
-    );
-
-  if (scene === "rating")
-    return (
-      <div className="relative h-full overflow-hidden bg-white">
-        <StatusBar />
-        <div className="mx-3 mt-1 h-20 rounded-2xl bg-gradient-to-br from-[#E23744] to-[#9e1b2a] p-2 text-white">
-          <p className="text-[8px] opacity-80">Trending near you</p>
-          <p className="mt-6 text-[11px] font-bold">Butter Chicken Bowl</p>
-        </div>
-        <div className="mt-3 flex justify-center gap-1 text-xl">
+        <p className="mx-3 mt-3 text-[8px] font-semibold uppercase tracking-wider text-muted">How spicy it really is</p>
+        <div className="mx-3 mt-1.5 flex gap-1 text-base">
           {range(5).map((i) => (
-            <span key={i} className="xp-star" style={{ "--i": i }}>
-              ★
+            <span key={i} className="xp-heat" style={{ "--i": i }}>
+              🌶
             </span>
           ))}
         </div>
-        <p className="text-center text-[9px] text-muted">4.6 · 2,140 ratings</p>
-        {[
-          ["Great flavour", "left-3 bottom-16"],
-          ["Arrived hot", "right-3 bottom-9"],
-          ["Ordering again", "left-6 bottom-3"],
-        ].map(([text, spot], i) => (
-          <span key={text} className={`xp-float absolute rounded-full bg-[#FCE1E4] px-2.5 py-1 text-[9px] font-semibold text-[#9e1b2a] ${spot}`} style={{ "--i": i }}>
-            {text}
-          </span>
-        ))}
+        <div className="xp-at2 mx-3 mt-2 rounded-xl bg-[#FFE8D6] p-2 text-[8.5px] leading-snug text-[#8a3d00]">
+          <b>Too spicy for 38%</b> of people who chose Medium
+        </div>
+        <div className="mx-3 mt-2.5 grid grid-cols-3 gap-1 text-[8.5px] font-semibold">
+          {["Mild", "Medium", "Hot"].map((level) => (
+            <span key={level} className={`rounded-lg border py-1.5 text-center ${level === "Mild" ? "xp-pick-a" : level === "Medium" ? "xp-pick-b" : "border-ink/10"}`}>
+              {level}
+            </span>
+          ))}
+        </div>
+        <p className="xp-at4 mx-3 mt-1.5 text-[7.5px] text-muted">
+          Most people like you were happy with Mild
+        </p>
+        <div className="absolute inset-x-3 bottom-3 flex justify-between rounded-xl bg-[#FC8019] px-3 py-2 text-[10px] font-bold text-white">
+          <span>Add · Mild</span>
+          <span>₹289</span>
+        </div>
       </div>
     );
 
-  if (scene === "countdown")
+  // Zomato: how many people a portion really feeds, voted by diners.
+  if (scene === "portion")
+    return (
+      <div className="relative h-full overflow-hidden bg-white">
+        <StatusBar />
+        <p className="px-3 text-[11px] font-bold">Chicken Biryani · Full</p>
+        <div className="relative mx-auto mt-2 h-20 w-20 rounded-full border-[5px] border-[#f1f1f1] bg-[#fafafa] shadow-inner">
+          <span className="xp-pile absolute inset-3 rounded-full bg-gradient-to-br from-[#f2b45a] to-[#c9772d]" />
+          <span className="absolute -right-6 bottom-0 text-[7px] text-muted">27 cm plate</span>
+        </div>
+        <p className="mx-3 mt-2 text-[8px] font-semibold uppercase tracking-wider text-muted">Feeds how many?</p>
+        <div className="mx-3 mt-1 space-y-1">
+          {[
+            ["1 person", "18%"],
+            ["2 people", "71%"],
+            ["3 people", "11%"],
+          ].map(([label, w], i) => (
+            <div key={label} className="flex items-center gap-1.5 text-[8px]">
+              <span className={`w-11 ${i === 1 ? "font-bold" : "text-muted"}`}>{label}</span>
+              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink/5">
+                <span className={`xp-grow block h-full rounded-full ${i === 1 ? "bg-[#E23744]" : "bg-[#E23744]/30"}`} style={{ "--w": w, "--i": i }} />
+              </span>
+            </div>
+          ))}
+        </div>
+        <div className="xp-at3 absolute inset-x-3 bottom-3 rounded-xl bg-[#FCE1E4] py-2 text-center text-[10px] font-bold text-[#9e1b2a]">
+          Feeds 2 · 412 diners agree
+        </div>
+      </div>
+    );
+
+  // Blinkit: dates shown before you buy, like picking from the shelf yourself.
+  if (scene === "fresh")
     return (
       <div className="relative h-full overflow-hidden bg-white">
         <div className="bg-[#F8CB46] pb-2">
           <StatusBar />
-          <p className="px-3 text-[11px] font-bold">Arriving in 10 minutes</p>
+          <p className="px-3 text-[11px] font-bold">Dairy, bread & eggs</p>
         </div>
-        <div className="relative mx-auto mt-3 h-24 w-24">
-          <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden="true">
-            <circle cx="50" cy="50" r="42" fill="none" stroke="#E0F2DF" strokeWidth="9" />
-            <circle cx="50" cy="50" r="42" fill="none" stroke="#0C831F" strokeWidth="9" strokeLinecap="round" strokeDasharray="264" className="xp-ring" />
-          </svg>
-          <span className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-lg font-bold leading-none">8:42</span>
-            <span className="text-[8px] text-muted">min left</span>
-          </span>
-        </div>
-        <div className="mt-3 flex justify-center gap-1.5">
-          {["🥛", "🍞", "🍌", "🥚"].map((item, i) => (
-            <span key={item} className="xp-pop flex h-7 w-7 items-center justify-center rounded-lg bg-[#E0F2DF] text-sm" style={{ "--i": i }}>
-              {item}
-            </span>
+        <div className="mx-3 mt-2 space-y-1.5">
+          {[
+            ["🥛", "Toned milk 500 ml", "Packed today", "Use by 9 Dec"],
+            ["🍞", "Brown bread", "Baked this morning", "Fresh for 4 days"],
+            ["🥚", "Eggs · 6", "Laid 2 days ago", "Good till 20 Dec"],
+          ].map(([icon, name, packed, use], i) => (
+            <div key={name} className="flex items-center gap-2 rounded-xl border border-ink/10 p-1.5">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E0F2DF] text-sm">{icon}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[8.5px] font-semibold">{name}</span>
+                <span className={`block text-[7.5px] font-semibold text-[#0C831F] ${["xp-at1", "xp-at2", "xp-at3"][i]}`}>
+                  {packed} · {use}
+                </span>
+              </span>
+            </div>
           ))}
         </div>
-        <div className="absolute inset-x-3 bottom-3 flex items-center justify-between text-[8px] font-semibold">
-          {["Packed", "On the way", "Here"].map((step, i) => (
-            <span key={step} className="flex flex-col items-center gap-1">
-              <span className={`h-2.5 w-2.5 rounded-full ${i < 2 ? "bg-[#0C831F]" : "xp-blink bg-[#0C831F]/30"}`} />
-              {step}
-            </span>
-          ))}
+        <div className="xp-at3 absolute inset-x-3 bottom-3 rounded-xl bg-[#0C831F] py-2 text-center text-[9.5px] font-bold text-white">
+          Freshest batch picked for you
         </div>
       </div>
     );
 
-  if (scene === "qr")
+  // Paytm: one QR, everyone pays their share, the sound box counts it in.
+  if (scene === "split")
     return (
-      <div className="relative h-full overflow-hidden bg-[#002E6E]">
+      <div className="relative h-full overflow-hidden bg-[#002E6E] text-white">
         <StatusBar dark />
-        <p className="px-3 text-[10px] font-bold text-white">Scan any QR</p>
-        <div className="relative mx-auto mt-4 w-fit rounded-xl bg-white p-2.5">
+        <p className="px-3 text-[10px] font-bold">Sharma Tea Stall · split bill</p>
+        <div className="mx-auto mt-2 w-fit rounded-xl bg-white p-2">
           <div className="grid grid-cols-7 gap-[2px]">
             {qr.split("").map((cell, i) => (
-              <span key={i} className={`h-[11px] w-[11px] rounded-[2px] ${cell === "1" ? "bg-ink" : ""}`} />
+              <span key={i} className={`h-[8px] w-[8px] rounded-[1px] ${cell === "1" ? "bg-ink" : ""}`} />
             ))}
           </div>
-          <span className="xp-scan absolute inset-x-1 h-0.5 rounded bg-[#00BAF2] shadow-[0_0_8px_2px_rgba(0,186,242,0.7)]" />
         </div>
-        <p className="mt-3 text-center text-[9px] text-white/70">Chaiwala · Pune</p>
-        <div className="xp-paid absolute inset-0 flex flex-col items-center justify-center bg-[#00BAF2]">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#00BAF2]">
-            <Tick className="h-8 w-8" />
-          </span>
-          <p className="mt-3 text-lg font-bold text-white">₹480 paid</p>
-          <p className="text-[9px] text-white/80">to Chaiwala · just now</p>
+        <p className="mt-2 text-center text-[10px] font-bold">₹500 · 5 friends · ₹100 each</p>
+        <div className="mt-2 flex justify-center gap-1.5">
+          {["A", "R", "S", "M", "K"].map((n, i) => (
+            <span key={n} className="xp-paid-dot flex h-6 w-6 items-center justify-center rounded-full text-[9px] font-bold" style={{ "--i": i }}>
+              {n}
+            </span>
+          ))}
+        </div>
+        <div className="mx-4 mt-2 h-1.5 overflow-hidden rounded-full bg-white/15">
+          <div className="xp-split-fill h-full rounded-full bg-[#00BAF2]" />
+        </div>
+        <div className="xp-at4 absolute inset-x-3 bottom-3 flex items-center justify-center gap-1.5 rounded-xl bg-[#00BAF2] py-2 text-[10px] font-bold">
+          <Tick className="h-3.5 w-3.5" /> Bill covered · ₹500 received
         </div>
       </div>
     );
 
-  if (scene === "checkout")
+  // Razorpay: a refund timeline with the reference number the bank asks for.
+  if (scene === "refund")
     return (
       <div className="relative h-full overflow-hidden bg-[#F2F5FB]">
         <div className="bg-[#072654] pb-3 text-white">
           <StatusBar dark />
-          <p className="px-3 text-[8px] opacity-70">Paying Bluestone Coffee</p>
+          <p className="px-3 text-[8px] opacity-70">Refund from Bluestone Coffee</p>
           <p className="px-3 text-lg font-bold">₹480</p>
         </div>
-        <div className="mx-3 mt-3 space-y-1.5">
-          {[
-            ["UPI · your usual", true],
-            ["Card •••• 4821", false],
-            ["Netbanking", false],
-          ].map(([method, pick]) => (
-            <div key={method} className={`flex items-center justify-between rounded-xl border-2 bg-white px-2.5 py-2 text-[9px] font-semibold ${pick ? "xp-select" : "border-transparent"}`}>
-              {method}
-              <span className={`h-2.5 w-2.5 rounded-full border-2 ${pick ? "xp-radio border-[#3395FF]" : "border-ink/20"}`} />
-            </div>
-          ))}
-        </div>
-        <div className="xp-pay absolute inset-x-3 bottom-3 rounded-xl py-2.5 text-center text-[10px] font-bold text-white">Pay ₹480</div>
-        <div className="xp-done absolute inset-0 flex flex-col items-center justify-center bg-[#072654] text-white">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#3395FF]">
-            <Tick className="h-7 w-7" />
-          </span>
-          <p className="mt-3 text-sm font-bold">Paid in one tap</p>
-        </div>
-      </div>
-    );
-
-  if (scene === "retry")
-    return (
-      <div className="relative h-full overflow-hidden bg-white">
-        <StatusBar />
-        <p className="px-3 text-[10px] font-bold">Order #4821 · ₹480</p>
-        <div className="relative mx-3 mt-4 h-24">
-          <div className="xp-state-a absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-red-50 text-red-600">
-            <span className="text-2xl font-bold">!</span>
-            <span className="text-[10px] font-bold">Bank didn't respond</span>
-          </div>
-          <div className="xp-state-b absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-amber-50 text-amber-700">
-            <span className="xp-spin h-6 w-6 rounded-full border-[3px] border-amber-200 border-t-amber-600" />
-            <span className="mt-2 text-[10px] font-bold">Retrying on a backup route</span>
-          </div>
-          <div className="xp-state-c absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-[#EEF5D6] text-[#4d6b00]">
-            <Tick className="h-7 w-7" />
-            <span className="text-[10px] font-bold">Payment successful</span>
-          </div>
-        </div>
-        <ol className="mx-4 mt-4 space-y-2 text-[9px]">
-          {["Attempt 1 timed out", "Switched route", "Confirmed by bank"].map((step, i) => (
-            <li key={step} className="xp-line flex items-center gap-2" style={{ "--i": i }}>
-              <span className={`h-2 w-2 rounded-full ${i === 0 ? "bg-red-500" : i === 1 ? "bg-amber-500" : "bg-[#7DA60A]"}`} />
-              {step}
+        <ol className="mx-4 mt-3 space-y-2.5">
+          {["Refund started by the shop", "Sent from Razorpay", "At your bank · day 2 of 5–7", "Back in your account"].map((step, i) => (
+            <li key={step} className="flex items-center gap-2 text-[8.5px]">
+              <span className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full ${i < 2 ? "bg-[#3395FF] text-white" : i === 2 ? "xp-blink bg-[#3395FF]" : "border-2 border-ink/20"}`}>
+                {i < 2 && <Tick className="h-2.5 w-2.5" />}
+              </span>
+              <span className={i === 2 ? "font-bold" : i === 3 ? "text-muted" : ""}>{step}</span>
             </li>
           ))}
         </ol>
-        <p className="absolute inset-x-3 bottom-3 text-center text-[8px] text-muted">Your money is safe. No double charge.</p>
+        <div className="xp-at2 mx-3 mt-3 rounded-xl bg-white p-2">
+          <p className="text-[7.5px] text-muted">Bank reference number (ARN)</p>
+          <p className="flex items-center justify-between font-mono text-[9px] font-semibold">
+            74210093118 <span className="rounded bg-[#DDE8FF] px-1.5 py-0.5 font-sans text-[7.5px] text-[#072654]">Copy</span>
+          </p>
+        </div>
+        <p className="absolute inset-x-3 bottom-3 text-center text-[8px] text-muted">Expected by 12 Dec. Quote the ARN if your bank asks.</p>
+      </div>
+    );
+
+  // PayU: the real total of an EMI plan, shown before you choose.
+  if (scene === "emi")
+    return (
+      <div className="relative h-full overflow-hidden bg-white">
+        <StatusBar />
+        <p className="px-3 text-[8px] text-muted">Phone · ₹30,000</p>
+        <p className="px-3 text-[11px] font-bold">Choose an EMI plan</p>
+        <div className="mx-3 mt-2 space-y-1.5">
+          {[
+            ["3 months", "₹10,000/mo", "₹30,412"],
+            ["6 months", "₹5,000/mo", "₹30,780"],
+          ].map(([term, mo, total], i) => (
+            <div key={term} className={`rounded-xl border-2 p-2 ${i === 0 ? "border-[#7DA60A]" : "border-ink/10"}`}>
+              <p className="flex justify-between text-[9px] font-semibold">
+                <span>{term}</span>
+                <span className="relative">
+                  No-cost EMI
+                  <span className="xp-strike absolute left-0 top-1/2 h-px bg-red-500" />
+                </span>
+              </p>
+              <p className="text-[8px] text-muted">{mo}</p>
+              <p className={`mt-0.5 text-[8.5px] font-bold ${i === 0 ? "xp-at2" : "xp-at3"}`}>
+                You pay {total} in total
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="xp-at3 absolute inset-x-3 bottom-3 rounded-xl bg-[#EEF5D6] p-2 text-center">
+          <p className="text-lg font-bold leading-none text-[#4d6b00]">+₹412</p>
+          <p className="mt-0.5 text-[7.5px] text-[#4d6b00]">processing fee and GST, shown before you pay</p>
+        </div>
       </div>
     );
 

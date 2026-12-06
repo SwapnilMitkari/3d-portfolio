@@ -8,7 +8,7 @@ import Swipe from "./Swipe";
 import { experiments } from "../data/experiments";
 
 // The three phones fanned out in the hero card.
-const featured = ["qr", "retry", "countdown"].map((scene) => experiments.find((e) => e.scene === scene));
+const featured = ["split", "gate", "spice"].map((scene) => experiments.find((e) => e.scene === scene));
 const fan = ["-rotate-6 translate-y-6", "z-10 -mx-6 scale-105", "rotate-6 translate-y-6"];
 
 const rows = [
@@ -88,18 +88,18 @@ const Playground = () => {
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/50">On the side · Playground</p>
             <div className="mt-4 flex items-center gap-4 sm:mt-5 sm:block">
               <h3 className="min-w-0 flex-1 text-[2.3rem] font-semibold leading-none tracking-tight sm:text-6xl">
-                Eight everyday apps, redesigned in <em className="font-serif font-normal text-accent">motion.</em>
+                Eight everyday apps, and what they <em className="font-serif font-normal text-accent">still miss.</em>
               </h3>
               {/* Phones: one live screen beside the headline, at about half size. */}
               <div className="h-[10.5rem] w-[5.8rem] shrink-0 -rotate-3 sm:hidden" aria-hidden="true">
                 <div className="phone origin-top-left scale-[0.55]">
-                  <ExperimentScene scene="qr" />
+                  <ExperimentScene scene="split" />
                 </div>
               </div>
             </div>
             <p className="mt-4 max-w-lg leading-relaxed text-white/70 sm:mt-6 sm:text-lg">
-              <span className="sm:hidden">Small moments of doubt, like waiting or a failed payment, removed with motion.</span>
-              <span className="hidden sm:inline">Concept screens for apps I use every day. Each one starts with a small moment of doubt, like waiting, paying or a failed payment, and uses motion to remove it.</span>
+              <span className="sm:hidden">Small everyday pains these apps still miss, and how I would fix them.</span>
+              <span className="hidden sm:inline">Concept screens for apps I use every day. Each one is a small pain these apps still miss, like the wrong pickup gate or a hidden EMI fee, and what I would change as their product manager.</span>
             </p>
             <div className="mt-5 flex flex-wrap gap-1.5 font-mono text-xs sm:mt-8 sm:gap-2">
               {["What it is", "Why it matters", "How the UX changes"].map((label, i) => (

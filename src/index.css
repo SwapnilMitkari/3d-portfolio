@@ -712,3 +712,39 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .tile-ding, .tile-tick { animation: none; }
 }
+
+/* Playground concepts (v2): one 6-second loop each. --d delays an element, --i staggers a set. */
+.xp-at1, .xp-at2, .xp-at3, .xp-at4 { opacity: 0; animation: 6s ease-out infinite; }
+.xp-at1 { animation-name: xp-at1; }
+.xp-at2 { animation-name: xp-at2; }
+.xp-at3 { animation-name: xp-at3; }
+.xp-at4 { animation-name: xp-at4; }
+@keyframes xp-at1 { 0%, 6% { opacity: 0; transform: translateY(6px); } 12%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+@keyframes xp-at2 { 0%, 18% { opacity: 0; transform: translateY(6px); } 24%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+@keyframes xp-at3 { 0%, 30% { opacity: 0; transform: translateY(6px); } 36%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+@keyframes xp-at4 { 0%, 48% { opacity: 0; transform: translateY(6px); } 54%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+.xp-rain { animation: xp-rain 0.9s linear infinite; animation-delay: calc(var(--i) * -0.13s); }
+@keyframes xp-rain { from { transform: translateY(-20px); } to { transform: translateY(330px); } }
+.xp-heat { filter: grayscale(1); opacity: 0.35; animation: xp-heat 6s ease-out infinite; animation-delay: calc(var(--i) * 0.22s); }
+@keyframes xp-heat { 0%, 4% { filter: grayscale(1); opacity: 0.35; transform: scale(0.8); } 10% { transform: scale(1.25); } 14%, 88% { filter: none; opacity: 1; transform: none; } 100% { filter: grayscale(1); opacity: 0.35; } }
+.xp-pick-b { animation: xp-pick-b 6s ease-in-out infinite; }
+.xp-pick-a { animation: xp-pick-a 6s ease-in-out infinite; }
+@keyframes xp-pick-b { 0%, 42% { border-color: #FC8019; background: #FFE8D6; } 50%, 100% { border-color: rgba(17, 17, 17, 0.1); background: transparent; } }
+@keyframes xp-pick-a { 0%, 42% { border-color: rgba(17, 17, 17, 0.1); background: transparent; } 50%, 100% { border-color: #FC8019; background: #FFE8D6; } }
+.xp-grow { width: 0; animation: xp-grow 6s ease-out infinite; animation-delay: calc(var(--i) * 0.25s); }
+@keyframes xp-grow { 0% { width: 0; } 25%, 88% { width: var(--w); } 100% { width: 0; } }
+.xp-pile { animation: xp-pile 6s ease-in-out infinite; }
+@keyframes xp-pile { 0% { transform: scale(0.3); } 20%, 90% { transform: scale(1); } 100% { transform: scale(0.3); } }
+.xp-paid-dot { background: rgba(255, 255, 255, 0.15); animation: xp-paid-dot 6s ease-out infinite; animation-delay: calc(0.4s + var(--i) * 0.5s); }
+@keyframes xp-paid-dot { 0%, 2% { background: rgba(255, 255, 255, 0.15); transform: scale(1); } 6% { background: #00BAF2; transform: scale(1.25); } 10%, 100% { background: #00BAF2; transform: none; } }
+.xp-split-fill { animation: xp-split-fill 6s ease-out infinite; }
+@keyframes xp-split-fill { 0%, 6% { width: 0; } 50%, 92% { width: 100%; } 100% { width: 0; } }
+.xp-strike { width: 0; animation: xp-strike 6s ease-out infinite; }
+@keyframes xp-strike { 0%, 12% { width: 0; } 22%, 90% { width: 100%; } 100% { width: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .xp-at1, .xp-at2, .xp-at3, .xp-at4 { opacity: 1; }
+  .xp-heat { filter: none; opacity: 1; }
+  .xp-grow { width: var(--w); }
+  .xp-strike, .xp-split-fill { width: 100%; }
+  .xp-paid-dot { background: #00BAF2; }
+}
