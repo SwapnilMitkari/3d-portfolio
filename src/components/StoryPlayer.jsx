@@ -122,8 +122,8 @@ const StoryPlayer = ({ onClose }) => {
           {/* From tablet up, captions sit over the film on a soft gradient. */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden min-h-[38%] items-end justify-center bg-gradient-to-t from-black/75 via-black/30 to-transparent px-10 pb-8 sm:flex">
             {caption && !ended && (
-              <p key={caption.start} className="caption-in max-w-3xl text-center text-2xl font-semibold leading-snug tracking-tight text-white [text-shadow:0_1px_12px_rgba(0,0,0,.6)] md:text-3xl">
-                {caption.text} {caption.em && <em className="font-serif font-normal text-[#ff5a5f]">{caption.em}</em>}
+              <p key={caption.start} className="caption-in max-w-3xl [text-wrap:balance] text-center text-2xl font-semibold leading-snug tracking-tight text-white [text-shadow:0_1px_12px_rgba(0,0,0,.6)] md:text-3xl">
+                {caption.text} {caption.em && <em className="font-serif font-medium text-[#ff6b70]">{caption.em}</em>}
               </p>
             )}
           </div>
@@ -133,8 +133,8 @@ const StoryPlayer = ({ onClose }) => {
         {/* On phones the picture is small, so captions get their own strip under it. */}
         <div aria-live="polite" className="flex min-h-[4.75rem] items-center justify-center px-4 pt-3 text-center sm:sr-only">
           {caption && !ended && (
-            <p key={caption.start} className="caption-in text-[15px] font-semibold leading-snug tracking-tight text-white">
-              {caption.text} {caption.em && <em className="font-serif font-normal text-[#ff5a5f]">{caption.em}</em>}
+            <p key={caption.start} className="caption-in [text-wrap:balance] text-[15px] font-semibold leading-snug tracking-tight text-white">
+              {caption.text} {caption.em && <em className="font-serif font-medium text-[#ff6b70]">{caption.em}</em>}
             </p>
           )}
         </div>
