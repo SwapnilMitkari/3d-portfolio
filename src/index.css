@@ -662,3 +662,37 @@ body {
 html {
   scroll-padding-top: 5rem;
 }
+
+/* The film player: captions fade up, and the seek bar fills in the brand red. */
+@keyframes caption-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.caption-in { animation: caption-in 0.45s ease-out both; }
+
+.film-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #E1262D var(--p, 0%), rgba(255, 255, 255, 0.25) var(--p, 0%));
+  cursor: pointer;
+}
+.film-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 14px;
+  width: 14px;
+  border-radius: 999px;
+  background: #fff;
+}
+.film-seek::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption-in { animation: none; }
+}

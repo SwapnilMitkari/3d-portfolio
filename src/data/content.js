@@ -299,25 +299,32 @@ export const toolkit = {
   certifications: ["CSPO", "PMP", "AlgoExpert"],
 };
 
-// The story behind "Who was it built for?" in the hero: who Swapnil is, as a product manager and a person.
-// Each scene shows for 5 seconds. `em` is the word set in red italics.
-export const story = [
-  { art: "intro", text: "Hi, I'm Swapnil. I build", em: "products." },
-  { art: "fail", text: "Every product serves a crowd. But pain shows up one person", em: "at a time." },
-  { art: "person", text: "To a dashboard, it's a metric. To a person, it's a bad", em: "day." },
-  { art: "pile", text: "Most teams add another", em: "banner." },
-  { art: "trace", text: "I keep asking why until I hit the", em: "root cause." },
-  { art: "darpan", text: "Before AI was everywhere, I built Darpan. Access for 400 branches went from 3 days to", em: "4 hours." },
-  { art: "tap", text: "And I love payments, where one failed tap is someone's", em: "money." },
-  { art: "result", text: "So I build the fix, not the", em: "workaround." },
-  { art: "life", text: "Off the clock, I cook, write poems and ride", em: "horses." },
-  { art: "end", text: "Swapnil turns customer pain into products that feel", em: "effortless." },
-];
+// The one-minute film behind "Who was it built for?" in the hero: Mini Swapnil's story,
+// with captions timed to the video (seconds). `em` is the part set in red italics.
+export const film = {
+  src: "/film/story.mp4",
+  poster: "/film/poster.jpg",
+  teaser: "/film/teaser.mp4",
+  seconds: 60,
+  captions: [
+    { start: 0.4, end: 5.8, text: "Hi, I'm Swapnil. I love building", em: "products." },
+    { start: 6.0, end: 11.8, text: "Products real people use.", em: "8 lakh+ of them." },
+    { start: 12.2, end: 17.0, text: "Before AI was everywhere, I built", em: "Darpan." },
+    { start: 17.2, end: 23.8, text: "Fingerprint and face recognition that unlocked Finacle. Access for 400 branches:", em: "3 days → 4 hours." },
+    { start: 24.2, end: 29.0, text: "When something breaks, most people", em: "patch it." },
+    { start: 29.2, end: 35.8, text: "I don't do workarounds. I find the exact cause, and fix", em: "that." },
+    { start: 36.2, end: 41.0, text: "UPI success:", em: "79% → 92%." },
+    { start: 41.6, end: 47.8, text: "Off the clock, I write", em: "poems…" },
+    { start: 48.2, end: 52.6, text: "…cook for the people at my", em: "table…" },
+    { start: 52.8, end: 56.8, text: "…and ride", em: "horses." },
+    { start: 57.0, end: 60.0, text: "I'm Swapnil. Let's build something people", em: "love." },
+  ],
+};
 
 // Mini Swapnil's guided tour from the nav pill. Each step scrolls to `target` and stays for 5 seconds.
 export const tourSteps = [
   { target: '[data-tour="headline"]', title: "Hello", text: "Hi, I'm mini Swapnil. I'll walk you through Swapnil's work in about a minute. Try hovering his name, or tap it on a phone." },
-  { target: '[data-tour="story"]', title: "Start here", text: "This 50-second story is the fastest way to know him. Sound on.", action: "story" },
+  { target: '[data-tour="story"]', title: "Start here", text: "This one-minute film is the fastest way to know him. Sound on.", action: "story" },
   { target: "#snapshot", title: "The 30-second read", text: "Short on time? Who he is, what he's done, what he can do and how he is, in four lines." },
   { target: "#work", title: "Case files", text: "Five case files. Every one starts with a customer pain point." },
   { target: '[data-tour="case-1"]', title: "Inside a case", text: "Open one to see the pain, what he did, and what changed." },

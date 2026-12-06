@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Avatar from "./Avatar";
 import NameSides from "./NameSides";
 import StoryPlayer from "./StoryPlayer";
-import { profile, story } from "../data/content";
+import { film, profile } from "../data/content";
 
 // Live cursor position, shown like a design tool's coordinate readout.
 const Coords = () => {
@@ -29,14 +29,54 @@ const Coords = () => {
   );
 };
 
-// A crowd of grey dots with one red dot: the customer the product is built for.
-const Crowd = () => (
-  <div className="grid grid-cols-8 gap-3" aria-hidden="true">
-    {Array.from({ length: 32 }, (_, i) => (
-      <span key={i} className={`h-3 w-3 rounded-full ${i === 19 ? "story-pulse bg-accent" : "bg-ink/20"}`} />
-    ))}
-  </div>
-);
+const asset = (path) => import.meta.env.BASE_URL + path.replace(/^\//, "");
+
+// A silent, looping glimpse of the film. Reduced-motion visitors get the still frame.
+const Teaser = ({ onOpen }) => {
+  const ref = useRef(null);
+  const [still, setStill] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setStill(media.matches);
+    update();
+    media.addEventListener?.("change", update);
+    return () => media.removeEventListener?.("change", update);
+  }, []);
+
+  // Only play while it's on screen, so it never costs anything below the fold.
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || still) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    });
+    io.observe(video);
+    return () => io.disconnect();
+  }, [still]);
+
+  return (
+    <button
+      type="button"
+      data-cursor="play"
+      onClick={onOpen}
+      className="group relative block aspect-video w-full overflow-hidden rounded-2xl bg-paper"
+      aria-label={`Play the ${film.seconds}-second film`}
+    >
+      {still ? (
+        <img src={asset(film.poster)} alt="" className="h-full w-full object-cover" />
+      ) : (
+        <video ref={ref} className="h-full w-full object-cover" src={asset(film.teaser)} poster={asset(film.poster)} muted loop playsInline preload="metadata" aria-hidden="true" />
+      )}
+      <span className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent transition group-hover:from-black/60" />
+      <span className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-white/95 py-1 pl-1 pr-3 text-xs font-semibold text-ink shadow-lg transition group-hover:scale-105">
+        <span className="cta-ping relative flex h-7 w-7 items-center justify-center rounded-full bg-accent text-[10px] text-white">▶</span>
+        Watch · 1:00
+      </span>
+    </button>
+  );
+};
 
 const Hero = () => {
   const [storyOpen, setStoryOpen] = useState(false);
@@ -97,7 +137,7 @@ const Hero = () => {
     window.addEventListener("story:open", openStory);
     return () => window.removeEventListener("story:open", openStory);
   }, [openStory]);
-  const storySeconds = (story.length * 5).toString();
+  const storySeconds = film.seconds.toString();
 
   // The floating pill only shows while the story card itself is off screen.
   useEffect(() => {
@@ -193,15 +233,15 @@ const Hero = () => {
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white">
                 <Avatar face className="h-6 w-6" />
               </span>
-              Psst! 50 seconds. Sound on 🔊
+              Psst! 1-minute film. Sound on 🔊
             </button>
           )}
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">One customer in the crowd</p>
-          <div className="mt-8 flex justify-center">
-            <Crowd />
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Mini Swapnil's story</p>
+          <div className="mt-4">
+            <Teaser onOpen={openStory} />
           </div>
-          <p className="mt-6 text-center text-sm font-medium text-ink/80">
-            One red dot in a crowd of 32. A short story about who I build for, and why.
+          <p className="mt-4 text-center text-sm font-medium text-ink/80">
+            One minute on what I build, how I fix things, and who I am off the clock.
           </p>
           <button
             type="button"
@@ -231,7 +271,7 @@ const Hero = () => {
               <span className="cta-ping relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-xs">▶</span>
               <span className="leading-tight">
                 <span className="block text-sm font-semibold">Who was it built for?</span>
-                <span className="block text-[11px] text-white/60">A {storySeconds}-second story · sound on</span>
+                <span className="block text-[11px] text-white/60">A {storySeconds}-second film · sound on</span>
               </span>
             </button>
             <button

@@ -256,7 +256,7 @@ const TourPanel = ({ tour }) => {
             }}
             className="cta-ping relative rounded-full bg-accent px-4 py-1.5 text-xs font-semibold"
           >
-            ▶ Play the story
+            ▶ Play the film
           </button>
         ) : step === last ? (
           <a href={`mailto:${profile.email}`} className="rounded-full bg-accent px-4 py-1.5 text-xs font-semibold">
