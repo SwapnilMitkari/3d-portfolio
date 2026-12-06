@@ -19,21 +19,21 @@ export const profile = {
 // The 30-second read under the hero: four questions a recruiter asks, answered in one line each.
 export const snapshot = [
   { q: "Who I am", a: "A product manager in payments. Six years at RBL Bank, from trainee to AVP. Now doing a PGP at Masters' Union.", href: "#path", link: "See the path" },
-  { q: "What I've done", a: "₹197 Cr+ business impact, 8 lakh+ customers reached, and UPI success lifted from 79% to 92%.", href: "#work", link: "Open the case files" },
   { q: "What I can do", a: "Payments end to end, API platforms, 0-to-1 launches, partnerships and GTM, with the system design underneath.", href: "#payments", link: "See payments, globally" },
+  { q: "What I've done", a: "₹197 Cr+ business impact, 8 lakh+ customers reached, and UPI success lifted from 79% to 92%.", href: "#work", link: "Open the case files" },
   { q: "How I am", a: "I start from the customer's pain and stay until it's fixed. Off the clock: horse rider, poet, cook and speaker.", href: "#habits", link: "Meet the person" },
 ];
 
 // Sections the nav guide follows, in page order.
 export const guide = [
   { id: "home", title: "Hi, I'm mini Swapnil", note: "Scroll and I'll walk you through" },
-  { id: "snapshot", title: "The 30-second read", note: "Who, what, skills, person" },
+  { id: "snapshot", title: "The 30-second read", note: "Who, skills, work, person" },
+  { id: "payments", title: "Payments, globally", note: "How 15 systems move money" },
+  { id: "playground", title: "Playground", note: "Eight apps, redesigned in motion" },
   { id: "work", title: "Case files", note: "Five pain points, five products" },
   { id: "numbers", title: "At scale", note: "The numbers behind the work" },
   { id: "path", title: "The path", note: "From trainee to AVP" },
   { id: "archive", title: "The archive", note: "More work, told quickly" },
-  { id: "payments", title: "Payments, globally", note: "How 15 systems move money" },
-  { id: "playground", title: "Playground", note: "Eight apps, redesigned in motion" },
   { id: "habits", title: "How I work", note: "Six habits, all with receipts" },
   { id: "beyond", title: "Beyond the desk", note: "Horses, poems, people" },
   { id: "contact", title: "Say hello", note: "My inbox is open" },
@@ -41,8 +41,8 @@ export const guide = [
 
 export const navLinks = [
   { label: "Snapshot", href: "#snapshot" },
-  { label: "Work", href: "#done" },
   { label: "Skills", href: "#can-do" },
+  { label: "Work", href: "#done" },
   { label: "Person", href: "#person" },
 ];
 
@@ -325,14 +325,14 @@ export const film = {
 export const tourSteps = [
   { target: '[data-tour="headline"]', title: "Hello", text: "Hi, I'm mini Swapnil. I'll walk you through Swapnil's work in about a minute. Try hovering his name, or tap it on a phone." },
   { target: '[data-tour="story"]', title: "Start here", text: "This one-minute film is the fastest way to know him. Sound on.", action: "story" },
-  { target: "#snapshot", title: "The 30-second read", text: "Short on time? Who he is, what he's done, what he can do and how he is, in four lines." },
+  { target: "#snapshot", title: "The 30-second read", text: "Short on time? Who he is, what he can do, what he's done and how he is, in four lines." },
+  { target: '[data-tour="payments"]', title: "Payments, globally", text: "How UPI, Alipay, Pix, M-Pesa, cards and FedNow really move money, one payment at a time. It starts at a chai stall in Mumbai." },
+  { target: "#playground", title: "Playground", text: "Eight apps he redesigned in motion, each with what, why and how it changes the experience." },
   { target: "#work", title: "Case files", text: "Five case files. Every one starts with a customer pain point." },
   { target: '[data-tour="case-1"]', title: "Inside a case", text: "Open one to see the pain, what he did, and what changed." },
   { target: "#numbers", title: "At scale", text: "The receipts: ₹197 Cr+ impact, 8 lakh+ customers and a few awards." },
   { target: "#path", title: "The path", text: "From Technology Trainee to AVP at RBL Bank, and now back in the classroom." },
   { target: "#archive", title: "The archive", text: "Fifteen more pieces of work, from Darpan to a grocery startup he co-founded." },
-  { target: '[data-tour="payments"]', title: "Payments, globally", text: "How UPI, Alipay, Pix, M-Pesa, cards and FedNow really move money, one payment at a time. Tap a city on the globe." },
-  { target: "#playground", title: "Playground", text: "Eight apps he redesigned in motion, each with what, why and how it changes the experience." },
   { target: "#habits", title: "How he works", text: "Six habits, each with the number it moved." },
   { target: "#beyond", title: "Off the clock", text: "Off the clock, he rides horses, writes poems and cooks well." },
   { target: "#contact", title: "That's the tour", text: "That's everything. His inbox is open." },

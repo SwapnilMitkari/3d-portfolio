@@ -2,50 +2,174 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import useBackToClose from "./useBackToClose";
 
 import BrandLogo from "./BrandLogo";
+import { createSynth, playPayFilmSound, playTileTicks } from "./synth";
 import Reveal from "./Reveal";
 import Swipe from "./Swipe";
-import { blueprint, blueprintAlways, globeArcs, globePins, paymentOverviews, paymentsHero, paymentSystems } from "../data/payments";
+import { blueprint, blueprintAlways, paymentOverviews, paymentsHero, paymentSystems } from "../data/payments";
 
 const pad = (n) => String(n).padStart(2, "0");
 
-// A hand-drawn style globe with payment arcs between the six deep dives.
-// It holds the spot for the illustration that will be generated later.
-const Globe = ({ onPick }) => {
-  const at = Object.fromEntries(globePins.map((p) => [p.id, p]));
+const asset = (path) => import.meta.env.BASE_URL + path.replace(/^\//, "");
+const FILM_MS = 5000;
+const GRID_MS = 4200;
+const flags = { India: "🇮🇳", China: "🇨🇳", Brazil: "🇧🇷", Kenya: "🇰🇪", Global: "🌐", USA: "🇺🇸", CN: "🇨🇳", UK: "🇬🇧", EU: "🇪🇺", SG: "🇸🇬", TH: "🇹🇭", ID: "🇮🇩", JP: "🇯🇵", SE: "🇸🇪", AU: "🇦🇺" };
+
+// The section opener: one tap at a Mumbai chai stall freezes time, then the same
+// two seconds play out in 15 countries, each its own way. Every tile opens its system.
+const PayFilm = ({ onSystem, onOverview }) => {
+  const videoRef = useRef(null);
+  const boxRef = useRef(null);
+  const [phase, setPhase] = useState("film");
+  const [t, setT] = useState(0);
+  const [still, setStill] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [sound, setSound] = useState(false);
+  const synthRef = useRef(null);
+
+  // Sound only starts after a tap (browsers require it) and stops when turned off or unmounted.
+  const toggleSound = () => {
+    if (sound) {
+      synthRef.current?.ctx.close();
+      synthRef.current = null;
+      window.speechSynthesis?.cancel();
+      setSound(false);
+      return;
+    }
+    synthRef.current = createSynth(0.5);
+    setSound(Boolean(synthRef.current));
+    if (synthRef.current && phase === "film" && videoRef.current) {
+      videoRef.current.currentTime = 0;
+      playPayFilmSound(synthRef.current);
+    }
+  };
+  useEffect(
+    () => () => {
+      synthRef.current?.ctx.close();
+      window.speechSynthesis?.cancel();
+    },
+    [],
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setStill(media.matches);
+    update();
+    media.addEventListener?.("change", update);
+    return () => media.removeEventListener?.("change", update);
+  }, []);
+
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.25 });
+    io.observe(box);
+    return () => io.disconnect();
+  }, []);
+
+  // Film, then the grid, then back to the film. Off screen, everything rests.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (still) {
+      setPhase("grid");
+      return;
+    }
+    if (!visible) {
+      video?.pause();
+      return;
+    }
+    if (phase === "film") {
+      if (video) {
+        video.currentTime = 0;
+        video.play().catch(() => setPhase("grid"));
+        if (synthRef.current) playPayFilmSound(synthRef.current);
+      }
+      return;
+    }
+    if (synthRef.current) playTileTicks(synthRef.current, paymentSystems.length + paymentOverviews.length);
+    const id = setTimeout(() => setPhase("film"), GRID_MS);
+    return () => clearTimeout(id);
+  }, [phase, visible, still]);
+
+  const tiles = [
+    ...paymentSystems.map((s) => ({ key: s.id, logo: s.id, name: s.name, flag: flags[s.country], open: () => onSystem(s.id) })),
+    ...paymentOverviews.map((o) => ({ key: o.name, logo: o.name, name: o.name, flag: flags[o.code], open: () => onOverview(o) })),
+  ];
+  // UPI first: the story starts at home.
+  tiles.sort((x, y) => (y.key === "upi") - (x.key === "upi"));
+
+  const caption = t < 1.6 ? "Everything stopped." : "Except the money.";
+
   return (
-    <svg viewBox="85 40 370 340" className="h-auto w-full" role="img" aria-label="A globe with payment routes between India, China, Brazil, Kenya, the USA and the card networks">
-      <defs>
-        <radialGradient id="globe-glow" cx="50%" cy="45%" r="55%">
-          <stop offset="0%" stopColor="#E1262D" stopOpacity="0.18" />
-          <stop offset="100%" stopColor="#E1262D" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <circle cx="260" cy="210" r="200" fill="url(#globe-glow)" />
-      <g className="globe-spin" fill="none" stroke="#fff" strokeOpacity="0.16">
-        <ellipse cx="260" cy="210" rx="52" ry="150" />
-        <ellipse cx="260" cy="210" rx="105" ry="150" />
-        <ellipse cx="260" cy="135" rx="132" ry="22" />
-        <ellipse cx="260" cy="285" rx="132" ry="22" />
-        <line x1="110" y1="210" x2="410" y2="210" />
-      </g>
-      <circle cx="260" cy="210" r="150" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="1.5" />
-      {globeArcs.map(([a, b], i) => {
-        const p = at[a];
-        const q = at[b];
-        const mx = (p.x + q.x) / 2;
-        const my = Math.min(p.y, q.y) - 45;
-        return <path key={`${a}-${b}`} d={`M${p.x} ${p.y} Q${mx} ${my} ${q.x} ${q.y}`} fill="none" stroke="#E1262D" strokeWidth="1.6" strokeDasharray="5 5" className="globe-arc" style={{ animationDelay: `${i * -0.6}s` }} />;
-      })}
-      {globePins.map((p, i) => (
-        <g key={p.id} className="cursor-pointer" onClick={() => onPick(p.id)}>
-          <circle cx={p.x} cy={p.y} r="12" fill="#E1262D" opacity="0.25" className="globe-ping" style={{ animationDelay: `${i * 0.4}s`, transformOrigin: `${p.x}px ${p.y}px` }} />
-          <circle cx={p.x} cy={p.y} r="6" fill={p.id === "upi" ? "#E1262D" : "#fff"} stroke="#111" strokeWidth="2" />
-          <text x={p.x + 10} y={p.y - 9} fill="#fff" fontSize="12" fontFamily="JetBrains Mono, monospace">
-            {p.label}
-          </text>
-        </g>
-      ))}
-    </svg>
+    <div>
+    <div ref={boxRef} className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-black sm:aspect-video">
+      {!still && (
+        <video
+          ref={videoRef}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${phase === "film" ? "opacity-100" : "opacity-0"}`}
+          src={asset("/film/payments.mp4")}
+          poster={asset("/film/payments-poster.jpg")}
+          muted
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          onTimeUpdate={(e) => setT(e.currentTarget.currentTime)}
+          onEnded={() => setPhase("grid")}
+        />
+      )}
+
+      {!still && (
+        <button
+          type="button"
+          onClick={toggleSound}
+          className="absolute right-2 top-2 z-10 flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-xs font-medium text-white backdrop-blur hover:bg-black/75 sm:right-3 sm:top-3"
+          aria-pressed={sound}
+          aria-label={sound ? "Turn sound off" : "Turn sound on"}
+        >
+          {sound ? "🔊 Sound on" : "🔇 Tap for sound"}
+        </button>
+      )}
+
+      {phase === "film" && !still && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-black/70 to-transparent px-4 pb-4 pt-16 sm:pb-6">
+          <p key={caption} className="caption-in text-center text-xl font-semibold tracking-tight text-white [text-shadow:0_1px_12px_rgba(0,0,0,.6)] sm:text-3xl">
+            {caption === "Except the money." ? (
+              <>
+                Except the <em className="font-serif font-medium text-[#ff6b70]">money.</em>
+              </>
+            ) : (
+              caption
+            )}
+          </p>
+        </div>
+      )}
+
+      {phase === "grid" && (
+        <div className="absolute inset-0 flex flex-col bg-ink p-3 sm:p-5">
+          <p className="caption-in text-center text-[11px] font-semibold tracking-tight min-[380px]:text-xs sm:text-xl">
+            One tap. 15 countries. <em className="font-serif font-medium text-[#ff6b70]">15 different journeys.</em>
+          </p>
+          <div className="mt-2 grid min-h-0 flex-1 grid-cols-5 gap-1.5 sm:mt-4 sm:gap-2">
+            {tiles.map((tile, i) => (
+              <button
+                key={tile.key}
+                type="button"
+                data-cursor="open"
+                onClick={tile.open}
+                className={`tile-ding group relative flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg border p-1 text-center transition hover:border-accent sm:rounded-xl ${i === 0 ? "border-accent bg-accent/15" : "border-white/10 bg-white/[0.04]"}`}
+                style={{ "--i": i }}
+                aria-label={`Open ${tile.name}`}
+              >
+                <span className="text-lg leading-none sm:text-2xl">{tile.flag}</span>
+                <span className="hidden w-full truncate text-xs font-medium text-white/80 sm:block">{tile.name}</span>
+                <span className="tile-tick absolute right-1 top-1 flex h-3 w-3 items-center justify-center rounded-full bg-accent text-[7px] text-white sm:h-4 sm:w-4 sm:text-[9px]" aria-hidden="true">✓</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+    <p className="mt-2 text-center font-mono text-[10px] text-white/45">{phase === "grid" ? "Tap any country to see how it moves money ↓" : "One tap at a chai stall in Mumbai"}</p>
+    </div>
   );
 };
 
@@ -302,7 +426,10 @@ const Payments = () => {
   return (
     <section id="payments" className="section !pt-10">
       <Reveal data-tour="payments" className="overflow-hidden rounded-[2rem] bg-ink text-white">
-        <div className="grid items-center gap-6 p-6 sm:gap-10 sm:p-12 lg:grid-cols-[1.1fr_1fr]">
+        <div className="p-3 pb-0 sm:p-5 sm:pb-0">
+          <PayFilm onSystem={openSystem} onOverview={setOverview} />
+        </div>
+        <div className="grid items-center gap-6 p-6 sm:gap-10 sm:p-12">
           <div className="min-w-0">
             <div className="flex flex-wrap gap-1.5 font-mono text-xs sm:gap-2">
               {paymentsHero.tags.map((t, i) => (
@@ -328,10 +455,6 @@ const Payments = () => {
                 <span className="hidden sm:inline">The 8 steps of any payment</span>
               </button>
             </div>
-          </div>
-          <div className="mx-auto w-full min-w-0 max-w-[19rem] rounded-3xl border border-white/10 bg-white/[0.03] p-2 sm:max-w-none sm:p-3">
-            <Globe onPick={openSystem} />
-            <p className="px-3 pb-2 text-center font-mono text-[10px] text-white/45">Tap a city to open its case</p>
           </div>
         </div>
 
@@ -368,7 +491,7 @@ const Payments = () => {
 
       <Reveal className="mt-5 rounded-3xl border border-line bg-surface p-6 sm:p-7">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <p className="text-xl font-semibold">Nine more on the map</p>
+          <p className="text-xl font-semibold">Nine more systems</p>
           <p className="text-sm text-muted">Each opens a one-page summary</p>
         </div>
         <div className="no-scrollbar -mx-6 mt-4 flex gap-2 overflow-x-auto px-6 sm:mx-0 sm:flex-wrap sm:px-0">

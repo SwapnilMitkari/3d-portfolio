@@ -216,8 +216,8 @@ const Hero = () => {
               Take the tour
               <span className="border-l border-white/30 pl-3 font-mono text-xs text-white/70">1:05</span>
             </button>
-            <a href="#work" className="py-2 text-sm font-medium text-accent hover:underline">
-              or go straight to the case files →
+            <a href="#can-do" className="py-2 text-sm font-medium text-accent hover:underline">
+              or jump to what I can do →
             </a>
           </div>
         </div>

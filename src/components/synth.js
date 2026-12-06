@@ -70,3 +70,34 @@ export const tourBlip = (synth) => {
   synth.tone(880, t, 0.09, { type: "triangle", gain: 0.12 });
   synth.tone(1318.5, t + 0.07, 0.12, { type: "triangle", gain: 0.08 });
 };
+
+// Payments opener, timed to the 5-second chai stall film.
+// Pour, tap, time stops, the money whooshes through, the sound box chimes and speaks, pour again.
+export const playPayFilmSound = (synth) => {
+  const { ctx, tone, whoosh } = synth;
+  const t = ctx.currentTime + 0.02;
+  whoosh(t, 1.5, { gain: 0.07, from: 700, to: 1200, type: "bandpass" });
+  tone(1800, t + 0.9, 0.04, { type: "square", gain: 0.05 });
+  tone(420, t + 1.55, 0.35, { type: "sawtooth", gain: 0.08, slideTo: 60 });
+  whoosh(t + 1.8, 1.6, { gain: 0.18, from: 250, to: 5000 });
+  [0, 1, 2, 3].forEach((i) => tone(1400 + i * 300, t + 2 + i * 0.32, 0.12, { gain: 0.04 }));
+  tone(987.77, t + 3.5, 0.25, { type: "triangle", gain: 0.22 });
+  tone(1318.5, t + 3.68, 0.45, { type: "triangle", gain: 0.22 });
+  whoosh(t + 3.8, 1.2, { gain: 0.06, from: 700, to: 1100, type: "bandpass" });
+  if ("speechSynthesis" in window) {
+    setTimeout(() => {
+      const say = new SpeechSynthesisUtterance("Received ten rupees");
+      say.lang = "en-IN";
+      say.rate = 1.05;
+      say.volume = 0.9;
+      window.speechSynthesis.speak(say);
+    }, 3950);
+  }
+};
+
+// One soft tick per country tile, in step with the ticks on screen.
+export const playTileTicks = (synth, count) => {
+  const { ctx, tone } = synth;
+  const t = ctx.currentTime + 1.1;
+  for (let i = 0; i < count; i += 1) tone(880 + (i % 5) * 110, t + i * 0.12, 0.08, { type: "triangle", gain: 0.06 });
+};

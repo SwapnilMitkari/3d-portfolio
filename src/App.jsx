@@ -27,14 +27,14 @@ const App = () => {
       <main>
         <Hero />
         <Snapshot />
-        <Chapter id="done" n="02" title="What I've done" answer="Five products built from customer pain, the numbers they moved, and six years from trainee to AVP." />
+        <Chapter id="can-do" n="02" title="What I can do" answer="I understand payments end to end, from the tap to the bank ledger, and I design products people trust." />
+        <Payments />
+        <Playground />
+        <Chapter id="done" n="03" title="What I've done" answer="Five products built from customer pain, the numbers they moved, and six years from trainee to AVP." />
         <CaseFiles />
         <Numbers />
         <Path />
         <Archive />
-        <Chapter id="can-do" n="03" title="What I can do" answer="I understand payments end to end, from the tap to the bank ledger, and I design products people trust." />
-        <Payments />
-        <Playground />
         <Chapter id="person" n="04" title="How I am as a person" answer="How I work with people and problems, and who I am when I'm off the clock." />
         <Habits />
         <Beyond />
