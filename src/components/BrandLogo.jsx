@@ -18,6 +18,7 @@ export const logos = {
   paytm: { file: "paytm.svg", alt: "Paytm" },
   razorpay: { file: "razorpay.svg", alt: "Razorpay" },
   payu: { file: "payu.svg", alt: "PayU" },
+  blinkit: { file: "blinkit.svg", alt: "Blinkit" },
 };
 
 // Which logos stand for a payment system or brand.
@@ -36,6 +37,7 @@ export const logosFor = {
   Paytm: ["paytm"],
   Razorpay: ["razorpay"],
   PayU: ["payu"],
+  Blinkit: ["blinkit"],
 };
 
 const sizes = {
