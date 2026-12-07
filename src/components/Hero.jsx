@@ -88,16 +88,9 @@ const Hero = () => {
   const [pillReady, setPillReady] = useState(false);
   const cardRef = useRef(null);
 
-  // First-time visitors get a nudge towards the story. Once they've watched it, it stops.
+  // Every page load gets a nudge towards the story, until the film is opened on that load.
   useEffect(() => {
-    let seen = false;
-    try {
-      seen = localStorage.getItem("story-seen") === "1";
-    } catch {
-      seen = false;
-    }
-    setSeen(seen);
-    if (seen) return undefined;
+    setSeen(false);
     // Mini Swapnil says hello first. The story nudges wait until he has been answered.
     let timer;
     let pillTimer;
@@ -105,13 +98,7 @@ const Hero = () => {
       timer = setTimeout(() => setShowNudge(true), 1200);
       pillTimer = setTimeout(() => setPillReady(true), 4000);
     };
-    let greeted = false;
-    try {
-      greeted = localStorage.getItem("guide-greeted") === "1";
-    } catch {
-      greeted = true;
-    }
-    if (greeted) begin();
+    if (window.__guideGreeted) begin();
     else window.addEventListener("guide:greeted", begin, { once: true });
     return () => {
       clearTimeout(timer);
@@ -124,11 +111,6 @@ const Hero = () => {
     setStoryOpen(true);
     setShowNudge(false);
     setSeen(true);
-    try {
-      localStorage.setItem("story-seen", "1");
-    } catch {
-      // Private mode or blocked storage: the nudge simply shows again next time.
-    }
   }, []);
   const closeStory = useCallback(() => setStoryOpen(false), []);
 

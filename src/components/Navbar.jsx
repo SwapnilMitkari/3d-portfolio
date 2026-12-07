@@ -270,15 +270,11 @@ const TourPanel = ({ tour }) => {
   );
 };
 
-// First visit: mini Swapnil introduces himself within a second and offers the tour.
-// Once the visitor answers (or scrolls away), he steps back into the nav pill.
-const GREETED = "guide-greeted";
+// Every page load is a first visit: mini Swapnil introduces himself within a second
+// and offers the tour. Once the visitor answers (or scrolls away), he steps back into
+// the nav pill until the next load. Nothing is stored, so a refresh greets again.
 const markGreeted = () => {
-  try {
-    localStorage.setItem(GREETED, "1");
-  } catch {
-    // Blocked storage: he simply says hello again next time.
-  }
+  window.__guideGreeted = true;
   window.dispatchEvent(new Event("guide:greeted"));
 };
 
@@ -286,13 +282,7 @@ const Greeter = ({ onStart, hidden }) => {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    let greeted = false;
-    try {
-      greeted = localStorage.getItem(GREETED) === "1";
-    } catch {
-      greeted = false;
-    }
-    if (greeted) return undefined;
+    if (window.__guideGreeted) return undefined;
     const timer = setTimeout(() => setShow(true), 900);
     return () => clearTimeout(timer);
   }, []);
@@ -351,11 +341,7 @@ const Greeter = ({ onStart, hidden }) => {
 const useGreeted = () => {
   const [greeted, setGreeted] = useState(true);
   useEffect(() => {
-    try {
-      setGreeted(localStorage.getItem(GREETED) === "1");
-    } catch {
-      setGreeted(false);
-    }
+    setGreeted(Boolean(window.__guideGreeted));
     const done = () => setGreeted(true);
     window.addEventListener("guide:greeted", done);
     return () => window.removeEventListener("guide:greeted", done);
