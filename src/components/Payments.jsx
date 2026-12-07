@@ -23,6 +23,7 @@ const PayFilm = ({ onSystem, onOverview }) => {
   const [t, setT] = useState(0);
   const [still, setStill] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [near, setNear] = useState(false);
   const [sound, setSound] = useState(false);
   const synthRef = useRef(null);
 
@@ -62,8 +63,14 @@ const PayFilm = ({ onSystem, onOverview }) => {
     const box = boxRef.current;
     if (!box) return;
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.25 });
+    // Fetch the film only when the reader is getting close, not on first load.
+    const soon = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "800px 0px" });
     io.observe(box);
-    return () => io.disconnect();
+    soon.observe(box);
+    return () => {
+      io.disconnect();
+      soon.disconnect();
+    };
   }, []);
 
   // Film, then the grid, then back to the film. Off screen, everything rests.
@@ -106,8 +113,8 @@ const PayFilm = ({ onSystem, onOverview }) => {
         <video
           ref={videoRef}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${phase === "film" ? "opacity-100" : "opacity-0"}`}
-          src={asset("/film/payments.mp4")}
-          poster={asset("/film/payments-poster.jpg")}
+          src={near ? asset("/film/payments.mp4") : undefined}
+          poster={near ? asset("/film/payments-poster.webp") : undefined}
           muted
           playsInline
           preload="metadata"

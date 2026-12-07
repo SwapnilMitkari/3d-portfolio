@@ -303,7 +303,7 @@ export const toolkit = {
 // with captions timed to the video (seconds). `em` is the part set in red italics.
 export const film = {
   src: "/film/story.mp4",
-  poster: "/film/poster.jpg",
+  poster: "/film/poster.webp",
   teaser: "/film/teaser.mp4",
   seconds: 60,
   captions: [

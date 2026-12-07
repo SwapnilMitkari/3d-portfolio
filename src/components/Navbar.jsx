@@ -382,7 +382,6 @@ const Navbar = () => {
           data-cursor="tour"
           onClick={tour.start}
           className="flex min-w-0 items-center gap-3 rounded-full bg-ink py-1.5 pl-1.5 pr-3 text-left text-white shadow-lg transition hover:scale-[1.02] sm:min-w-[260px]"
-          aria-label="Take the guided tour"
         >
           <span className={`${greeted ? "" : "guide-face"} relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white`}>
             <Avatar face className="h-7 w-7" />

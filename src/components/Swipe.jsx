@@ -40,7 +40,7 @@ const Swipe = ({ label, children, grid = "", item = "w-[84%]", bleed = "-mx-6 px
       </ul>
       {count > 1 && (
         <div className="mt-4 flex items-center justify-between sm:hidden">
-          <div className="flex gap-1.5">
+          <div className="-ml-2 flex">
             {Array.from({ length: count }, (_, i) => (
               <button
                 key={i}
@@ -48,9 +48,9 @@ const Swipe = ({ label, children, grid = "", item = "w-[84%]", bleed = "-mx-6 px
                 onClick={() => goTo(i)}
                 aria-label={`Show item ${i + 1} of ${count}`}
                 aria-current={i === active ? "true" : undefined}
-                className="flex h-6 items-center"
+                className="flex h-6 w-6 items-center justify-center"
               >
-                <span className={`block h-1.5 rounded-full transition-all ${i === active ? "w-5 bg-accent" : `w-1.5 ${dark ? "bg-white/30" : "bg-ink/20"}`}`} />
+                <span className={`block h-1.5 rounded-full transition-all ${i === active ? "w-4 bg-accent" : `w-1.5 ${dark ? "bg-white/30" : "bg-ink/20"}`}`} />
               </button>
             ))}
           </div>

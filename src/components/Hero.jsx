@@ -62,7 +62,6 @@ const Teaser = ({ onOpen }) => {
       data-cursor="play"
       onClick={onOpen}
       className="group relative block aspect-video w-full overflow-hidden rounded-2xl bg-paper"
-      aria-label={`Play the ${film.seconds}-second film`}
     >
       {still ? (
         <img src={asset(film.poster)} alt="" className="h-full w-full object-cover" />
@@ -71,8 +70,9 @@ const Teaser = ({ onOpen }) => {
       )}
       <span className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent transition group-hover:from-black/60" />
       <span className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-white/95 py-1 pl-1 pr-3 text-xs font-semibold text-ink shadow-lg transition group-hover:scale-105">
-        <span className="cta-ping relative flex h-7 w-7 items-center justify-center rounded-full bg-accent text-[10px] text-white">▶</span>
+        <span className="cta-ping relative flex h-7 w-7 items-center justify-center rounded-full bg-accent text-[10px] text-white" aria-hidden="true">▶</span>
         Watch · 1:00
+        <span className="sr-only"> the {film.seconds}-second film</span>
       </span>
     </button>
   );
@@ -200,7 +200,7 @@ const Hero = () => {
             </span>
           </h1>
 
-          <div className="mt-10 flex animate-fade-up items-start gap-3 [animation-delay:200ms]">
+          <div className="mt-10 flex animate-rise items-start gap-3">
             <span className="mt-1 flex flex-col items-center font-mono text-[10px] text-accent" aria-hidden="true">
               <span className="h-5 w-px bg-accent" />
               6+ yrs
@@ -214,7 +214,7 @@ const Hero = () => {
             <button type="button" data-cursor="tour" onClick={() => window.dispatchEvent(new Event("tour:start"))} className="btn-dark !bg-accent !px-6 !py-3 hover:!bg-ink">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20">▶</span>
               Take the tour
-              <span className="border-l border-white/30 pl-3 font-mono text-xs text-white/70">1:05</span>
+              <span className="border-l border-white/40 pl-3 font-mono text-xs text-white">1:05</span>
             </button>
             <a href="#can-do" className="py-2 text-sm font-medium text-accent hover:underline">
               or jump to what I can do →
@@ -247,7 +247,7 @@ const Hero = () => {
             type="button"
             data-cursor="play"
             onClick={openStory}
-            className="mt-4 flex w-full items-center justify-center gap-3 rounded-full bg-paper px-4 py-3 text-sm font-medium text-accent transition hover:bg-accent-soft"
+            className="mt-4 flex w-full items-center justify-center gap-3 rounded-full bg-paper px-4 py-3 text-sm font-medium text-accent2 transition hover:bg-accent-soft"
           >
             <span className="cta-ping relative flex h-6 w-6 items-center justify-center rounded-full bg-accent text-[10px] text-white">▶</span>
             Who was it built for?

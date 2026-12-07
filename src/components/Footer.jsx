@@ -7,7 +7,7 @@ const Footer = () => {
         {profile.firstName[0]}.<em className="font-serif font-normal text-accent">{profile.lastName}</em>
       </p>
       <p className="mt-4 inline-flex items-center gap-2 text-sm text-muted">
-        <span className="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-xs text-accent">● Now</span>
+        <span className="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-xs text-accent2">● Now</span>
         PGP in Technology & Business Management at Masters' Union.
       </p>
 
