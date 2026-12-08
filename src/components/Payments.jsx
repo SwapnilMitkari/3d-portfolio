@@ -24,6 +24,7 @@ const PayFilm = ({ onSystem, onOverview }) => {
   const [still, setStill] = useState(false);
   const [visible, setVisible] = useState(false);
   const [near, setNear] = useState(false);
+  const [covered, setCovered] = useState(false);
   const [sound, setSound] = useState(false);
   const synthRef = useRef(null);
 
@@ -73,15 +74,51 @@ const PayFilm = ({ onSystem, onOverview }) => {
     };
   }, []);
 
-  // Film, then the grid, then back to the film. Off screen, everything rests.
+  // On screen isn't enough: a payment sheet, the story film or the chat can sit on top of the card,
+  // and the tab can be in the background. Check what is actually showing at the card's centre.
+  useEffect(() => {
+    if (!visible) {
+      setCovered(false);
+      return undefined;
+    }
+    const check = () => {
+      const box = boxRef.current?.getBoundingClientRect();
+      if (!box || document.hidden) return setCovered(true);
+      // Sample a few points across the part of the card that is on screen. The sticky navbar or a
+      // small floating button can sit over one of them; a sheet or full-screen popup covers them all.
+      const y0 = Math.max(box.top, 0);
+      const y1 = Math.min(box.bottom, window.innerHeight);
+      const x0 = Math.max(box.left, 0);
+      const x1 = Math.min(box.right, window.innerWidth);
+      if (y1 <= y0 || x1 <= x0) return setCovered(true);
+      const shown = [0.2, 0.5, 0.8].some((fy) =>
+        [0.25, 0.75].some((fx) => {
+          const el = document.elementFromPoint(x0 + (x1 - x0) * fx, y0 + (y1 - y0) * fy);
+          return el && boxRef.current.contains(el);
+        }),
+      );
+      setCovered(!shown);
+    };
+    check();
+    const id = setInterval(check, 500);
+    document.addEventListener("visibilitychange", check);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", check);
+    };
+  }, [visible]);
+  const active = visible && !covered;
+
+  // Film, then the grid, then back to the film. Off screen or covered, everything rests.
   useEffect(() => {
     const video = videoRef.current;
     if (still) {
       setPhase("grid");
       return;
     }
-    if (!visible) {
+    if (!active) {
       video?.pause();
+      window.speechSynthesis?.cancel();
       return;
     }
     if (phase === "film") {
@@ -95,7 +132,7 @@ const PayFilm = ({ onSystem, onOverview }) => {
     if (synthRef.current) playTileTicks(synthRef.current, paymentSystems.length + paymentOverviews.length);
     const id = setTimeout(() => setPhase("film"), GRID_MS);
     return () => clearTimeout(id);
-  }, [phase, visible, still]);
+  }, [phase, active, still]);
 
   const tiles = [
     ...paymentSystems.map((s) => ({ key: s.id, logo: s.id, name: s.name, flag: flags[s.country], open: () => onSystem(s.id) })),
