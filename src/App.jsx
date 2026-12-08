@@ -15,6 +15,7 @@ import Numbers from "./components/Numbers";
 import Beyond from "./components/Beyond";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import AskMini from "./components/AskMini";
 
 const App = () => {
   return (
@@ -43,6 +44,7 @@ const App = () => {
         <Contact />
       </main>
       <Footer />
+      <AskMini />
     </>
   );
 };

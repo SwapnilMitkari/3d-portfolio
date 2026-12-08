@@ -239,10 +239,10 @@ const Hero = () => {
       </div>
 
       <div className="relative mx-auto flex max-w-6xl items-center justify-between px-6 pb-8 sm:px-10">
-        <span className="flex items-center gap-2 text-sm text-muted">
-          <span className="h-2 w-2 rounded-full bg-green-500" />
-          Mini Swapnil online
-        </span>
+        <button type="button" onClick={() => window.dispatchEvent(new Event("chat:open"))} className="flex min-h-[2.75rem] items-center gap-2 text-sm text-muted transition hover:text-ink">
+          <span className="h-2 w-2 rounded-full bg-green-500" aria-hidden="true" />
+          Mini Swapnil online · <span className="font-medium text-accent2 underline-offset-4 hover:underline">Ask me anything</span>
+        </button>
         <Coords />
       </div>
 
