@@ -327,6 +327,7 @@ export const tourSteps = [
   { target: '[data-tour="story"]', title: "Start here", text: "This one-minute film is the fastest way to know him. Sound on.", action: "story" },
   { target: "#snapshot", title: "The 30-second read", text: "Short on time? Who he is, what he can do, what he's done and how he is, in four lines." },
   { target: '[data-tour="payments"]', title: "Payments, globally", text: "How UPI, Alipay, Pix, M-Pesa, cards and FedNow really move money, one payment at a time. It starts at a chai stall in Mumbai." },
+  { target: "#break", title: "Break a payment", text: "Pay ₹20 for chai, then break it. Pick what goes wrong and watch UPI recover. Step 5, the payer's bank, is where he worked." },
   { target: "#playground", title: "Playground", text: "Eight everyday apps, and the small pains they still miss. Each concept shows what he would change as their product manager." },
   { target: "#work", title: "Case files", text: "Five case files. Every one starts with a customer pain point." },
   { target: '[data-tour="case-1"]', title: "Inside a case", text: "Open one to see the pain, what he did, and what changed." },

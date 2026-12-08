@@ -6,6 +6,7 @@ import Snapshot from "./components/Snapshot";
 import Chapter from "./components/Chapter";
 import CaseFiles from "./components/CaseFiles";
 import Payments from "./components/Payments";
+import BreakPayment from "./components/BreakPayment";
 import Archive from "./components/Archive";
 import Path from "./components/Path";
 import Habits from "./components/Habits";
@@ -29,6 +30,7 @@ const App = () => {
         <Snapshot />
         <Chapter id="can-do" n="02" title="What I can do" answer="I understand payments end to end, from the tap to the bank ledger, and I design products people trust." />
         <Payments />
+        <BreakPayment />
         <Playground />
         <Chapter id="done" n="03" title="What I've done" answer="Five products built from customer pain, the numbers they moved, and six years from trainee to AVP." />
         <CaseFiles />
