@@ -60,6 +60,7 @@ const Teaser = ({ onOpen }) => {
     <button
       type="button"
       data-cursor="play"
+      data-track="Film opened"
       onClick={onOpen}
       className="group relative block aspect-video w-full overflow-hidden rounded-2xl bg-paper"
     >

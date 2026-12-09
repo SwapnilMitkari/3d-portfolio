@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import BrandLogo, { logosFor } from "./BrandLogo";
 import ExperimentScene from "./ExperimentScene";
 import useBackToClose from "./useBackToClose";
+import { track } from "../track";
 import { archive, beyond, caseFiles, habits, habitsQuote, numbers, path, profile, quotes, snapshot } from "../data/content";
 import { experiments } from "../data/experiments";
 import { paymentOverviews, paymentsHero, paymentSystems } from "../data/payments";
@@ -423,7 +424,10 @@ const StoryViewer = ({ start, onClose, onSeen }) => {
   const Frame = chapter.frames[pos.f];
   const still = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  useEffect(() => onSeen(chapter.id), [chapter.id, onSeen]);
+  useEffect(() => {
+    onSeen(chapter.id);
+    track("Story chapter viewed", { chapter: chapter.id });
+  }, [chapter.id, onSeen]);
 
   const next = useCallback(() => {
     setPos(({ c, f }) => {

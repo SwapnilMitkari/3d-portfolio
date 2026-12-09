@@ -202,6 +202,8 @@ const BreakPayment = () => {
             <button
               key={s.key}
               type="button"
+              data-track="Payment broken"
+              data-track-label={s.key}
               onClick={() => run(i)}
               aria-pressed={pick === i && shown > 0}
               className={`min-h-[2.75rem] rounded-full px-3 text-[13px] font-medium transition sm:px-4 sm:text-sm ${

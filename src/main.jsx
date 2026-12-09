@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
 import "./index.css";
+import { installTracking } from "./track";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
@@ -9,7 +10,9 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   </React.StrictMode>
 );
 
-// Vercel Web Analytics: page views only, no cookies. Skipped on local builds.
+installTracking();
+
+// Vercel Web Analytics: page views and a few named events, no cookies. Skipped on local builds.
 if (!/^(localhost|127\.|192\.168\.)/.test(window.location.hostname)) {
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   const s = document.createElement("script");

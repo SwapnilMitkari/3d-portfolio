@@ -2,7 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#F6F5F2" />
     <meta
@@ -14,7 +16,8 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
     <link rel="canonical" href="https://swapnilmitkari.com/" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:url" content="https://swapnilmitkari.com/" />
     <meta property="og:site_name" content="Swapnil Mitkari" />
     <meta property="og:title" content="Swapnil Mitkari · Product Manager, Payments" />
@@ -27,7 +30,30 @@
     <meta name="twitter:title" content="Swapnil Mitkari · Product Manager, Payments" />
     <meta name="twitter:description" content="I turn customer pain into products that feel effortless. Watch the 1-minute film." />
     <meta name="twitter:image" content="https://swapnilmitkari.com/og.png" />
-    <title>Swapnil Mitkari · Product Manager</title>
+    <title>Swapnil Mitkari · Product Manager, Payments</title>
+    <!-- Tells Google who this site is about, for a richer search result. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://swapnilmitkari.com/",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Swapnil Mitkari",
+          "jobTitle": "Product Manager, Payments",
+          "description": "Product manager in payments. Six years at RBL Bank, from trainee to AVP. UPI success lifted from 79% to 92%, 8 lakh+ customers reached.",
+          "url": "https://swapnilmitkari.com/",
+          "image": "https://swapnilmitkari.com/og.png",
+          "alumniOf": [
+            { "@type": "CollegeOrUniversity", "name": "Masters' Union" },
+            { "@type": "CollegeOrUniversity", "name": "Pune Institute of Computer Technology" },
+            { "@type": "Organization", "name": "RBL Bank" }
+          ],
+          "knowsAbout": ["Product management", "UPI", "Digital payments", "API banking", "Fintech", "Go-to-market strategy"],
+          "sameAs": ["https://www.linkedin.com/in/swapnil-mitkari-4ab337171", "https://github.com/SwapnilMitkari"]
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -528,6 +528,8 @@ const Payments = () => {
               key={s.id}
               type="button"
               data-cursor="open"
+              data-track="Payment system opened"
+              data-track-label={s.name}
               onClick={() => setOpen(s)}
               className="group flex h-full w-full flex-col rounded-2xl bg-white/[0.06] p-5 text-left transition hover:bg-white/[0.1] focus-visible:bg-white/[0.1] focus-visible:outline-none sm:rounded-none sm:bg-ink sm:hover:bg-[#1c1c1c]"
             >

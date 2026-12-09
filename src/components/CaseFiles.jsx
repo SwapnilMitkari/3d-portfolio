@@ -194,6 +194,8 @@ const CaseFiles = () => {
               type="button"
               data-cursor="open"
               data-tour={index === 0 ? "case-1" : undefined}
+              data-track="Case opened"
+              data-track-label={study.product}
               onClick={() => setOpenIndex(index)}
               className="group flex h-full w-full flex-col rounded-2xl bg-white/[0.06] p-5 text-left transition hover:bg-white/[0.1] focus-visible:bg-white/[0.1] focus-visible:outline-none sm:rounded-none sm:bg-ink sm:p-6 sm:hover:bg-[#1c1c1c]"
             >
