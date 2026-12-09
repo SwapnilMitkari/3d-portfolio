@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-import Avatar from "./Avatar";
 import BrandLogo, { logosFor } from "./BrandLogo";
 import ExperimentScene from "./ExperimentScene";
 import useBackToClose from "./useBackToClose";
@@ -39,6 +38,8 @@ export const goToSection = (href) => {
   }
   document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
 };
+
+const asset = (path) => import.meta.env.BASE_URL + path.replace(/^\//, "");
 
 const send = (name, detail) => window.dispatchEvent(new CustomEvent(name, { detail }));
 
@@ -89,8 +90,8 @@ const Stat = ({ value, label, dark, hidden }) => (
 const chapters = [
   {
     id: "snapshot",
+    cover: "/stories/snapshot.webp",
     label: "30-sec",
-    ring: <Avatar face className="h-9 w-9" />,
     dark: false,
     frames: [
       () => (
@@ -114,8 +115,8 @@ const chapters = [
   },
   {
     id: "payments",
+    cover: "/stories/payments.webp",
     label: "Payments",
-    ring: <span className="text-2xl font-semibold">₹</span>,
     dark: true,
     frames: [
       () => (
@@ -174,8 +175,8 @@ const chapters = [
   },
   {
     id: "playground",
+    cover: "/stories/playground.webp",
     label: "Playground",
-    ring: <span className="text-2xl">✦</span>,
     dark: true,
     frames: [
       () => (
@@ -210,8 +211,8 @@ const chapters = [
   },
   {
     id: "work",
+    cover: "/stories/work.webp",
     label: "Case files",
-    ring: <span className="font-mono text-lg font-semibold">05</span>,
     dark: true,
     frames: [
       () => (
@@ -255,8 +256,8 @@ const chapters = [
   },
   {
     id: "numbers",
+    cover: "/stories/numbers.webp",
     label: "Numbers",
-    ring: <span className="text-sm font-semibold">197</span>,
     dark: false,
     frames: [
       () => (
@@ -293,8 +294,8 @@ const chapters = [
   },
   {
     id: "path",
+    cover: "/stories/path.webp",
     label: "Path",
-    ring: <span className="text-2xl font-semibold">↗</span>,
     dark: false,
     frames: [
       ...[path.slice(0, 4), path.slice(4)].map((part, n) => () => (
@@ -339,8 +340,8 @@ const chapters = [
   },
   {
     id: "habits",
+    cover: "/stories/habits.webp",
     label: "How I work",
-    ring: <span className="font-mono text-lg font-semibold">06</span>,
     dark: false,
     frames: [
       () => (
@@ -363,8 +364,8 @@ const chapters = [
   },
   {
     id: "beyond",
+    cover: "/stories/beyond.webp",
     label: "Off clock",
-    ring: <span className="text-2xl">♞</span>,
     dark: false,
     frames: [
       ...Object.values(beyond).map((b) => () => (
@@ -578,9 +579,7 @@ const StoryViewer = ({ start, onClose, onSeen }) => {
           ))}
         </div>
         <div className="mt-3 flex items-center gap-3">
-          <span className={`flex h-9 w-9 items-center justify-center rounded-full ${dark ? "bg-white/10" : "bg-surface ring-1 ring-line"}`} aria-hidden="true">
-            {chapter.ring}
-          </span>
+          <img src={asset(chapter.cover)} alt="" className="h-9 w-9 rounded-full bg-paper object-cover ring-1 ring-black/10" />
           <p className="flex-1 text-sm font-semibold">
             {chapter.label}
             <span className={`ml-2 font-mono text-[11px] font-normal ${dark ? "text-white/50" : "text-muted"}`}>
@@ -613,6 +612,9 @@ const StoryViewer = ({ start, onClose, onSeen }) => {
           aria-live="polite"
         >
           <div key={`${pos.c}-${pos.f}`} className="story-in story-frame my-auto w-full">
+            {pos.f === 0 && (
+              <img src={asset(chapter.cover)} alt="" className="mb-6 h-[30vh] w-full rounded-3xl bg-[#F4EFEA] object-contain p-2" />
+            )}
             <Frame />
           </div>
         </div>
@@ -679,9 +681,7 @@ const StoryMode = () => {
             <li key={c.id}>
               <button type="button" onClick={() => setOpen(i)} className="group flex w-full flex-col items-center gap-1.5">
                 <span className={`rounded-full p-[2.5px] ${seen.has(c.id) ? "bg-line" : "bg-[conic-gradient(from_200deg,#E1262D,#F59E0B,#E1262D)]"}`}>
-                  <span className={`flex h-14 w-14 items-center justify-center rounded-full border-[3px] border-surface ${c.dark ? "bg-ink text-white" : "bg-paper text-ink"}`} aria-hidden="true">
-                    {c.ring}
-                  </span>
+                  <img src={asset(c.cover)} alt="" width="56" height="56" loading="lazy" className="block h-14 w-14 rounded-full border-[3px] border-surface bg-paper object-cover" />
                 </span>
                 <span className="text-[11px] font-medium leading-tight text-ink">{c.label}</span>
               </button>
