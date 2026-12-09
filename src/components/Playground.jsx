@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import useBackToClose from "./useBackToClose";
 
 import BrandLogo, { logosFor } from "./BrandLogo";
@@ -80,6 +81,13 @@ const Playground = () => {
   const [open, setOpen] = useState(null);
   const close = useCallback(() => setOpen(null), []);
 
+  // On phones, stories open this section's popups while the section itself is hidden.
+  useEffect(() => {
+    const on = (e) => setOpen(experiments.find((x) => x.brand === e.detail?.brand) || null);
+    window.addEventListener("concept:open", on);
+    return () => window.removeEventListener("concept:open", on);
+  }, []);
+
   return (
     <section id="playground" className="section">
       <Reveal className="overflow-hidden rounded-[2rem] bg-ink text-white">
@@ -147,7 +155,7 @@ const Playground = () => {
       </Reveal>
       <p className="mt-3 text-xs text-muted">Speculative practice. Not affiliated with any of these brands. Logos belong to their companies.</p>
 
-      {open && <ConceptSheet concept={open} onClose={close} />}
+      {open && createPortal(<ConceptSheet concept={open} onClose={close} />, document.body)}
     </section>
   );
 };

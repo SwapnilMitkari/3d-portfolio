@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import useBackToClose from "./useBackToClose";
 
 import BrandLogo from "./BrandLogo";
@@ -467,6 +468,19 @@ const Payments = () => {
   const closeBlueprint = useCallback(() => setShowBlueprint(false), []);
   const openSystem = useCallback((id) => setOpen(paymentSystems.find((s) => s.id === id)), []);
 
+  // On phones, stories open this section's popups while the section itself is hidden.
+  useEffect(() => {
+    const on = (e) => openSystem(e.detail?.id);
+    window.addEventListener("payments:open", on);
+    return () => window.removeEventListener("payments:open", on);
+  }, [openSystem]);
+
+  useEffect(() => {
+    const on = (e) => setOverview(paymentOverviews.find((o) => o.name === e.detail?.name) || null);
+    window.addEventListener("payments:overview", on);
+    return () => window.removeEventListener("payments:overview", on);
+  }, []);
+
   return (
     <section id="payments" className="section !pt-10">
       <Reveal data-tour="payments" className="overflow-hidden rounded-[2rem] bg-ink text-white">
@@ -546,8 +560,8 @@ const Payments = () => {
         </div>
       </Reveal>
 
-      {open && <CaseSheet system={open} onClose={close} />}
-      {overview && <OverviewSheet item={overview} onClose={closeOverview} />}
+      {open && createPortal(<CaseSheet system={open} onClose={close} />, document.body)}
+      {overview && createPortal(<OverviewSheet item={overview} onClose={closeOverview} />, document.body)}
       {showBlueprint && <BlueprintSheet onClose={closeBlueprint} />}
     </section>
   );

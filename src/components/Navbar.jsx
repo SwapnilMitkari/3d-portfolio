@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import Avatar from "./Avatar";
 import { createSynth, tourBlip } from "./synth";
 import { guide, navLinks, profile, tourSteps } from "../data/content";
+import { isPhone } from "./StoryMode";
 
 const STEP_MS = 5000;
 
@@ -44,6 +45,11 @@ const useTour = () => {
   const last = tourSteps.length - 1;
 
   const start = useCallback(() => {
+    // On phones the long sections live in stories, so the tour is the stories.
+    if (isPhone()) {
+      window.dispatchEvent(new CustomEvent("stories:open"));
+      return;
+    }
     if (!synthRef.current) synthRef.current = createSynth(0.3);
     setPlaying(true);
     setStep(0);

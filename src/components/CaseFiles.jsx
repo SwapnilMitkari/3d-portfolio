@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import useBackToClose from "./useBackToClose";
 
 import Reveal from "./Reveal";
@@ -147,6 +148,13 @@ const CaseFiles = () => {
     setOpenIndex(null);
   }, [openIndex]);
 
+  // On phones, stories open this section's popups while the section itself is hidden.
+  useEffect(() => {
+    const on = (e) => setOpenIndex(e.detail?.index ?? 0);
+    window.addEventListener("case:open", on);
+    return () => window.removeEventListener("case:open", on);
+  }, []);
+
   return (
     <section id="work" className="section !pt-10">
       <Reveal className="overflow-hidden rounded-[2rem] bg-ink text-white">
@@ -202,8 +210,8 @@ const CaseFiles = () => {
         </PhoneStack>
       </Reveal>
 
-      {openIndex !== null && <CaseModal study={caseFiles[openIndex]} index={openIndex} onClose={closeCase} onVault={openVault} />}
-      {vaultIndex !== null && <VaultModal caseTitle={caseFiles[vaultIndex].product} onClose={closeVault} />}
+      {openIndex !== null && createPortal(<CaseModal study={caseFiles[openIndex]} index={openIndex} onClose={closeCase} onVault={openVault} />, document.body)}
+      {vaultIndex !== null && createPortal(<VaultModal caseTitle={caseFiles[vaultIndex].product} onClose={closeVault} />, document.body)}
     </section>
   );
 };

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import useBackToClose from "./useBackToClose";
+import { goToSection } from "./StoryMode";
 import { profile } from "../data/content";
 
 // The 60-second version: five proof cards and the three actions a recruiter needs.
@@ -62,7 +63,7 @@ const Panel = ({ onClose }) => {
   const go = (href) => {
     onClose();
     // Let the back-close history entry settle before scrolling.
-    setTimeout(() => document.querySelector(href)?.scrollIntoView({ behavior: "smooth" }), 120);
+    setTimeout(() => goToSection(href), 120);
   };
 
   return (
