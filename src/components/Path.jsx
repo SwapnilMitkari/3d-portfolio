@@ -1,5 +1,5 @@
 import Reveal from "./Reveal";
-import Swipe from "./Swipe";
+import PhoneStack from "./PhoneStack";
 import { path } from "../data/content";
 
 // Official logos where we have them; trademarks belong to their owners.
@@ -51,7 +51,7 @@ const Path = () => {
         </p>
       </Reveal>
 
-      <Swipe label="Career path" className="mt-8 sm:hidden" item="w-[80%]">
+      <PhoneStack label="Career path" className="mt-8 sm:hidden">
         {path.map((step, index) => (
           <div key={step.role} className={`flex h-full flex-col rounded-3xl p-6 ${step.now ? "bg-accent text-white" : "border border-line bg-surface"}`}>
             <span className={`font-mono text-[11px] ${step.now ? "text-white" : "text-muted"}`}>
@@ -66,7 +66,7 @@ const Path = () => {
             <span className={`mt-3 text-sm leading-relaxed ${step.now ? "text-white/85" : "text-muted"}`}>{step.note}</span>
           </div>
         ))}
-      </Swipe>
+      </PhoneStack>
 
       <ol className="mt-14 hidden border-t border-line sm:block">
         {path.map((step, index) => (

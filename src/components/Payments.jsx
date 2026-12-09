@@ -4,7 +4,7 @@ import useBackToClose from "./useBackToClose";
 import BrandLogo from "./BrandLogo";
 import { createSynth, playPayFilmSound, playTileTicks } from "./synth";
 import Reveal from "./Reveal";
-import Swipe from "./Swipe";
+import PhoneStack from "./PhoneStack";
 import { blueprint, blueprintAlways, paymentOverviews, paymentsHero, paymentSystems } from "../data/payments";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -502,13 +502,11 @@ const Payments = () => {
           </div>
         </div>
 
-        <Swipe
+        <PhoneStack
           label="Six deep dives"
           dark
           className="px-7 pb-7 sm:p-0"
-          bleed="-mx-7 px-7 scroll-px-7"
           gap="gap-3 sm:gap-px"
-          item="w-[62%]"
           grid="sm:grid sm:grid-cols-3 sm:bg-white/10 lg:grid-cols-6"
         >
           {paymentSystems.map((s) => (
@@ -530,7 +528,7 @@ const Payments = () => {
               <span className="mt-3 text-sm font-medium text-white/80 group-hover:text-white">Open →</span>
             </button>
           ))}
-        </Swipe>
+        </PhoneStack>
       </Reveal>
 
       <Reveal className="mt-5 rounded-3xl border border-line bg-surface p-6 sm:p-7">
@@ -538,7 +536,7 @@ const Payments = () => {
           <p className="text-xl font-semibold">Nine more systems</p>
           <p className="text-sm text-muted">Each opens a one-page summary</p>
         </div>
-        <div className="no-scrollbar -mx-6 mt-4 flex gap-2 overflow-x-auto px-6 sm:mx-0 sm:flex-wrap sm:px-0">
+        <div className="mt-4 flex flex-wrap gap-2">
           {paymentOverviews.map((o) => (
             <button key={o.name} type="button" onClick={() => setOverview(o)} className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-paper px-3 py-2 font-mono text-xs transition hover:border-accent hover:text-accent">
               <BrandLogo id={o.name} size="sm" className="-my-1 -ml-1.5 !h-6 !rounded-full !px-1.5 [&_img]:!h-3.5" />

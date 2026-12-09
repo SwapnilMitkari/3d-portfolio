@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Avatar from "./Avatar";
 import NameSides from "./NameSides";
 import StoryPlayer from "./StoryPlayer";
-import { film, profile } from "../data/content";
+import { film, profile, proof } from "../data/content";
 
 // Live cursor position, shown like a design tool's coordinate readout.
 const Coords = () => {
@@ -188,9 +188,21 @@ const Hero = () => {
               6+ yrs
             </span>
             <p className="max-w-xl text-lg leading-relaxed text-muted">
-              Most product problems start as a customer complaint. I find the pain, trace it to its root cause, and ship the fix, from failed payments to slow partner onboarding. Six years building products, from trainee to AVP.
+              Payments product manager. Six years at RBL Bank, from trainee to AVP. I take a customer complaint, trace it to its root cause, and ship the fix.
             </p>
           </div>
+
+          {/* The proof, readable without scrolling: each number opens the work behind it. */}
+          <ul aria-label="Proof" className="mt-6 grid animate-rise grid-cols-3 gap-1.5 min-[380px]:gap-2 sm:max-w-xl sm:gap-3">
+            {proof.map((item) => (
+              <li key={item.label}>
+                <a href={item.href} className="block h-full rounded-xl border border-line bg-surface px-2 py-2.5 min-[380px]:px-3 transition hover:border-ink">
+                  <span className="block text-base font-semibold leading-tight tracking-tight text-ink min-[380px]:text-xl sm:text-2xl">{item.value}</span>
+                  <span className="mt-1 block text-[11px] leading-snug text-muted sm:text-xs">{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
 
           <div className="mt-8 flex animate-fade-up flex-wrap items-center gap-5 [animation-delay:300ms]">
             <button type="button" data-cursor="tour" onClick={() => window.dispatchEvent(new Event("tour:start"))} className="btn-dark !bg-accent !px-6 !py-3 hover:!bg-ink">
@@ -202,7 +214,7 @@ const Hero = () => {
               or jump to what I can do →
             </a>
             <button type="button" onClick={() => window.dispatchEvent(new Event("quick:open"))} className="flex min-h-[2.75rem] items-center gap-2 rounded-full bg-surface px-4 text-sm font-medium text-ink ring-1 ring-line transition hover:ring-ink">
-              ⏱ Short on time? The 60-second version
+              ⏱ Short on time? 60-second version
             </button>
           </div>
         </div>

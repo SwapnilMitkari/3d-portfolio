@@ -26,6 +26,24 @@ export const profile = {
     encodeURIComponent("swapnil.mitkari2027@mastersunion.org"),
 };
 
+// The three numbers in the hero, so the proof is visible before anyone scrolls.
+export const proof = [
+  { value: "79→92%", label: "UPI payment success, in 4 months", href: "#work" },
+  { value: "₹197 Cr+", label: "Business impact at RBL Bank", href: "#work" },
+  { value: "320+", label: "APIs in the portfolio I managed", href: "#work" },
+];
+
+// Recommendation quotes, one per case file. Each stays hidden until filled in.
+// To add one, replace null with: { text: "…", name: "Full Name", role: "Their title, Company", relation: "Managed me at RBL Bank", link: "https://www.linkedin.com/in/…" }
+// Keep the text to one or two sentences, copied word for word from the LinkedIn recommendation.
+export const quotes = {
+  upi: null,
+  recovery: null,
+  settlement: null,
+  deposits: null,
+  api: null,
+};
+
 // The 30-second read under the hero: four questions a recruiter asks, answered in one line each.
 export const snapshot = [
   { q: "Who I am", a: "A product manager in payments. Six years at RBL Bank, from trainee to AVP. Now doing a PGP at Masters' Union.", href: "#path", link: "See the path" },

@@ -1,5 +1,5 @@
 import Reveal from "./Reveal";
-import Swipe from "./Swipe";
+import PhoneStack from "./PhoneStack";
 import { profile, snapshot } from "../data/content";
 
 // The 30-second read: four answers a recruiter needs, each linking to its chapter.
@@ -23,7 +23,7 @@ const Snapshot = () => (
         </div>
       </div>
 
-      <Swipe label="The 30-second read" className="mt-8" grid="sm:grid sm:grid-cols-2 lg:grid-cols-4" item="w-[78%]">
+      <PhoneStack label="The 30-second read" className="mt-8" preview={4} grid="sm:grid sm:grid-cols-2 lg:grid-cols-4">
         {snapshot.map((item, i) => (
           <a
             key={item.q}
@@ -36,7 +36,7 @@ const Snapshot = () => (
             <span className="mt-4 text-sm font-medium text-accent group-hover:underline">{item.link} →</span>
           </a>
         ))}
-      </Swipe>
+      </PhoneStack>
     </Reveal>
   </section>
 );

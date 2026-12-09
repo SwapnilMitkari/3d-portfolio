@@ -4,7 +4,7 @@ import useBackToClose from "./useBackToClose";
 import BrandLogo, { logosFor } from "./BrandLogo";
 import ExperimentScene from "./ExperimentScene";
 import Reveal from "./Reveal";
-import Swipe from "./Swipe";
+import PhoneStack from "./PhoneStack";
 import { experiments } from "../data/experiments";
 
 // The three phones fanned out in the hero card.
@@ -90,12 +90,6 @@ const Playground = () => {
               <h3 className="min-w-0 flex-1 text-[2.3rem] font-semibold leading-none tracking-tight sm:text-6xl">
                 Eight everyday apps, and what they <em className="font-serif font-normal text-accent">still miss.</em>
               </h3>
-              {/* Phones: one live screen beside the headline, at about half size. */}
-              <div className="h-[10.5rem] w-[5.8rem] shrink-0 -rotate-3 sm:hidden" aria-hidden="true">
-                <div className="phone origin-top-left scale-[0.55]">
-                  <ExperimentScene scene="split" />
-                </div>
-              </div>
             </div>
             <p className="mt-4 max-w-lg leading-relaxed text-white/70 sm:mt-6 sm:text-lg">
               <span className="sm:hidden">Small everyday pains these apps still miss, and how I would fix them.</span>
@@ -109,7 +103,8 @@ const Playground = () => {
               ))}
             </div>
           </div>
-          <div className="hidden min-w-0 justify-center pb-8 pt-2 sm:flex" aria-hidden="true">
+          {/* The same three phones on every screen. Phones get them scaled down, under the text. */}
+          <div className="flex min-w-0 justify-center pb-8 pt-2 max-sm:-my-14 max-sm:scale-[0.62] max-[379px]:-my-16 max-[379px]:scale-[0.54]" aria-hidden="true">
             {featured.map((e, i) => (
               <div key={e.scene} className={fan[i]}>
                 <div className="phone">
@@ -120,13 +115,11 @@ const Playground = () => {
           </div>
         </div>
 
-        <Swipe
+        <PhoneStack
           label="Eight concepts"
           dark
           className="px-7 pb-7 sm:p-0"
-          bleed="-mx-7 px-7 scroll-px-7"
           gap="gap-3 sm:gap-px"
-          item="w-[66%]"
           grid="sm:grid sm:grid-cols-4 sm:bg-white/10"
         >
           {experiments.map((e) => (
@@ -150,7 +143,7 @@ const Playground = () => {
               <span className="mt-4 text-sm font-medium text-white/80 group-hover:text-white">See the concept →</span>
             </button>
           ))}
-        </Swipe>
+        </PhoneStack>
       </Reveal>
       <p className="mt-3 text-xs text-muted">Speculative practice. Not affiliated with any of these brands. Logos belong to their companies.</p>
 

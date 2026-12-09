@@ -1,5 +1,5 @@
 import Reveal from "./Reveal";
-import Swipe from "./Swipe";
+import PhoneStack from "./PhoneStack";
 import { habits, habitsQuote } from "../data/content";
 
 const range = (n) => Array.from({ length: n }, (_, i) => i);
@@ -128,7 +128,7 @@ const Habits = () => {
         </blockquote>
       </Reveal>
 
-      <Swipe label="Six habits" className="mt-10" grid="sm:grid sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+      <PhoneStack label="Six habits" className="mt-10" preview={2} grid="sm:grid sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         {habits.map((habit, index) => (
           <div key={habit.title} className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface">
             <div className="h-36 overflow-hidden border-b border-line bg-paper sm:h-48">
@@ -145,7 +145,7 @@ const Habits = () => {
             </div>
           </div>
         ))}
-      </Swipe>
+      </PhoneStack>
     </section>
   );
 };

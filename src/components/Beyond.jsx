@@ -1,6 +1,6 @@
 import Avatar from "./Avatar";
 import Reveal from "./Reveal";
-import Swipe from "./Swipe";
+import PhoneStack from "./PhoneStack";
 import { beyond, poems, profile } from "../data/content";
 
 const Card = ({ label, title, children, className = "" }) => (
@@ -31,8 +31,9 @@ const Beyond = () => {
         </h3>
       </Reveal>
 
-      <Swipe
+      <PhoneStack
         label="Beyond the desk"
+        preview={2}
         className="mt-10"
         grid="sm:grid sm:grid-cols-2 sm:gap-5 md:grid-cols-3"
         spans={["md:row-span-2", "", "", "", "", "sm:col-span-2 md:col-span-3"]}
@@ -84,7 +85,7 @@ const Beyond = () => {
         <Card label="Giving back" title={beyond.volunteer.title}>
           <p>{beyond.volunteer.body}</p>
         </Card>
-      </Swipe>
+      </PhoneStack>
     </section>
   );
 };

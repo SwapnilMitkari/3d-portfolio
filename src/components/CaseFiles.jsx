@@ -2,9 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import useBackToClose from "./useBackToClose";
 
 import Reveal from "./Reveal";
-import Swipe from "./Swipe";
+import PhoneStack from "./PhoneStack";
 import VaultModal from "./VaultModal";
-import { caseFiles } from "../data/content";
+import { caseFiles, quotes } from "../data/content";
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -16,6 +16,24 @@ const Masked = () => (
       88 Cr+
     </span>
   </span>
+);
+
+// A recommendation in the person's own words. Only rendered once one is added in content.js.
+const Quote = ({ quote }) => (
+  <figure className="mt-10 rounded-2xl border-l-4 border-accent bg-paper p-6">
+    <blockquote className="font-serif text-xl italic leading-relaxed text-ink">“{quote.text}”</blockquote>
+    <figcaption className="mt-4 text-sm">
+      {quote.link ? (
+        <a href={quote.link} target="_blank" rel="noreferrer" className="font-semibold text-ink underline-offset-4 hover:underline">
+          {quote.name}
+        </a>
+      ) : (
+        <span className="font-semibold text-ink">{quote.name}</span>
+      )}
+      <span className="text-muted"> · {quote.role}</span>
+      {quote.relation && <span className="mt-1 block font-mono text-[11px] uppercase tracking-[0.14em] text-accent2">{quote.relation}</span>}
+    </figcaption>
+  </figure>
 );
 
 const CaseModal = ({ study, index, onClose, onVault }) => {
@@ -99,6 +117,8 @@ const CaseModal = ({ study, index, onClose, onVault }) => {
           </div>
         </section>
 
+        {quotes[study.id] && <Quote quote={quotes[study.id]} />}
+
         {study.confidential && (
           <button type="button" data-cursor="peek" onClick={onVault} className="mt-6 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition hover:bg-accent">
             See the real numbers 🔒
@@ -153,13 +173,11 @@ const CaseFiles = () => {
           </dl>
         </div>
 
-        <Swipe
+        <PhoneStack
           label="Five case files"
           dark
           className="px-7 pb-7 sm:p-0"
-          bleed="-mx-7 px-7 scroll-px-7"
           gap="gap-3 sm:gap-px"
-          item="w-[72%]"
           grid="sm:grid sm:grid-cols-2 sm:bg-white/10 lg:grid-cols-5"
         >
           {caseFiles.map((study, index) => (
@@ -181,7 +199,7 @@ const CaseFiles = () => {
               <span className="mt-4 text-sm font-medium text-white/80 group-hover:text-white">Open the case →</span>
             </button>
           ))}
-        </Swipe>
+        </PhoneStack>
       </Reveal>
 
       {openIndex !== null && <CaseModal study={caseFiles[openIndex]} index={openIndex} onClose={closeCase} onVault={openVault} />}

@@ -647,10 +647,6 @@ body:has([data-tour-panel]) .pill-up {
   .greeter-in, .greeter-wave, .guide-face::after { animation: none; }
 }
 
-/* Swipe rows on phones (see src/components/Swipe.jsx) */
-.no-scrollbar { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
-
 /* Nothing may widen the page on phones: browsers zoom out to fit when something pokes past the edge. */
 html,
 body {
