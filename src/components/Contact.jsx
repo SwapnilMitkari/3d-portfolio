@@ -42,6 +42,12 @@ const Contact = () => {
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn-light">
             LinkedIn ↗
           </a>
+          <a href={profile.booking} target="_blank" rel="noopener noreferrer" className="btn-light">
+            Book 15 min ↗
+          </a>
+          <a href={profile.resume} download className="btn-light">
+            ↓ Resume
+          </a>
         </div>
 
         <dl className="mt-12 grid gap-6 border-t border-white/25 pt-8 text-sm sm:grid-cols-3">

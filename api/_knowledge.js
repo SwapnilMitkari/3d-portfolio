@@ -3,6 +3,7 @@
 import { profile, snapshot, caseFiles, archive, path, habitsQuote, habits, numbers, beyond, toolkit, film } from "../src/data/content.js";
 import { paymentSystems, paymentOverviews } from "../src/data/payments.js";
 import { experiments } from "../src/data/experiments.js";
+import { resume } from "./_resume.js";
 
 const lines = (items) => items.filter(Boolean).join("\n");
 const text = (v) => (typeof v === "string" ? v : Array.isArray(v) ? v.map(text).join(" · ") : v && typeof v === "object" ? Object.values(v).map(text).join(" · ") : String(v ?? ""));
@@ -57,4 +58,7 @@ export const knowledge = lines([
   "",
   "# Playground concepts (his own unvalidated ideas, not shipped products)",
   ...experiments.map((e) => `- ${e.brand}: ${e.title}. ${text(e.what)}`),
+  "",
+  "# Resume (full text; downloadable on the site)",
+  resume,
 ]);

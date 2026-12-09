@@ -14,6 +14,16 @@ export const profile = {
   phone: "+91 8329924760",
   linkedin: "https://www.linkedin.com/in/swapnil-mitkari-4ab337171",
   github: "https://github.com/SwapnilMitkari",
+  resume: "/Swapnil_Mitkari_Resume.pdf",
+  // "Book 15 min": a ready Google Calendar invite with Swapnil as a guest. The visitor picks the time.
+  // Swap in an appointment-schedule link here later to offer his free slots instead.
+  booking:
+    "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
+    encodeURIComponent("15 min with Swapnil Mitkari") +
+    "&details=" +
+    encodeURIComponent("Quick intro call after seeing swapnilmitkari.com.") +
+    "&add=" +
+    encodeURIComponent("swapnil.mitkari2027@mastersunion.org"),
 };
 
 // The 30-second read under the hero: four questions a recruiter asks, answered in one line each.

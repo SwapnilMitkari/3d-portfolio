@@ -16,6 +16,7 @@ import Beyond from "./components/Beyond";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import AskMini from "./components/AskMini";
+import QuickView from "./components/QuickView";
 
 const App = () => {
   return (
@@ -45,6 +46,7 @@ const App = () => {
       </main>
       <Footer />
       <AskMini />
+      <QuickView />
     </>
   );
 };

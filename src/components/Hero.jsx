@@ -198,9 +198,12 @@ const Hero = () => {
               Take the tour
               <span className="border-l border-white/40 pl-3 font-mono text-xs text-white">1:05</span>
             </button>
-            <a href="#can-do" className="py-2 text-sm font-medium text-accent hover:underline">
+            <a href="#can-do" className="py-2 text-sm font-medium text-accent2 hover:underline">
               or jump to what I can do →
             </a>
+            <button type="button" onClick={() => window.dispatchEvent(new Event("quick:open"))} className="flex min-h-[2.75rem] items-center gap-2 rounded-full bg-surface px-4 text-sm font-medium text-ink ring-1 ring-line transition hover:ring-ink">
+              ⏱ Short on time? The 60-second version
+            </button>
           </div>
         </div>
 

@@ -391,6 +391,9 @@ const Navbar = () => {
               {link.label}
             </a>
           ))}
+          <button type="button" onClick={() => window.dispatchEvent(new Event("quick:open"))} className="rounded-full px-3 py-2 font-medium text-ink ring-1 ring-line transition hover:ring-ink">
+            ⏱ 60-sec view
+          </button>
           <a href="#contact" className="btn-dark !py-2">
             Say hello
           </a>
