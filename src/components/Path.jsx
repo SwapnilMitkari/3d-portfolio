@@ -1,5 +1,6 @@
+import { useEffect, useRef, useState } from "react";
+
 import Reveal from "./Reveal";
-import PhoneStack from "./PhoneStack";
 import { path } from "../data/content";
 
 // Official logos where we have them; trademarks belong to their owners.
@@ -36,7 +37,63 @@ const Mark = ({ org }) => {
   );
 };
 
+// Oldest first, so the line climbs left to right: from college to now.
+const climb = [...path].sort((a, b) => a.since - b.since);
+const last = climb.length - 1;
+
+// The staircase: each stop sits one step up and to the right. Drawn at the real pixel width.
+const H = 200;
+const pointY = (i) => 180 - i * 18;
+
 const Path = () => {
+  const ref = useRef(null);
+  const boxRef = useRef(null);
+  const [width, setWidth] = useState(1000);
+  const [active, setActive] = useState(0);
+  const [started, setStarted] = useState(false);
+  const [auto, setAuto] = useState(true);
+
+  // Start the climb when the section comes into view. Reduced motion lands straight on "now".
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setActive(last);
+      setAuto(false);
+      setStarted(true);
+      return undefined;
+    }
+    const node = ref.current;
+    if (!node) return undefined;
+    const io = new IntersectionObserver(([entry]) => entry.isIntersecting && setStarted(true), { threshold: 0.35 });
+    io.observe(node);
+    return () => io.disconnect();
+  }, []);
+
+  // One step up every 0.9 seconds, stopping at the top.
+  useEffect(() => {
+    if (!started || !auto || active >= last) return undefined;
+    const timer = setTimeout(() => setActive((i) => i + 1), active === 0 ? 700 : 900);
+    return () => clearTimeout(timer);
+  }, [started, auto, active]);
+
+  useEffect(() => {
+    const node = boxRef.current;
+    if (!node) return undefined;
+    const ro = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+    ro.observe(node);
+    return () => ro.disconnect();
+  }, []);
+
+  const pointX = (i) => (width * (i + 0.5)) / climb.length;
+  const stairs = climb.map((_, i) => (i === 0 ? `M ${pointX(0)} ${pointY(0)}` : `H ${pointX(i)} V ${pointY(i)}`)).join(" ");
+
+  const choose = (i) => {
+    setAuto(false);
+    setActive(i);
+  };
+
+  const step = climb[active];
+  const progress = started ? (active / last) * 100 : 0;
+
   return (
     <section id="path" className="section">
       <Reveal className="grid gap-6 md:grid-cols-2 md:items-end">
@@ -51,48 +108,71 @@ const Path = () => {
         </p>
       </Reveal>
 
-      <PhoneStack label="Career path" className="mt-8 sm:hidden">
-        {path.map((step, index) => (
-          <div key={step.role} className={`flex h-full flex-col rounded-3xl p-6 ${step.now ? "bg-accent text-white" : "border border-line bg-surface"}`}>
-            <span className={`font-mono text-[11px] ${step.now ? "text-white" : "text-muted"}`}>
-              {step.now && "● "}
-              {step.period} · {String(index + 1).padStart(2, "0")}/{String(path.length).padStart(2, "0")}
-            </span>
-            <span className="mt-4 flex items-center gap-3">
-              <Logo org={step.org} />
-            </span>
-            <span className="mt-3 text-xl font-semibold">{step.org}</span>
-            <span className={`mt-1 text-sm font-medium ${step.now ? "" : "text-accent"}`}>{step.role}</span>
-            <span className={`mt-3 text-sm leading-relaxed ${step.now ? "text-white/85" : "text-muted"}`}>{step.note}</span>
-          </div>
-        ))}
-      </PhoneStack>
+      <div ref={ref} className="mt-6">
+        <div ref={boxRef} className="relative" style={{ height: H }}>
+          <svg viewBox={`0 0 ${width} ${H}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+            <path d={stairs} fill="none" stroke="currentColor" strokeWidth="2" className="text-line" />
+            <path
+              d={stairs}
+              pathLength="100"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+              className="text-accent transition-[stroke-dashoffset] duration-700 ease-out"
+              style={{ strokeDasharray: 100, strokeDashoffset: 100 - progress }}
+            />
+          </svg>
 
-      <ol className="mt-14 hidden border-t border-line sm:block">
-        {path.map((step, index) => (
-          <Reveal
-            as="li"
-            key={step.role}
-            delay={index * 60}
-            className="grid gap-3 border-b border-line py-6 sm:grid-cols-[1fr_auto] md:grid-cols-[160px_120px_1.1fr_1.6fr_auto] md:items-center md:gap-6"
-          >
-            <p className="text-lg font-semibold">{step.org}</p>
-            <span className="hidden md:flex">
-              <Logo org={step.org} />
-            </span>
-            <p className="text-sm font-medium md:text-base">{step.role}</p>
-            <p className="text-sm leading-relaxed text-muted">{step.note}</p>
-            <span
-              className={`justify-self-start whitespace-nowrap rounded-full px-3 py-1 font-mono text-xs md:justify-self-end ${
-                step.now ? "bg-accent-soft text-accent" : "bg-surface text-muted ring-1 ring-line"
-              }`}
-            >
-              {step.now && "● "}
-              {step.period}
-            </span>
-          </Reveal>
-        ))}
-      </ol>
+          <ol className="absolute inset-0" aria-label="Career path, oldest first">
+            {climb.map((s, i) => {
+              const reached = started && i <= active;
+              const isActive = started && i === active;
+              return (
+                <li key={s.role} className="absolute" style={{ left: pointX(i), top: pointY(i) }}>
+                  {/* A small target centred on the stop; the label floats above it, clear of the line. */}
+                  <button
+                    type="button"
+                    onClick={() => choose(i)}
+                    onMouseEnter={() => choose(i)}
+                    onFocus={() => choose(i)}
+                    aria-pressed={isActive}
+                    aria-label={`${s.role}, ${s.org}, ${s.period}`}
+                    className="group absolute left-0 top-0 flex h-11 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+                  >
+                    <span className="pointer-events-none absolute bottom-[calc(50%+14px)] left-1/2 w-max -translate-x-1/2 text-center" aria-hidden="true">
+                      <span className={`block font-mono text-[11px] leading-tight transition-colors ${isActive ? "text-accent" : "text-muted"}`}>{Math.floor(s.since / 100)}</span>
+                      <span className={`mt-0.5 block whitespace-nowrap text-xs font-semibold leading-tight transition-colors lg:text-sm ${reached ? "text-ink" : "text-ink/40"}`}>{s.short}</span>
+                    </span>
+                    <span
+                      className={`block rounded-full border-2 transition-all duration-300 ${
+                        isActive ? "h-5 w-5 border-accent bg-accent shadow-[0_0_0_6px_rgba(225,38,45,0.15)]" : reached ? "h-3.5 w-3.5 border-accent bg-surface" : "h-3.5 w-3.5 border-line bg-surface group-hover:border-ink"
+                      }`}
+                    />
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        {/* The stop the line has reached, in one card. */}
+        <div key={step.role} className="caption-in mt-2 grid items-center gap-4 rounded-3xl border border-line bg-surface p-5 md:grid-cols-[auto_1fr_1.4fr_auto] md:gap-6 md:p-6">
+          <Logo org={step.org} />
+          <div>
+            <p className="text-lg font-semibold leading-tight">{step.org}</p>
+            <p className="mt-1 text-sm font-medium text-accent2">{step.role}</p>
+          </div>
+          <p className="text-sm leading-relaxed text-muted">{step.note}</p>
+          <span className={`justify-self-start whitespace-nowrap rounded-full px-3 py-1 font-mono text-xs md:justify-self-end ${step.now ? "bg-accent-soft text-accent" : "bg-paper text-muted ring-1 ring-line"}`}>
+            {step.now && "● "}
+            {step.period}
+          </span>
+        </div>
+        <p className="mt-3 font-mono text-[11px] text-muted">
+          {active + 1} / {climb.length} · hover or tap any step
+        </p>
+      </div>
     </section>
   );
 };

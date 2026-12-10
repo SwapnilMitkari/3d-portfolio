@@ -218,14 +218,14 @@ export const archive = [
 ];
 
 export const path = [
-  { org: "Masters' Union", role: "PGP, Technology & Business Management", note: "Back in the classroom, in Gurugram.", period: "2026 · now", now: true },
-  { org: "RBL Bank", role: "AVP, Digital Payments & Acquiring", note: "UPI roadmap, failed-transaction recovery, real-time settlement, Paytm POS onboarding.", period: "Oct '24 – Jun '26" },
-  { org: "RBL Bank", role: "Senior Manager, Digital Payments", note: "WhatsApp Banking, GIFT City and digital deposits, API partner strategy.", period: "Oct '23 – Oct '24" },
-  { org: "RBL Bank", role: "Manager, Digital Technology & API", note: "A 320+ API portfolio, mobile banking security, disaster recovery.", period: "Oct '21 – Oct '23" },
-  { org: "RBL Bank", role: "Technology Trainee, API & Middleware", note: "Darpan access governance and the CRMNext rollout across 400 branches.", period: "Oct '20 – Oct '21" },
-  { org: "QuickFarm", role: "Co-founder", note: "Organic vegetables delivered to your door, before Zepto: ₹0 to 4 lakh revenue in 6 months, 180 customers in 3 weeks.", period: "May '20 – Oct '20" },
-  { org: "Grad2Live", role: "Business Development Intern", note: "100+ leads from market research and 5 client demos.", period: "Aug '20 – Oct '20" },
-  { org: "PICT, Pune", role: "BE, Information Technology · 8.36 CGPA", note: "President of IEEE '18, Vice President of Inc '19.", period: "2017 – 2020" },
+  { org: "Masters' Union", short: "PGP student", since: 202607, role: "PGP, Technology & Business Management", note: "Back in the classroom, in Gurugram.", period: "2026 · now", now: true },
+  { org: "RBL Bank", short: "AVP", since: 202410, role: "AVP, Digital Payments & Acquiring", note: "UPI roadmap, failed-transaction recovery, real-time settlement, Paytm POS onboarding.", period: "Oct '24 – Jun '26" },
+  { org: "RBL Bank", short: "Senior Manager", since: 202310, role: "Senior Manager, Digital Payments", note: "WhatsApp Banking, GIFT City and digital deposits, API partner strategy.", period: "Oct '23 – Oct '24" },
+  { org: "RBL Bank", short: "Manager", since: 202110, role: "Manager, Digital Technology & API", note: "A 320+ API portfolio, mobile banking security, disaster recovery.", period: "Oct '21 – Oct '23" },
+  { org: "RBL Bank", short: "Trainee", since: 202010, role: "Technology Trainee, API & Middleware", note: "Darpan access governance and the CRMNext rollout across 400 branches.", period: "Oct '20 – Oct '21" },
+  { org: "QuickFarm", short: "Co-founder", since: 202005, role: "Co-founder", note: "Organic vegetables delivered to your door, before Zepto: ₹0 to 4 lakh revenue in 6 months, 180 customers in 3 weeks.", period: "May '20 – Oct '20" },
+  { org: "Grad2Live", short: "BD intern", since: 202008, role: "Business Development Intern", note: "100+ leads from market research and 5 client demos.", period: "Aug '20 – Oct '20" },
+  { org: "PICT, Pune", short: "BE, IT", since: 201707, role: "BE, Information Technology · 8.36 CGPA", note: "President of IEEE '18, Vice President of Inc '19.", period: "2017 – 2020" },
 ];
 
 // How Swapnil works. Titles come from his LinkedIn About section; every number is his.
