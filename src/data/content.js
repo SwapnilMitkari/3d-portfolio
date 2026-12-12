@@ -113,7 +113,6 @@ export const guide = [
   { id: "path", title: "The path", note: "From trainee to AVP" },
   { id: "archive", title: "The archive", note: "More work, told quickly" },
   { id: "habits", title: "How I work", note: "Six habits, all with receipts" },
-  { id: "beyond", title: "Beyond the desk", note: "Horses, poems, people" },
   { id: "contact", title: "Say hello", note: "My inbox is open" },
 ];
 
@@ -343,33 +342,6 @@ export const numbers = {
   ],
 };
 
-export const beyond = {
-  rider: {
-    title: "Rider",
-    body: "Professional horse rider and trainer. One of 1,030 EFI-registered members, with the Horse Riding School Club, Pune.",
-  },
-  poet: {
-    title: "Poet",
-    body: "I write poetry. Once, I turned a whole marketing syllabus into a Hinglish rap: Need, Want, Demand, STP, the 4 Ps, Porter, BCG and Ansoff.",
-    audio: "/Seedhi_Si_Baat.mp3",
-    audioTitle: "Seedhi Si Baat",
-  },
-  cook: {
-    title: "Cook",
-    body: "I'm a good cook. It's the same instinct as product: taste as you go, and make it for the people at the table.",
-  },
-  speaker: {
-    title: "Speaker",
-    body: "2nd of 450 in Maharashtra's state-level speech competition. Won a state-level Java vs Python debate against 800 participants.",
-  },
-  volunteer: {
-    title: "Volunteer",
-    body: "Managed hostel logistics for 1,000+ visitors at ISHA Foundation's Maha Shivratri. Tutored 50 children weekly with Bhoomi Foundation.",
-  },
-};
-
-// Add poems here as { title, body } to show them in the Poet card.
-export const poems = [];
 
 export const toolkit = {
   business: ["Roadmap planning", "GTM strategy", "Strategic partnerships", "Release management", "Stakeholder management", "Customer experience"],
@@ -413,6 +385,5 @@ export const tourSteps = [
   { target: "#path", title: "The path", text: "From Technology Trainee to AVP at RBL Bank, and now back in the classroom." },
   { target: "#archive", title: "The archive", text: "Fifteen more pieces of work, from Darpan to a grocery startup he co-founded." },
   { target: "#habits", title: "How he works", text: "Six habits, each with the number it moved." },
-  { target: "#beyond", title: "Off the clock", text: "Off the clock, he rides horses, writes poems and cooks well." },
   { target: "#contact", title: "That's the tour", text: "That's everything. His inbox is open." },
 ];

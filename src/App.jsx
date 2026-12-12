@@ -12,7 +12,6 @@ import Path from "./components/Path";
 import Habits from "./components/Habits";
 import Playground from "./components/Playground";
 import Numbers from "./components/Numbers";
-import Beyond from "./components/Beyond";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import AskMini from "./components/AskMini";
@@ -46,9 +45,8 @@ const App = () => {
           <Numbers />
           <Path />
           <Archive />
-          <Chapter id="person" n="04" title="How I am as a person" answer="How I work with people and problems, and who I am when I'm off the clock." />
+          <Chapter id="person" n="04" title="How I am as a person" answer="How I work with people and problems, and the numbers each habit moved." />
           <Habits />
-          <Beyond />
         </div>
         <Recommendations />
         <Contact />

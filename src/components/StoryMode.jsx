@@ -5,7 +5,7 @@ import BrandLogo, { logosFor } from "./BrandLogo";
 import ExperimentScene from "./ExperimentScene";
 import useBackToClose from "./useBackToClose";
 import { track } from "../track";
-import { archive, beyond, caseFiles, habits, habitsQuote, numbers, path, profile, quotes, snapshot } from "../data/content";
+import { archive, caseFiles, habits, habitsQuote, numbers, path, profile, quotes, snapshot } from "../data/content";
 import { experiments } from "../data/experiments";
 import { paymentOverviews, paymentsHero, paymentSystems } from "../data/payments";
 
@@ -27,7 +27,6 @@ const sectionToChapter = {
   "#archive": "path",
   "#person": "habits",
   "#habits": "habits",
-  "#beyond": "beyond",
 };
 
 // Go to a section: on phones that may mean opening its story instead of scrolling.
@@ -359,27 +358,6 @@ const chapters = [
           <div className="mt-6">
             <Stat value={h.metric} label={h.metricLabel} />
           </div>
-        </>
-      )),
-    ],
-  },
-  {
-    id: "beyond",
-    cover: "/stories/beyond.webp",
-    label: "Off clock",
-    dark: false,
-    frames: [
-      ...Object.values(beyond).map((b) => () => (
-        <>
-          <Kicker>Beyond the desk</Kicker>
-          <p className="mt-6 font-serif text-6xl italic text-accent">{b.title}</p>
-          <p className="mt-5 text-xl leading-relaxed text-ink/80">{b.body}</p>
-          {b.audio && (
-            <div className="mt-6" data-no-tap>
-              <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Listen · {b.audioTitle}</p>
-              <audio controls preload="none" src={b.audio} className="w-full" />
-            </div>
-          )}
         </>
       )),
       () => (
