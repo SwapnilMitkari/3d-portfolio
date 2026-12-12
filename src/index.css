@@ -767,3 +767,12 @@ html {
 @media (max-height: 700px) {
   .story-frame { zoom: 0.84; }
 }
+
+/* Habits: progress line on the habit that is showing while the list cycles by itself. */
+.habit-timer {
+  animation: habit-timer 4s linear forwards;
+}
+@keyframes habit-timer {
+  from { width: 0; }
+  to { width: 100%; }
+}

@@ -1,5 +1,5 @@
+import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
-import PhoneStack from "./PhoneStack";
 import { habits, habitsQuote } from "../data/content";
 
 const range = (n) => Array.from({ length: n }, (_, i) => i);
@@ -114,38 +114,104 @@ const Art = ({ type }) => {
 };
 
 const Habits = () => {
+  const [active, setActive] = useState(0);
+  const [auto, setAuto] = useState(false); // cycles once the section is on screen, until the visitor takes over
+  const ref = useRef(null);
+  const tabs = useRef([]);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const io = new IntersectionObserver(([entry]) => setAuto((on) => (on === null ? null : entry.isIntersecting)), { threshold: 0.25 });
+    io.observe(node);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!auto) return undefined;
+    const t = setInterval(() => setActive((n) => (n + 1) % habits.length), 4000);
+    return () => clearInterval(t);
+  }, [auto]);
+
+  // Any hover, click or key press hands control to the visitor for good.
+  const choose = (i) => {
+    setAuto(null);
+    setActive(i);
+  };
+  const onKey = (e) => {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = (active + step + habits.length) % habits.length;
+    choose(next);
+    tabs.current[next]?.focus();
+  };
+
+  const habit = habits[active];
   return (
     <section id="habits" className="section !pt-10">
-      <Reveal>
-        <p className="eyebrow">How I work</p>
-        <h3 className="title">
-          Six <em>habits.</em>
-        </h3>
-        <p className="mt-4 max-w-2xl text-lg text-muted">Not principles on a poster. Each one comes with the number it moved.</p>
-        <blockquote className="mt-8 max-w-3xl border-l-4 border-accent pl-5">
-          <p className="font-serif text-xl italic leading-snug sm:text-3xl">"{habitsQuote}"</p>
-          <footer className="mt-2 font-mono text-xs uppercase tracking-[0.18em] text-muted">From my LinkedIn</footer>
+      <Reveal className="grid gap-6 md:grid-cols-[auto_1fr] md:items-end md:gap-12">
+        <div>
+          <p className="eyebrow">How I work</p>
+          <h3 className="title">
+            Six <em>habits.</em>
+          </h3>
+        </div>
+        <blockquote className="max-w-2xl border-l-4 border-accent pl-5 md:justify-self-end">
+          <p className="font-serif text-xl italic leading-snug">"{habitsQuote}"</p>
+          <footer className="mt-2 font-mono text-xs uppercase tracking-[0.18em] text-muted">From my LinkedIn · each habit below comes with the number it moved</footer>
         </blockquote>
       </Reveal>
 
-      <PhoneStack label="Six habits" className="mt-10" preview={2} grid="sm:grid sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-        {habits.map((habit, index) => (
-          <div key={habit.title} className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface">
-            <div className="h-36 overflow-hidden border-b border-line bg-paper sm:h-48">
-              <Art type={habit.art} />
-            </div>
-            <div className="flex flex-1 flex-col p-6">
-              <p className="font-serif text-3xl italic leading-none text-accent">{String(index + 1).padStart(2, "0")}</p>
-              <h4 className="mt-3 text-xl font-semibold leading-snug tracking-tight">{habit.title}</h4>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{habit.body}</p>
-              <p className="mt-5 border-t border-line pt-4">
-                <span className="block text-3xl font-semibold tracking-tight">{habit.metric}</span>
-                <span className="text-sm text-muted">{habit.metricLabel}</span>
-              </p>
-            </div>
+      <div ref={ref} className="mt-8 grid gap-5 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <div role="tablist" aria-label="Six habits" aria-orientation="vertical" className="flex flex-col gap-1.5" onKeyDown={onKey}>
+          {habits.map((h, i) => {
+            const on = i === active;
+            return (
+              <button
+                key={h.title}
+                ref={(el) => (tabs.current[i] = el)}
+                type="button"
+                role="tab"
+                id={`habit-tab-${i}`}
+                aria-selected={on}
+                aria-controls="habit-panel"
+                tabIndex={on ? 0 : -1}
+                onClick={() => choose(i)}
+                onMouseEnter={() => choose(i)}
+                className={`relative grid grid-cols-[2.25rem_1fr_auto] items-center gap-3 overflow-hidden rounded-2xl border px-4 py-3 text-left transition-colors ${
+                  on ? "border-ink bg-ink text-white" : "border-line bg-surface text-ink hover:border-ink"
+                }`}
+              >
+                <span className={`font-serif text-2xl italic leading-none ${on ? "text-white" : "text-accent"}`}>{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-[15px] font-semibold leading-snug">{h.title}</span>
+                <span className={`whitespace-nowrap font-mono text-xs ${on ? "text-white" : "text-muted"}`}>{h.metric}</span>
+                {/* While it cycles on its own, a thin bar shows when it moves on. */}
+                {on && auto && <span key={`bar-${i}`} className="habit-timer absolute bottom-0 left-0 h-0.5 bg-accent" aria-hidden="true" />}
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          id="habit-panel"
+          role="tabpanel"
+          aria-labelledby={`habit-tab-${active}`}
+          className="flex flex-col overflow-hidden rounded-3xl border border-line bg-surface"
+        >
+          <div key={`art-${active}`} className="caption-in h-44 border-b border-line bg-paper" aria-hidden="true">
+            <Art type={habit.art} />
           </div>
-        ))}
-      </PhoneStack>
+          <div key={`text-${active}`} className="caption-in flex flex-1 flex-col p-6">
+            <h4 className="text-xl font-semibold leading-snug tracking-tight">{habit.title}</h4>
+            <p className="mt-2 flex-1 leading-relaxed text-muted">{habit.body}</p>
+            <p className="mt-4 flex items-baseline gap-3 border-t border-line pt-4">
+              <span className="text-4xl font-semibold tracking-tight">{habit.metric}</span>
+              <span className="text-sm text-muted">{habit.metricLabel}</span>
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
   );
 };
