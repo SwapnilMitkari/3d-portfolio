@@ -110,8 +110,8 @@ const tone = {
 };
 const mark = { go: "→", done: "✓", wait: "…", fail: "✕", undo: "↺" };
 
-const Phone = ({ screen, compact = false }) => {
-  const [kind, head, sub] = screen || ["idle", "Pay chaiwala@bank", "₹20 · Masala chai"];
+const Phone = ({ screen, compact = false, onPay }) => {
+  const [kind, head, sub] = screen || (compact ? ["idle", "Ready to pay chaiwala@bank", "Tap ▶ Pay ₹20 above to start"] : ["idle", "Pay chaiwala@bank", "₹20 · Masala chai"]);
   const look = {
     idle: "bg-paper text-ink",
     busy: "bg-paper text-ink",
@@ -143,6 +143,11 @@ const Phone = ({ screen, compact = false }) => {
         {badge("h-14 w-14 text-2xl")}
         <p className="mt-4 text-lg font-semibold leading-tight">{head}</p>
         {sub && <p className="mt-2 text-xs leading-snug opacity-80">{sub}</p>}
+        {kind === "idle" && onPay && (
+          <button type="button" onClick={onPay} tabIndex={-1} aria-hidden="true" className="mt-5 w-full rounded-full bg-accent py-2.5 text-sm font-semibold text-white transition hover:bg-ink">
+            Pay ₹20
+          </button>
+        )}
       </div>
     </div>
   );
@@ -152,6 +157,8 @@ const BreakPayment = () => {
   const [pick, setPick] = useState(0);
   const [shown, setShown] = useState(0); // frames revealed so far
   const [running, setRunning] = useState(false);
+  const [tried, setTried] = useState(false); // has the visitor pressed anything yet?
+  const [broke, setBroke] = useState(false); // have they tried a failure yet?
   const timers = useRef([]);
   const scenario = SCENARIOS[pick];
 
@@ -163,6 +170,8 @@ const BreakPayment = () => {
 
   const run = (i) => {
     stop();
+    setTried(true);
+    if (i > 0) setBroke(true);
     setPick(i);
     const frames = SCENARIOS[i].frames;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -185,6 +194,13 @@ const BreakPayment = () => {
   // The latest state of each stop.
   const state = NODES.map((_, n) => [...frames].reverse().find((f) => f.at === n)?.s);
   const finished = shown > 0 && !running;
+  // After a clean payment, point at the failures: that's the interesting part.
+  const nudgeBreak = finished && pick === 0 && !broke;
+  const step = (n, on) => (
+    <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold text-white ${on ? "bg-accent" : "bg-ink"}`} aria-hidden="true">
+      {n}
+    </span>
+  );
 
   return (
     <section id="break" className="section !pt-0">
@@ -194,25 +210,54 @@ const BreakPayment = () => {
           Pay ₹20 for chai. <em className="font-serif font-normal text-accent">Then break it.</em>
         </h3>
         <p className="mt-4 max-w-2xl leading-relaxed text-muted sm:text-lg">
-          Pick what goes wrong and watch how UPI recovers. Product work in payments is mostly designing these moments.
+          First send ₹20 and watch it pass through five stops. Then pick what goes wrong and see how UPI recovers. Product work in payments is mostly designing these moments.
         </p>
 
-        <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Choose what goes wrong">
-          {SCENARIOS.map((s, i) => (
+        <div className="mt-6 flex flex-col gap-4 xl:flex-row xl:items-center xl:gap-6">
+          <div className="flex items-center gap-3">
+            {step(1, !tried)}
             <button
-              key={s.key}
               type="button"
               data-track="Payment broken"
-              data-track-label={s.key}
-              onClick={() => run(i)}
-              aria-pressed={pick === i && shown > 0}
-              className={`min-h-[2.75rem] rounded-full px-3 text-[13px] font-medium transition sm:px-4 sm:text-sm ${
-                pick === i && shown > 0 ? "bg-ink text-white" : "border border-line bg-paper text-ink hover:border-ink"
-              } ${i === 0 ? "" : "before:mr-1.5 before:text-accent before:content-['⚡']"}`}
+              data-track-label="ok"
+              onClick={() => run(0)}
+              aria-pressed={pick === 0 && shown > 0}
+              className="relative flex min-h-[2.75rem] shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-accent px-5 text-sm font-semibold text-white shadow-sm transition [@media(hover:hover)]:hover:bg-ink"
             >
-              {s.chip}
+              {!tried && <span className="absolute inset-0 animate-ping rounded-full bg-accent/30" aria-hidden="true" />}
+              <span aria-hidden="true">▶</span> Pay ₹20
+              {!tried && <span className="font-normal text-white/90">· start here</span>}
             </button>
-          ))}
+          </div>
+
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+            <div className="flex shrink-0 items-center gap-3">
+              {step(2, nudgeBreak)}
+              <span className={`text-sm font-semibold transition-colors ${nudgeBreak ? "text-accent2" : "text-ink"}`}>
+                {nudgeBreak ? "Now break it ⚡" : "Then break it:"}
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-2 max-sm:pl-9" role="group" aria-label="Choose what goes wrong">
+              {SCENARIOS.slice(1).map((s, j) => {
+                const i = j + 1;
+                return (
+                  <button
+                    key={s.key}
+                    type="button"
+                    data-track="Payment broken"
+                    data-track-label={s.key}
+                    onClick={() => run(i)}
+                    aria-pressed={pick === i && shown > 0}
+                    className={`min-h-[2.75rem] rounded-full px-3 text-[13px] font-medium transition before:mr-1.5 before:text-accent before:content-['⚡'] sm:px-4 sm:text-sm ${
+                      pick === i && shown > 0 ? "bg-ink text-white" : `border bg-paper text-ink hover:border-ink ${nudgeBreak ? "border-accent" : "border-line"}`
+                    }`}
+                  >
+                    {s.chip}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_15rem] lg:gap-12">
@@ -248,7 +293,7 @@ const BreakPayment = () => {
 
             <div className="mt-6 min-h-[7.5rem] rounded-2xl bg-paper p-4 font-mono text-xs leading-relaxed sm:text-[13px]" aria-live="polite">
               {shown === 0 ? (
-                <p className="text-muted">Pick a button above to send the payment.</p>
+                <p className="text-muted">Tap ▶ Pay ₹20 to send the payment. Each stop lights up here, step by step.</p>
               ) : (
                 <ul className="space-y-1">
                   {frames.map((f, n) => (
@@ -263,7 +308,7 @@ const BreakPayment = () => {
           </div>
 
           <div className="hidden lg:block">
-            <Phone screen={phone} />
+            <Phone screen={phone} onPay={() => run(0)} />
           </div>
         </div>
 
