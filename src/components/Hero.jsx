@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Avatar from "./Avatar";
 import NameSides from "./NameSides";
 import StoryPlayer from "./StoryPlayer";
+import HeroEndorsement from "./HeroEndorsement";
 import { film, profile, proof } from "../data/content";
 
 // Live cursor position, shown like a design tool's coordinate readout.
@@ -204,6 +205,9 @@ const Hero = () => {
               </li>
             ))}
           </ul>
+
+          {/* Social proof in the first screen: who vouches for me, linking to the full recommendations. */}
+          <HeroEndorsement />
 
           <div className="mt-8 flex animate-fade-up flex-wrap items-center gap-5 [animation-delay:300ms]">
             <button type="button" data-cursor="tour" onClick={() => window.dispatchEvent(new Event("tour:start"))} className="btn-dark !bg-accent !px-6 !py-3 hover:!bg-ink">

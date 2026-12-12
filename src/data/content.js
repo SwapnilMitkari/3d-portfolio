@@ -45,6 +45,7 @@ export const quotes = {
 };
 
 // LinkedIn recommendations, shown word for word. Each person agreed to be featured.
+// short: a few words lifted verbatim for the hero strip.
 // photo: put the image in public/people/ and set e.g. "/people/tirth.webp"; without one, initials show.
 // role and company: their current LinkedIn headline (Dec 2026); each shows only when set.
 export const recommendations = [
@@ -54,6 +55,7 @@ export const recommendations = [
     company: "NPCI International",
     photo: "/people/tirth.webp",
     link: "https://www.linkedin.com/in/tirth-shah-308849190/",
+    short: "Strategic vision, product thinking and people-centric leadership.",
     pull: "His ability to connect technology with business objectives, identify opportunities and think beyond the obvious truly sets him apart.",
     text: [
       "Swapnil is a strategic thinker with a strong techno-functional understanding, a sharp product mindset and an incredible vision for the bigger picture. His ability to connect technology with business objectives, identify opportunities and think beyond the obvious truly sets him apart.",
@@ -67,6 +69,7 @@ export const recommendations = [
     company: "PwC India",
     photo: null,
     link: "https://www.linkedin.com/in/sachin-singh-s60/",
+    short: "Brings clarity to complexity.",
     pull: "He is gem of a person who brings clarity to complexity.",
     text: [
       "It was a privilege to have worked alongside with Swapnil in Digital Payments project. He is gem of a person who brings clarity to complexity. Sharp, analytical and solution-oriented, to break down challenges and turn into practical solutions.",
@@ -79,6 +82,7 @@ export const recommendations = [
     company: "IndusInd Bank",
     photo: "/people/nikhil.webp",
     link: "https://www.linkedin.com/in/purinikhil/",
+    short: "A strong combination of technology expertise and product-oriented thinking.",
     pull: "Swapnil has a strong combination of technology expertise and product-oriented thinking.",
     text: [
       "I had the pleasure of working with Swapnil at RBL Bank and have always appreciated his professionalism, ownership and commitment towards delivering results.",
