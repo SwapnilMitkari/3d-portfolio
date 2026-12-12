@@ -184,7 +184,10 @@ const Habits = () => {
                 }`}
               >
                 <span className={`font-serif text-2xl italic leading-none ${on ? "text-white" : "text-accent"}`}>{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-[15px] font-semibold leading-snug">{h.title}</span>
+                <span className="text-[15px] font-semibold leading-snug">
+                  {h.title}
+                  {h.tag && <span className={`ml-2 whitespace-nowrap rounded-full ${on ? "bg-white/20 text-white" : "bg-accent-soft text-accent2"} px-2 py-0.5 align-middle font-mono text-[10px] font-medium uppercase tracking-wide`}>{h.tag}</span>}
+                </span>
                 <span className={`whitespace-nowrap font-mono text-xs ${on ? "text-white" : "text-muted"}`}>{h.metric}</span>
                 {/* While it cycles on its own, a thin bar shows when it moves on. */}
                 {on && auto && <span key={`bar-${i}`} className="habit-timer absolute bottom-0 left-0 h-0.5 bg-accent" aria-hidden="true" />}
@@ -203,10 +206,11 @@ const Habits = () => {
             <Art type={habit.art} />
           </div>
           <div key={`text-${active}`} className="caption-in flex flex-1 flex-col p-6">
+            {habit.tag && <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-accent2">{habit.tag} · QuickFarm</p>}
             <h4 className="text-xl font-semibold leading-snug tracking-tight">{habit.title}</h4>
             <p className="mt-2 flex-1 leading-relaxed text-muted">{habit.body}</p>
             <p className="mt-4 flex items-baseline gap-3 border-t border-line pt-4">
-              <span className="text-4xl font-semibold tracking-tight">{habit.metric}</span>
+              <span className="whitespace-nowrap text-4xl font-semibold tracking-tight">{habit.metric}</span>
               <span className="text-sm text-muted">{habit.metricLabel}</span>
             </p>
           </div>

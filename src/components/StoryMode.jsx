@@ -352,7 +352,10 @@ const chapters = [
       ),
       ...habits.map((h, i) => () => (
         <>
-          <p className="font-serif text-6xl italic leading-none text-accent">{String(i + 1).padStart(2, "0")}</p>
+          <p className="flex items-center gap-3 font-serif text-6xl italic leading-none text-accent">
+            {String(i + 1).padStart(2, "0")}
+            {h.tag && <span className="rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[11px] not-italic uppercase tracking-wide text-accent2">{h.tag}</span>}
+          </p>
           <Big>{h.title}</Big>
           <p className="mt-4 text-lg leading-relaxed text-ink/80">{h.body}</p>
           <div className="mt-6">

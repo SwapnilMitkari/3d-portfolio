@@ -316,6 +316,7 @@ export const habits = [
     metric: "₹0 → 4 lakh",
     metricLabel: "revenue in 6 months, with 180 customers in the first 3 weeks",
     art: "veg",
+    tag: "My startup",
   },
   {
     title: "Look after what's already shipped.",
