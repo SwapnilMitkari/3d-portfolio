@@ -27,7 +27,7 @@ const Contact = () => {
               Contact
             </p>
             <h2 className="mt-3 text-4xl font-semibold leading-none tracking-tight sm:text-5xl">
-              Hiring a PM? <em className="font-serif font-normal">Let's talk.</em>
+              Hiring a doer? <em className="font-serif font-normal">Let's talk.</em>
             </h2>
             <p className="mt-3 max-w-lg text-white/90">
               Fifteen minutes is enough to walk you through a case file, or to see if I fit your team.
