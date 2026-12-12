@@ -278,6 +278,15 @@ export const path = [
 ];
 
 // How Swapnil works. Titles come from his LinkedIn About section; every number is his.
+// Off the clock. No longer a section on the page, but Ask Mini Swapnil (api/_knowledge.js) answers from it.
+export const beyond = {
+  rider: { title: "Rider", body: "Professional horse rider and trainer. One of 1,030 EFI-registered members, with the Horse Riding School Club, Pune." },
+  poet: { title: "Poet", body: "I write poetry. Once, I turned a whole marketing syllabus into a Hinglish rap: Need, Want, Demand, STP, the 4 Ps, Porter, BCG and Ansoff." },
+  cook: { title: "Cook", body: "I'm a good cook. It's the same instinct as product: taste as you go, and make it for the people at the table." },
+  speaker: { title: "Speaker", body: "2nd of 450 in Maharashtra's state-level speech competition. Won a state-level Java vs Python debate against 800 participants." },
+  volunteer: { title: "Volunteer", body: "Managed hostel logistics for 1,000+ visitors at ISHA Foundation's Maha Shivratri. Tutored 50 children weekly with Bhoomi Foundation." },
+};
+
 export const habitsQuote =
   "My focus is simple: turn complex banking problems into clean, scalable digital solutions that people actually use.";
 

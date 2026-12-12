@@ -137,7 +137,7 @@ const Path = () => {
                     onMouseEnter={() => choose(i)}
                     onFocus={() => choose(i)}
                     aria-pressed={isActive}
-                    aria-label={`${s.role}, ${s.org}, ${s.period}`}
+                    aria-label={`${Math.floor(s.since / 100)} ${s.short}: ${s.role}, ${s.org}, ${s.period}`}
                     className="group absolute left-0 top-0 flex h-11 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
                   >
                     <span className="pointer-events-none absolute bottom-[calc(50%+14px)] left-1/2 w-max -translate-x-1/2 text-center" aria-hidden="true">

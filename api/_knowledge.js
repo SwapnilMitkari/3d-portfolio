@@ -1,6 +1,6 @@
 // Turns the site's own copy into the only source Mini Swapnil may answer from.
 // Everything here already appears on swapnilmitkari.com, so the chat can't say more than the site does.
-import { profile, snapshot, caseFiles, archive, path, habitsQuote, habits, numbers, beyond, toolkit, film } from "../src/data/content.js";
+import { profile, snapshot, caseFiles, archive, path, habitsQuote, habits, numbers, beyond, recommendations, toolkit, film } from "../src/data/content.js";
 import { paymentSystems, paymentOverviews } from "../src/data/payments.js";
 import { experiments } from "../src/data/experiments.js";
 import { resume } from "./_resume.js";
@@ -45,6 +45,9 @@ export const knowledge = lines([
   "",
   "# Off the clock",
   ...Object.values(beyond).map((b) => `- ${b.title}: ${b.body}`),
+  "",
+  "# What colleagues say (LinkedIn recommendations, quote word for word)",
+  ...recommendations.map((r) => `- ${r.name} (${[r.role, r.company].filter(Boolean).join(", ")}): "${r.pull}"`),
   "",
   "# Toolkit",
   `Business: ${toolkit.business.join(", ")}. Technical: ${toolkit.technical.join(", ")}. Certifications: ${toolkit.certifications.join(", ")}.`,
