@@ -17,6 +17,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import AskMini from "./components/AskMini";
 import QuickView from "./components/QuickView";
+import Recommendations from "./components/Recommendations";
 import StoryMode from "./components/StoryMode";
 
 const App = () => {
@@ -49,6 +50,7 @@ const App = () => {
           <Habits />
           <Beyond />
         </div>
+        <Recommendations />
         <Contact />
       </main>
       <Footer />

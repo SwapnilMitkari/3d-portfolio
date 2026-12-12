@@ -44,6 +44,52 @@ export const quotes = {
   api: null,
 };
 
+// LinkedIn recommendations, shown word for word. Each person agreed to be featured.
+// photo: put the image in public/people/ and set e.g. "/people/tirth.webp"; without one, initials show.
+// role and company: fill in from their LinkedIn headline; each shows only when set.
+export const recommendations = [
+  {
+    name: "Tirth Shah",
+    role: null,
+    company: null,
+    photo: null,
+    link: "https://www.linkedin.com/in/tirth-shah-308849190/",
+    pull: "His ability to connect technology with business objectives, identify opportunities and think beyond the obvious truly sets him apart.",
+    text: [
+      "Swapnil is a strategic thinker with a strong techno-functional understanding, a sharp product mindset and an incredible vision for the bigger picture. His ability to connect technology with business objectives, identify opportunities and think beyond the obvious truly sets him apart.",
+      "What makes him stand out even more is his approachable nature, supportive attitude and genuine willingness to empower people. He creates an environment where people feel encouraged to learn, take ownership and grow.",
+      "A combination of strategic vision, product thinking and people-centric leadership. He is the kind of professional and leader every team would be fortunate to have.",
+    ],
+  },
+  {
+    name: "Sachin Singh",
+    role: null,
+    company: null,
+    photo: null,
+    link: "https://www.linkedin.com/in/sachin-singh-s60/",
+    pull: "He is gem of a person who brings clarity to complexity.",
+    text: [
+      "It was a privilege to have worked alongside with Swapnil in Digital Payments project. He is gem of a person who brings clarity to complexity. Sharp, analytical and solution-oriented, to break down challenges and turn into practical solutions.",
+      "Equally approachable and supportive, he is someone every team would be fortunate to have.",
+    ],
+  },
+  {
+    name: "Nikhil Puri",
+    role: null,
+    company: "RBL Bank",
+    photo: null,
+    link: "https://www.linkedin.com/in/purinikhil/",
+    pull: "Swapnil has a strong combination of technology expertise and product-oriented thinking.",
+    text: [
+      "I had the pleasure of working with Swapnil at RBL Bank and have always appreciated his professionalism, ownership and commitment towards delivering results.",
+      "Swapnil has a strong combination of technology expertise and product-oriented thinking. He demonstrates the ability to understand business requirements, translate them into effective technology solutions and drive initiatives with a clear focus on outcomes.",
+      "His contributions to digital banking, product innovation, process optimisation and technology-led transformation reflect his ability to take on challenges and deliver meaningful impact.",
+      "Beyond his professional capabilities, Swapnil is a dependable and collaborative individual who brings a positive attitude and a strong sense of accountability to the team.",
+      "It was great working with him, and I wish him all the very best for continued growth and success in his career. I would gladly recommend him for leadership opportunities across digital technology, product management and transformation.",
+    ],
+  },
+];
+
 // The 30-second read under the hero: four questions a recruiter asks, answered in one line each.
 export const snapshot = [
   { q: "Who I am", a: "A product manager in payments. Six years at RBL Bank, from trainee to AVP. Now doing a PGP at Masters' Union.", href: "#path", link: "See the path" },

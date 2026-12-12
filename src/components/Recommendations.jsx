@@ -1,0 +1,73 @@
+import { useState } from "react";
+import Reveal from "./Reveal";
+import { recommendations } from "../data/content";
+
+const initials = (name) => name.split(" ").map((w) => w[0]).slice(0, 2).join("");
+
+// A photo when we have one, otherwise the person's initials.
+export const Face = ({ person, size = "h-12 w-12" }) =>
+  person.photo ? (
+    <img src={person.photo} alt="" loading="lazy" className={`${size} shrink-0 rounded-full border border-line object-cover`} />
+  ) : (
+    <span className={`${size} flex shrink-0 items-center justify-center rounded-full bg-ink text-sm font-semibold text-white`} aria-hidden="true">
+      {initials(person.name)}
+    </span>
+  );
+
+export const headline = (p) => [p.role, p.company].filter(Boolean).join(", ");
+
+const Card = ({ person }) => {
+  const [open, setOpen] = useState(false);
+  const id = `rec-${person.name.replace(/\W+/g, "-").toLowerCase()}`;
+  return (
+    <figure className="flex flex-col rounded-3xl border border-line bg-surface p-6">
+      <span className="font-serif text-5xl leading-none text-accent" aria-hidden="true">“</span>
+      <blockquote className="-mt-3 text-lg font-medium leading-snug text-ink">{person.pull}</blockquote>
+      <div id={id} hidden={!open} className="mt-4 space-y-3 text-sm leading-relaxed text-muted">
+        {person.text.map((t) => <p key={t.slice(0, 24)}>{t}</p>)}
+      </div>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-controls={id}
+        data-track="Recommendation expanded"
+        data-track-label={person.name}
+        className="mt-4 self-start text-sm font-semibold text-accent2 underline-offset-4 hover:underline"
+      >
+        {open ? "Show less ↑" : "Read the full recommendation ↓"}
+      </button>
+      <figcaption className="mt-auto flex items-center gap-3 border-t border-line pt-5">
+        <Face person={person} />
+        <span className="min-w-0">
+          <a href={person.link} target="_blank" rel="noopener noreferrer" className="block font-semibold text-ink hover:underline">
+            {person.name}<span className="sr-only"> on LinkedIn (opens in a new tab)</span>
+          </a>
+          {headline(person) && <span className="block text-sm text-muted">{headline(person)}</span>}
+        </span>
+        <span className="ml-auto font-mono text-[10px] uppercase tracking-wide text-muted max-sm:hidden">LinkedIn</span>
+      </figcaption>
+    </figure>
+  );
+};
+
+const Recommendations = () => (
+  <section id="people" className="section">
+    <Reveal className="grid gap-6 md:grid-cols-2 md:items-end">
+      <div>
+        <p className="eyebrow">In their words</p>
+        <h3 className="title">
+          What people <em>say.</em>
+        </h3>
+      </div>
+      <p className="text-lg text-muted md:max-w-md md:justify-self-end">
+        From people I worked with at RBL Bank. Quoted word for word from their LinkedIn recommendations.
+      </p>
+    </Reveal>
+    <div className="mt-8 grid items-start gap-5 md:grid-cols-3">
+      {recommendations.map((p) => <Card key={p.name} person={p} />)}
+    </div>
+  </section>
+);
+
+export default Recommendations;
