@@ -46,13 +46,13 @@ export const quotes = {
 
 // LinkedIn recommendations, shown word for word. Each person agreed to be featured.
 // photo: put the image in public/people/ and set e.g. "/people/tirth.webp"; without one, initials show.
-// role and company: fill in from their LinkedIn headline; each shows only when set.
+// role and company: their current LinkedIn headline (Dec 2026); each shows only when set.
 export const recommendations = [
   {
     name: "Tirth Shah",
-    role: null,
-    company: null,
-    photo: null,
+    role: "Product",
+    company: "NPCI International",
+    photo: "/people/tirth.webp",
     link: "https://www.linkedin.com/in/tirth-shah-308849190/",
     pull: "His ability to connect technology with business objectives, identify opportunities and think beyond the obvious truly sets him apart.",
     text: [
@@ -63,8 +63,8 @@ export const recommendations = [
   },
   {
     name: "Sachin Singh",
-    role: null,
-    company: null,
+    role: "Senior Associate",
+    company: "PwC India",
     photo: null,
     link: "https://www.linkedin.com/in/sachin-singh-s60/",
     pull: "He is gem of a person who brings clarity to complexity.",
@@ -75,9 +75,9 @@ export const recommendations = [
   },
   {
     name: "Nikhil Puri",
-    role: null,
-    company: "RBL Bank",
-    photo: null,
+    role: "VP",
+    company: "IndusInd Bank",
+    photo: "/people/nikhil.webp",
     link: "https://www.linkedin.com/in/purinikhil/",
     pull: "Swapnil has a strong combination of technology expertise and product-oriented thinking.",
     text: [
