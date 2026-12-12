@@ -20,7 +20,7 @@ const Card = ({ person }) => {
   const [open, setOpen] = useState(false);
   const id = `rec-${person.name.replace(/\W+/g, "-").toLowerCase()}`;
   return (
-    <figure className="flex flex-col rounded-3xl border border-line bg-surface p-6">
+    <figure className="flex flex-col rounded-3xl border border-line bg-surface p-6 max-sm:p-5">
       <span className="font-serif text-5xl leading-none text-accent" aria-hidden="true">“</span>
       <blockquote className="-mt-3 text-lg font-medium leading-snug text-ink">{person.pull}</blockquote>
       <div id={id} hidden={!open} className="mt-4 space-y-3 text-sm leading-relaxed text-muted">
@@ -37,15 +37,25 @@ const Card = ({ person }) => {
       >
         {open ? "Show less ↑" : "Read the full recommendation ↓"}
       </button>
-      <figcaption className="mt-auto flex items-center gap-3 border-t border-line pt-5">
-        <Face person={person} />
-        <span className="min-w-0">
-          <a href={person.link} target="_blank" rel="noopener noreferrer" className="block font-semibold text-ink hover:underline">
-            {person.name}<span className="sr-only"> on LinkedIn (opens in a new tab)</span>
-          </a>
-          {headline(person) && <span className="block text-sm text-muted">{headline(person)}</span>}
-        </span>
-        <span className="ml-auto font-mono text-[10px] uppercase tracking-wide text-muted max-sm:hidden">LinkedIn</span>
+      <figcaption className="mt-auto border-t border-line pt-4">
+        <a
+          href={person.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="Recommender profile opened"
+          data-track-label={person.name}
+          className="group -mx-2 flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-paper"
+        >
+          <Face person={person} />
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold text-ink group-hover:underline">{person.name}</span>
+            {headline(person) && <span className="block text-sm text-muted">{headline(person)}</span>}
+            <span className="mt-1 block text-xs font-semibold text-accent2 sm:hidden" aria-hidden="true">View on LinkedIn ↗</span>
+          </span>
+          <span className="shrink-0 rounded-full border max-sm:sr-only border-line px-2.5 py-1 text-xs font-semibold text-accent2 transition-colors group-hover:border-accent2">
+            LinkedIn ↗<span className="sr-only"> profile of {person.name} (opens in a new tab)</span>
+          </span>
+        </a>
       </figcaption>
     </figure>
   );
