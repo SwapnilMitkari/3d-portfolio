@@ -1,7 +1,5 @@
-import Avatar from "./Avatar";
-import Reveal from "./Reveal";
 import PhoneStack from "./PhoneStack";
-import { beyond, poems, profile } from "../data/content";
+import { beyond, poems } from "../data/content";
 
 const Card = ({ label, title, children, className = "" }) => (
   <div className={`h-full rounded-3xl border border-line bg-surface p-7 ${className}`}>
@@ -23,37 +21,13 @@ const Horseshoe = () => (
 
 const Beyond = () => {
   return (
-    <section id="beyond" className="section">
-      <Reveal>
-        <p className="eyebrow">Off the clock</p>
-        <h3 className="title">
-          Beyond the <em>desk.</em>
-        </h3>
-      </Reveal>
-
+    <section id="beyond" className="section !pt-0">
       <PhoneStack
         label="Beyond the desk"
         preview={2}
-        className="mt-10"
-        grid="sm:grid sm:grid-cols-2 sm:gap-5 md:grid-cols-3"
-        spans={["md:row-span-2", "", "", "", "", "sm:col-span-2 md:col-span-3"]}
+        grid="sm:grid sm:grid-cols-2 sm:gap-5 md:grid-cols-6"
+        spans={["md:col-span-2", "md:col-span-2", "md:col-span-2", "md:col-span-3", "sm:col-span-2 md:col-span-3"]}
       >
-        <div className="relative flex h-full min-h-[360px] sm:min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl bg-accent-soft p-7 md:row-span-2">
-          <div
-            className="pointer-events-none absolute inset-0 opacity-50"
-            style={{ backgroundImage: "radial-gradient(rgba(225,38,45,0.25) 1.5px, transparent 1.5px)", backgroundSize: "18px 18px" }}
-            aria-hidden="true"
-          />
-          <p className="relative font-mono text-xs uppercase tracking-[0.18em] text-accent">Mini me</p>
-          <div className="avatar-bob relative flex justify-center">
-            <Avatar className="h-auto w-full max-w-[18rem]" />
-          </div>
-          <div className="relative">
-            <p className="font-serif text-3xl italic">Hello, I'm {profile.firstName}.</p>
-            <p className="text-sm text-muted">Product manager, poet, rider, cook.</p>
-          </div>
-        </div>
-
         <Card label="Equestrian" title={beyond.rider.title}>
           <div className="flex items-start gap-4">
             <Horseshoe />

@@ -41,9 +41,14 @@ const Footer = () => {
         <p className="w-full max-w-xl sm:order-last">
           All logos and trademarks belong to their respective companies. They are used only to identify the products discussed and do not imply affiliation or endorsement.
         </p>
-        <a href="#home" className="inline-block py-2 hover:text-ink">
-          Back to top ↑
-        </a>
+        <span className="flex gap-5">
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-block py-2 hover:text-ink">
+            GitHub ↗
+          </a>
+          <a href="#home" className="inline-block py-2 hover:text-ink">
+            Back to top ↑
+          </a>
+        </span>
       </div>
     </footer>
   );
