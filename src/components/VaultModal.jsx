@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import useBackToClose from "./useBackToClose";
 
-import Avatar from "./Avatar";
+import Mark from "./Mark";
 import { playVaultSound } from "./synth";
 import { profile } from "../data/content";
 
@@ -82,7 +82,7 @@ const VaultModal = ({ caseTitle, onClose }) => {
           <div className="relative shrink-0">
             <VaultDoor />
             <span className="vault-peek absolute -bottom-2 -left-4 h-10 w-10" aria-hidden="true">
-              <Avatar face className="h-10 w-10" />
+              <Mark className="h-10 w-10" />
             </span>
           </div>
         </header>

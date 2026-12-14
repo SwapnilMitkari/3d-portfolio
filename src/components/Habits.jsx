@@ -180,15 +180,15 @@ const Habits = () => {
                 onClick={() => choose(i)}
                 onMouseEnter={() => choose(i)}
                 className={`relative grid grid-cols-[2.25rem_1fr_auto] items-center gap-3 overflow-hidden rounded-2xl border px-4 py-3 text-left transition-colors ${
-                  on ? "border-ink bg-ink text-white" : "border-line bg-surface text-ink hover:border-ink"
+                  on ? "border-ink bg-surface text-ink shadow-sm before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-accent before:content-['']" : "border-line bg-paper/60 text-ink hover:border-ink"
                 }`}
               >
-                <span className={`font-serif text-2xl italic leading-none ${on ? "text-white" : "text-accent"}`}>{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-serif text-2xl italic leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-[15px] font-semibold leading-snug">
                   {h.title}
-                  {h.tag && <span className={`ml-2 whitespace-nowrap rounded-full ${on ? "bg-white/20 text-white" : "bg-accent-soft text-accent2"} px-2 py-0.5 align-middle font-mono text-[10px] font-medium uppercase tracking-wide`}>{h.tag}</span>}
+                  {h.tag && <span className={`ml-2 whitespace-nowrap rounded-full bg-accent-soft text-accent2 px-2 py-0.5 align-middle font-mono text-[10px] font-medium uppercase tracking-wide`}>{h.tag}</span>}
                 </span>
-                <span className={`whitespace-nowrap font-mono text-xs ${on ? "text-white" : "text-muted"}`}>{h.metric}</span>
+                <span className={`whitespace-nowrap font-mono text-xs ${on ? "text-ink" : "text-muted"}`}>{h.metric}</span>
                 {/* While it cycles on its own, a thin bar shows when it moves on. */}
                 {on && auto && <span key={`bar-${i}`} className="habit-timer absolute bottom-0 left-0 h-0.5 bg-accent" aria-hidden="true" />}
               </button>

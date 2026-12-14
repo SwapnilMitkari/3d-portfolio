@@ -1,4 +1,4 @@
-// Turns the site's own copy into the only source Mini Swapnil may answer from.
+// Turns the site's own copy into the only source the chat may answer from.
 // Everything here already appears on swapnilmitkari.com, so the chat can't say more than the site does.
 import { profile, snapshot, caseFiles, archive, path, habitsQuote, habits, numbers, beyond, recommendations, toolkit, film } from "../src/data/content.js";
 import { paymentSystems, paymentOverviews } from "../src/data/payments.js";

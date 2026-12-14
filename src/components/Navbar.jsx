@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-import Avatar from "./Avatar";
+import Mark from "./Mark";
 import { createSynth, tourBlip } from "./synth";
 import { guide, navLinks, profile, tourSteps } from "../data/content";
 import { isPhone } from "./StoryMode";
@@ -34,7 +34,7 @@ const useActiveSection = () => {
   return guide.find((item) => item.id === active) || guide[0];
 };
 
-// Mini Swapnil's guided tour: scrolls to each step, highlights it, and narrates it.
+// The guided tour: scrolls to each step, highlights it, and narrates it.
 // It pauses whenever the visitor does something else: opens a popup or the story, switches apps,
 // locks the phone, or scrolls on their own.
 const useTour = () => {
@@ -197,19 +197,17 @@ const TourPanel = ({ tour }) => {
     <div className="pointer-events-none fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex justify-center sm:inset-x-auto sm:bottom-6 sm:right-6">
     <div
       role="dialog"
-      aria-label="Mini Swapnil's tour"
+      aria-label="Guided tour"
       data-tour-panel
       className="tour-in pointer-events-auto w-full max-w-[26rem] rounded-3xl bg-ink p-3 text-white shadow-2xl sm:p-4"
     >
       <div className="flex items-center gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white">
-          <Avatar face className="h-8 w-8" />
-        </span>
+        <Mark className="h-9 w-9" />
         <div className="min-w-0 flex-1 leading-tight">
           <p className="text-xs font-semibold">
             Step {step + 1} of {tourSteps.length} · {current.title}
           </p>
-          <p className="text-[11px] text-white/60">Mini Swapnil's tour</p>
+          <p className="text-[11px] text-white/60">Guided tour · 1 minute</p>
         </div>
         <button type="button" onClick={stop} className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-xs hover:bg-white/20" aria-label="End the tour">
           ✕
@@ -276,90 +274,20 @@ const TourPanel = ({ tour }) => {
   );
 };
 
-// Every page load is a first visit: mini Swapnil introduces himself within a second
-// and offers the tour. Once the visitor answers (or scrolls away), he steps back into
-// the nav pill until the next load. Nothing is stored, so a refresh greets again.
+// There used to be a pop-up greeter here. The tour is now offered quietly in the nav,
+// so the visit counts as greeted straight away for anything that waits on it.
 const markGreeted = () => {
   window.__guideGreeted = true;
   window.dispatchEvent(new Event("guide:greeted"));
 };
 
-const Greeter = ({ onStart, hidden }) => {
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    if (window.__guideGreeted) return undefined;
-    const timer = setTimeout(() => setShow(true), 900);
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Scrolling well past the hero counts as "I'll explore myself".
-  useEffect(() => {
-    if (!show) return undefined;
-    const onScroll = () => {
-      if (window.scrollY > window.innerHeight * 0.9) {
-        setShow(false);
-        markGreeted();
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [show]);
-
-  if (!show || hidden) return null;
-
-  const answer = (start) => {
-    setShow(false);
-    markGreeted();
-    if (start) onStart();
-  };
-
-  return (
-    <div
-      role="dialog"
-      aria-labelledby="greeter-title"
-      className="greeter-in fixed inset-x-3 top-[4.25rem] z-40 sm:absolute sm:inset-x-auto sm:left-1/2 sm:top-full sm:mt-3 sm:w-[22rem] sm:-translate-x-1/2"
-    >
-      <span className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 rounded-sm bg-ink" aria-hidden="true" />
-      <div className="relative flex gap-4 rounded-3xl bg-ink p-4 text-white shadow-2xl sm:p-5">
-        <span className="avatar-bob flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white">
-          <Avatar face className="h-14 w-14" />
-        </span>
-        <div className="min-w-0">
-          <p id="greeter-title" className="font-semibold">
-            Hi, I'm mini Swapnil <span className="greeter-wave inline-block">👋</span>
-          </p>
-          <p className="mt-1 text-sm leading-snug text-white/75">I know Swapnil's work best. Want a 1-minute tour? I'll scroll, you just watch.</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" data-cursor="tour" onClick={() => answer(true)} className="rounded-full bg-accent px-4 py-2 text-sm font-semibold transition hover:bg-white hover:text-ink">
-              ▶ Show me around
-            </button>
-            <button type="button" onClick={() => answer(false)} className="rounded-full px-3 py-2 text-sm text-white/70 underline-offset-4 hover:text-white hover:underline">
-              I'll explore
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-const useGreeted = () => {
-  const [greeted, setGreeted] = useState(true);
-  useEffect(() => {
-    setGreeted(Boolean(window.__guideGreeted));
-    const done = () => setGreeted(true);
-    window.addEventListener("guide:greeted", done);
-    return () => window.removeEventListener("guide:greeted", done);
-  }, []);
-  return greeted;
-};
-
 const Navbar = () => {
   const current = useActiveSection();
-  const greeted = useGreeted();
   const tour = useTour();
   const touring = tour.step !== null;
+  useEffect(() => {
+    if (!window.__guideGreeted) markGreeted();
+  }, []);
 
   return (
     <header className="sticky top-0 z-30 border-b border-line/70 bg-paper/90 backdrop-blur">
@@ -373,22 +301,18 @@ const Navbar = () => {
           type="button"
           data-cursor="tour"
           onClick={tour.start}
-          className="flex min-w-0 items-center gap-3 rounded-full bg-ink py-1.5 pl-1.5 pr-3 text-left text-white shadow-lg transition hover:scale-[1.02] sm:min-w-[260px]"
+          className="flex min-w-0 items-center gap-2.5 rounded-full bg-surface py-1.5 pl-1.5 pr-4 text-left text-ink ring-1 ring-line transition hover:ring-ink sm:min-w-[240px]"
         >
-          <span className={`${greeted ? "" : "guide-face"} relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white`}>
-            <Avatar face className="h-7 w-7" />
-          </span>
+          <Mark className="h-8 w-8" />
           <span className="hidden min-w-0 flex-1 leading-tight sm:block">
             <span className="block truncate text-xs font-semibold">{current.title}</span>
-            <span className="block truncate text-[11px] text-white/60">Tap for a 1-minute tour</span>
+            <span className="block truncate text-[11px] text-muted">Take the 1-minute tour ▶</span>
           </span>
           <span className="text-left text-[11px] font-semibold leading-tight sm:hidden">
-            Mini tour
-            <span className="block text-[10px] font-normal text-white/60">1 min ▶</span>
+            Tour
+            <span className="block text-[10px] font-normal text-muted">1 min ▶</span>
           </span>
-          <span className="guide-ring hidden h-4 w-4 shrink-0 rounded-full border-2 border-white/20 border-t-accent sm:block" aria-hidden="true" />
         </button>
-          <Greeter onStart={tour.start} hidden={touring} />
         </div>
 
         <nav className="hidden items-center gap-7 text-sm text-muted md:flex">
@@ -398,7 +322,7 @@ const Navbar = () => {
             </a>
           ))}
           <button type="button" onClick={() => window.dispatchEvent(new Event("quick:open"))} className="rounded-full px-3 py-2 font-medium text-ink ring-1 ring-line transition hover:ring-ink">
-            ⏱ 60-sec view
+            60-second view
           </button>
           <a href="#contact" className="btn-dark !py-2">
             Say hello

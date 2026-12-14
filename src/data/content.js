@@ -6,8 +6,8 @@ export const profile = {
   name: "Swapnil Mitkari",
   role: "Product Manager",
   // The chip above the hero headline: the non-standard path, on purpose.
-  origin: "Tier 2 Engg · 6 Yrs Shipping · Alt MBA",
-  originNote: "Not the usual PM path. That's the point.",
+  origin: "Ex-AVP, Payments · RBL Bank · 6 yrs",
+  originNote: "Now at Masters' Union.",
   // Hover the name in the hero to roll through these.
   sides: ["product builder", "pain-point hunter", "poet", "horse rider", "home cook"],
   email: "swapnil.mitkari2027@mastersunion.org",
@@ -104,7 +104,7 @@ export const snapshot = [
 
 // Sections the nav guide follows, in page order.
 export const guide = [
-  { id: "home", title: "Hi, I'm mini Swapnil", note: "Scroll and I'll walk you through" },
+  { id: "home", title: "Swapnil Mitkari", note: "Payments product leader" },
   { id: "snapshot", title: "The 30-second read", note: "Who, skills, work, person" },
   { id: "payments", title: "Payments, globally", note: "How 15 systems move money" },
   { id: "playground", title: "Playground", note: "Eight apps, and what they still miss" },
@@ -278,7 +278,7 @@ export const path = [
 ];
 
 // How Swapnil works. Titles come from his LinkedIn About section; every number is his.
-// Off the clock. No longer a section on the page, but Ask Mini Swapnil (api/_knowledge.js) answers from it.
+// Off the clock. No longer a section on the page, but the chat (api/_knowledge.js) answers from it.
 export const beyond = {
   rider: { title: "Rider", body: "Professional horse rider and trainer. One of 1,030 EFI-registered members, with the Horse Riding School Club, Pune." },
   poet: { title: "Poet", body: "I write poetry. Once, I turned a whole marketing syllabus into a Hinglish rap: Need, Want, Demand, STP, the 4 Ps, Porter, BCG and Ansoff." },
@@ -381,9 +381,9 @@ export const film = {
   ],
 };
 
-// Mini Swapnil's guided tour from the nav pill. Each step scrolls to `target` and stays for 5 seconds.
+// The guided tour from the nav pill. Each step scrolls to `target` and stays for 5 seconds.
 export const tourSteps = [
-  { target: '[data-tour="headline"]', title: "Hello", text: "Hi, I'm mini Swapnil. I'll walk you through Swapnil's work in about a minute. Try hovering his name, or tap it on a phone." },
+  { target: '[data-tour="headline"]', title: "Hello", text: "A one-minute walk through Swapnil's work. Try hovering his name, or tap it on a phone." },
   { target: '[data-tour="story"]', title: "Start here", text: "This one-minute film is the fastest way to know him. Sound on.", action: "story" },
   { target: "#snapshot", title: "The 30-second read", text: "Short on time? Who he is, what he can do, what he's done and how he is, in four lines." },
   { target: '[data-tour="payments"]', title: "Payments, globally", text: "How UPI, Alipay, Pix, M-Pesa, cards and FedNow really move money, one payment at a time. It starts at a chai stall in Mumbai." },
@@ -395,5 +395,6 @@ export const tourSteps = [
   { target: "#path", title: "The path", text: "From Technology Trainee to AVP at RBL Bank, and now back in the classroom." },
   { target: "#archive", title: "The archive", text: "Fifteen more pieces of work, from Darpan to a grocery startup he co-founded." },
   { target: "#habits", title: "How he works", text: "Six habits, each with the number it moved." },
+  { target: "#people", title: "What people say", text: "Three recommendations, word for word, from a VP at IndusInd Bank, Product at NPCI International and PwC India." },
   { target: "#contact", title: "That's the tour", text: "That's everything. His inbox is open." },
 ];

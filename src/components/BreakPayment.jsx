@@ -234,7 +234,7 @@ const BreakPayment = () => {
             <div className="flex shrink-0 items-center gap-3">
               {step(2, nudgeBreak)}
               <span className={`text-sm font-semibold transition-colors ${nudgeBreak ? "text-accent2" : "text-ink"}`}>
-                {nudgeBreak ? "Now break it ⚡" : "Then break it:"}
+                {nudgeBreak ? "Now break it →" : "Then break it:"}
               </span>
             </div>
             <div className="flex flex-wrap gap-2 max-sm:pl-9" role="group" aria-label="Choose what goes wrong">
@@ -248,7 +248,7 @@ const BreakPayment = () => {
                     data-track-label={s.key}
                     onClick={() => run(i)}
                     aria-pressed={pick === i && shown > 0}
-                    className={`min-h-[2.75rem] rounded-full px-3 text-[13px] font-medium transition before:mr-1.5 before:text-accent before:content-['⚡'] sm:px-4 sm:text-sm ${
+                    className={`min-h-[2.75rem] rounded-full px-3 text-[13px] font-medium transition sm:px-4 sm:text-sm ${
                       pick === i && shown > 0 ? "bg-ink text-white" : `border bg-paper text-ink hover:border-ink ${nudgeBreak ? "border-accent" : "border-line"}`
                     }`}
                   >

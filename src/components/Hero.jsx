@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import Avatar from "./Avatar";
 import NameSides from "./NameSides";
 import StoryPlayer from "./StoryPlayer";
 import HeroEndorsement from "./HeroEndorsement";
@@ -82,38 +81,10 @@ const Teaser = ({ onOpen }) => {
 
 const Hero = () => {
   const [storyOpen, setStoryOpen] = useState(false);
-  const [showNudge, setShowNudge] = useState(false);
   const [nameRolled, setNameRolled] = useState(false);
-  const [seen, setSeen] = useState(true);
-  const [pillDismissed, setPillDismissed] = useState(false);
-  const [cardVisible, setCardVisible] = useState(true);
-  const [pillReady, setPillReady] = useState(false);
   const cardRef = useRef(null);
 
-  // Every page load gets a nudge towards the story, until the film is opened on that load.
-  useEffect(() => {
-    setSeen(false);
-    // Mini Swapnil says hello first. The story nudges wait until he has been answered.
-    let timer;
-    let pillTimer;
-    const begin = () => {
-      timer = setTimeout(() => setShowNudge(true), 1200);
-      pillTimer = setTimeout(() => setPillReady(true), 4000);
-    };
-    if (window.__guideGreeted) begin();
-    else window.addEventListener("guide:greeted", begin, { once: true });
-    return () => {
-      clearTimeout(timer);
-      clearTimeout(pillTimer);
-      window.removeEventListener("guide:greeted", begin);
-    };
-  }, []);
-
-  const openStory = useCallback(() => {
-    setStoryOpen(true);
-    setShowNudge(false);
-    setSeen(true);
-  }, []);
+  const openStory = useCallback(() => setStoryOpen(true), []);
   const closeStory = useCallback(() => setStoryOpen(false), []);
 
   // The guided tour can open the story too.
@@ -122,21 +93,6 @@ const Hero = () => {
     return () => window.removeEventListener("story:open", openStory);
   }, [openStory]);
   const storySeconds = film.seconds.toString();
-
-  // The floating pill only shows while the story card itself is off screen.
-  useEffect(() => {
-    const node = cardRef.current;
-    if (!node || !("IntersectionObserver" in window)) return undefined;
-    const observer = new IntersectionObserver(([entry]) => setCardVisible(entry.isIntersecting), {
-      // Counts as visible while any of it (or the bubble just above it) is on screen, so the two never overlap.
-      threshold: 0,
-      rootMargin: "0px 0px 64px 0px",
-    });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  const showPill = pillReady && !seen && !pillDismissed && !cardVisible && !storyOpen;
 
   return (
     <section id="home" className="relative overflow-hidden">
@@ -167,12 +123,6 @@ const Hero = () => {
                 ))}
                 <span className="absolute -top-3 left-3 z-20 whitespace-nowrap rounded bg-accent px-1.5 py-0.5 font-mono text-[10px] font-medium leading-none tracking-normal text-white sm:text-[11px]">
                   8 lakh+ users
-                </span>
-                <span
-                  className="avatar-bob absolute -bottom-2 left-full z-30 ml-1 hidden sm:block"
-                  aria-hidden="true"
-                >
-                  <Avatar className="h-20 w-auto sm:h-24" />
                 </span>
               </span>
             </span>
@@ -219,26 +169,13 @@ const Hero = () => {
               or jump to what I can do →
             </a>
             <button type="button" onClick={() => window.dispatchEvent(new Event("quick:open"))} className="flex min-h-[2.75rem] items-center gap-2 rounded-full bg-surface px-4 text-sm font-medium text-ink ring-1 ring-line transition hover:ring-ink">
-              ⏱ Short on time? 60-second version
+              Short on time? The 60-second version
             </button>
           </div>
         </div>
 
         <div ref={cardRef} data-tour="story" className="relative animate-fade-up rounded-3xl border border-line bg-surface/80 p-6 shadow-sm backdrop-blur [animation-delay:250ms]">
-          {showNudge && (
-            <button
-              type="button"
-              data-cursor="play"
-              onClick={openStory}
-              className="nudge-in absolute -top-6 left-4 flex items-center gap-2 rounded-2xl rounded-bl-none bg-ink py-1.5 pl-1.5 pr-3 text-sm font-medium text-white shadow-lg"
-            >
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white">
-                <Avatar face className="h-6 w-6" />
-              </span>
-              Psst! 1-minute film. Sound on 🔊
-            </button>
-          )}
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Mini Swapnil's story</p>
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">The 60-second film</p>
           <div className="mt-4">
             <Teaser onOpen={openStory} />
           </div>
@@ -261,32 +198,10 @@ const Hero = () => {
       <div className="relative mx-auto flex max-w-6xl items-center justify-between px-6 pb-8 sm:px-10">
         <button type="button" onClick={() => window.dispatchEvent(new Event("chat:open"))} className="flex min-h-[2.75rem] items-center gap-2 text-sm text-muted transition hover:text-ink">
           <span className="h-2 w-2 rounded-full bg-green-500" aria-hidden="true" />
-          Mini Swapnil online · <span className="font-medium text-accent2 underline-offset-4 hover:underline">Ask me anything</span>
+          Questions? <span className="font-medium text-accent2 underline-offset-4 hover:underline">Ask about my work</span>
         </button>
         <Coords />
       </div>
-
-      {showPill && (
-        <div className="pill-up fixed inset-x-0 bottom-4 z-40 flex justify-center px-4">
-          <div className="flex items-center gap-1 rounded-full bg-ink p-1.5 pr-2 text-white shadow-2xl">
-            <button type="button" data-cursor="play" onClick={openStory} className="flex items-center gap-3 rounded-full py-1 pl-1 pr-3 text-left">
-              <span className="cta-ping relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-xs">▶</span>
-              <span className="leading-tight">
-                <span className="block text-sm font-semibold">Who was it built for?</span>
-                <span className="block text-[11px] text-white/60">A {storySeconds}-second film · sound on</span>
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setPillDismissed(true)}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm text-white/60 hover:bg-white/10 hover:text-white"
-              aria-label="Close"
-            >
-              ✕
-            </button>
-          </div>
-        </div>
-      )}
 
       {storyOpen && <StoryPlayer onClose={closeStory} />}
     </section>

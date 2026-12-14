@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import Avatar from "./Avatar";
+import Mark from "./Mark";
 import useBackToClose from "./useBackToClose";
 import { profile } from "../data/content";
 
-// Ask Mini Swapnil: a small chat that answers from the portfolio's own content
+// Ask about my work: a small chat that answers from the portfolio's own content
 // through /api/chat. Opens from the corner button or any "chat:open" event.
 
 const STARTERS = [
@@ -13,7 +13,7 @@ const STARTERS = [
   "What do you do off the clock?",
 ];
 
-const HELLO = "Hi! I'm Mini Swapnil. Ask me anything about my work, payments, or how I think. I answer only from what's on this site.";
+const HELLO = "Hi, I'm Swapnil. Ask me anything about my work, payments, or how I think. Answers come only from what's on this site.";
 
 const OFFLINE = `I'm offline right now. Email the real Swapnil at ${profile.email} and he'll reply.`;
 const BUSY = "Lots of questions right now! Give me a minute and try again.";
@@ -64,15 +64,13 @@ const Panel = ({ onClose }) => {
   return (
     <div
       role="dialog"
-      aria-label="Ask Mini Swapnil"
+      aria-label="Ask about my work"
       className="chat-in fixed inset-x-2 bottom-2 top-[4.5rem] z-50 flex flex-col overflow-hidden rounded-3xl bg-surface shadow-2xl ring-1 ring-ink/10 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:top-auto sm:h-[36rem] sm:max-h-[calc(100vh-7rem)] sm:w-[24rem]"
     >
       <div className="flex items-center gap-3 bg-ink px-4 py-3 text-white">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
-          <Avatar face className="h-9 w-9" />
-        </span>
+        <Mark className="h-10 w-10 rounded-xl ring-1 ring-white/20" />
         <span className="min-w-0 flex-1 leading-tight">
-          <span className="block font-semibold">Ask Mini Swapnil</span>
+          <span className="block font-semibold">Ask about my work</span>
           <span className="flex items-center gap-1.5 text-xs text-white/70">
             <span className="h-1.5 w-1.5 rounded-full bg-green-400" aria-hidden="true" />
             Answers from this site only
@@ -101,7 +99,7 @@ const Panel = ({ onClose }) => {
         ))}
         {waiting && (
           <Bubble from="assistant">
-            <span className="flex gap-1 py-1" aria-label="Mini Swapnil is typing">
+            <span className="flex gap-1 py-1" aria-label="Typing">
               {[0, 150, 300].map((d) => (
                 <span key={d} className="h-2 w-2 animate-bounce rounded-full bg-muted" style={{ animationDelay: `${d}ms` }} />
               ))}
@@ -169,13 +167,13 @@ const AskMini = () => {
           type="button"
           onClick={() => setOpen(true)}
           className="chat-launch fixed bottom-24 right-3 z-30 flex items-center gap-2 rounded-full bg-surface py-1.5 pl-1.5 pr-1.5 text-sm font-semibold text-ink shadow-xl ring-1 ring-ink/10 transition hover:scale-105 sm:bottom-6 sm:right-6 sm:pr-4"
-          aria-label="Ask Mini Swapnil"
+          aria-label="Ask about my work"
         >
-          <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-ink">
-            <Avatar face className="h-9 w-9" />
+          <span className="relative">
+            <Mark className="h-10 w-10" />
             <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-surface bg-green-500" aria-hidden="true" />
           </span>
-          <span className="hidden sm:inline">Ask Mini Swapnil</span>
+          <span className="hidden sm:inline">Ask about my work</span>
         </button>
       )}
       {open && <Panel onClose={close} />}

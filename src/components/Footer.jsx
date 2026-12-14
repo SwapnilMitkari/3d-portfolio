@@ -32,7 +32,7 @@ const Footer = () => {
         </div>
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Made with</p>
-          <p className="mt-2 leading-relaxed text-muted">React and Tailwind. Mini Swapnil is my own pixel-art mascot, redrawn in SVG, now in a hard hat.</p>
+          <p className="mt-2 leading-relaxed text-muted">Designed and built by me in React and Tailwind. The 60-second film stars my pixel-art alter ego.</p>
         </div>
       </div>
 
