@@ -22,7 +22,7 @@ const Card = ({ person }) => {
   return (
     <figure className="flex flex-col rounded-3xl border border-line bg-surface p-6 max-sm:p-5">
       <span className="font-serif text-5xl leading-none text-accent" aria-hidden="true">“</span>
-      <blockquote className="-mt-3 text-lg font-medium leading-snug text-ink">{person.pull}</blockquote>
+      <blockquote className="-mt-3 flex-1 text-lg font-medium leading-snug text-ink">{person.pull}</blockquote>
       <div id={id} hidden={!open} className="mt-4 space-y-3 text-sm leading-relaxed text-muted">
         {person.text.map((t) => <p key={t.slice(0, 24)}>{t}</p>)}
       </div>
@@ -37,14 +37,14 @@ const Card = ({ person }) => {
       >
         {open ? "Show less ↑" : "Read the full recommendation ↓"}
       </button>
-      <figcaption className="mt-auto border-t border-line pt-4">
+      <figcaption className="border-t border-line pt-4">
         <a
           href={person.link}
           target="_blank"
           rel="noopener noreferrer"
           data-track="Recommender profile opened"
           data-track-label={person.name}
-          className="group -mx-2 flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-paper"
+          className="group -mx-2 flex min-h-[5.25rem] items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-paper"
         >
           <Face person={person} />
           <span className="min-w-0 flex-1">
@@ -74,7 +74,7 @@ const Recommendations = () => (
         From people I worked with at RBL Bank. Quoted word for word from their LinkedIn recommendations.
       </p>
     </Reveal>
-    <div className="mt-8 grid items-start gap-5 md:grid-cols-3">
+    <div className="mt-8 grid items-stretch gap-5 xl:grid-cols-3">
       {recommendations.map((p) => <Card key={p.name} person={p} />)}
     </div>
   </section>
