@@ -8,6 +8,13 @@ import { profile } from "../data/content";
 
 const CARDS = [
   {
+    k: "Who",
+    big: "Trainee → AVP",
+    body: "Product manager in payments. Six years at RBL Bank, now doing a PGP in Technology & Business Management at Masters' Union.",
+    href: "#path",
+    link: "The path",
+  },
+  {
     k: "Impact",
     stats: [
       ["79% → 92%", "UPI success in 4 months"],
@@ -15,14 +22,7 @@ const CARDS = [
       ["8 lakh+", "customers, 3 launches"],
     ],
     href: "#work",
-    link: "Open the cases",
-  },
-  {
-    k: "Who",
-    big: "Trainee → AVP",
-    body: "Product manager in payments. Six years at RBL Bank, now doing a PGP in Technology & Business Management at Masters' Union.",
-    href: "#passbook",
-    link: "Open the passbook",
+    link: "Case files",
   },
   {
     k: "Depth",
@@ -35,15 +35,15 @@ const CARDS = [
     k: "Recognition",
     big: "CEO Award '24",
     body: "Paytm POS: 400+ merchants and ₹30 Cr in 6 months. Also the Sensei Award (payments CSAT 40% → 80%) and Star Performer three years running.",
-    href: "#passbook",
-    link: "See the awards",
+    href: "#numbers",
+    link: "Numbers",
   },
   {
-    k: "Leading people",
-    big: "Release delays, 12 → 6 days",
-    body: "Almost eight people led so far, including a cross-functional pod of six. Sprint velocity went from 40% to 72% with a Buddy Program and a Holiday Planner.",
-    href: "#lead",
-    link: "How I lead",
+    k: "How I think",
+    big: "Start from the pain",
+    body: "Eight concept fixes for apps like Uber, Swiggy and Paytm, and a habit of fixing root causes instead of patching symptoms.",
+    href: "#playground",
+    link: "Playground",
   },
 ];
 
@@ -77,8 +77,9 @@ const Panel = ({ onClose }) => {
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-                        <h2 id="quick-title" className="mt-3 text-3xl font-serif font-normal leading-tight sm:text-4xl">
-              {profile.name}, in five cards.
+            <p className="eyebrow">The 60-second version</p>
+            <h2 id="quick-title" className="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              {profile.name}, <em className="font-serif font-normal text-accent">in five cards.</em>
             </h2>
           </div>
           <button type="button" onClick={onClose} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface text-muted ring-1 ring-line hover:text-ink" aria-label="Close">
@@ -88,9 +89,9 @@ const Panel = ({ onClose }) => {
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {CARDS.map((c, i) => (
-            <div key={c.k} className={`flex flex-col rounded-2xl bg-surface p-5 ring-1 ring-line ${i === 0 ? "sm:col-span-2" : ""}`}>
-              <p className="text-sm font-semibold text-muted">
-                {c.k}
+            <div key={c.k} className={`flex flex-col rounded-2xl bg-surface p-5 ring-1 ring-line ${i === 1 ? "sm:col-span-2" : ""}`}>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+                {i + 1} · {c.k}
               </p>
               {c.stats ? (
                 <div className="mt-3 grid grid-cols-3 gap-3">

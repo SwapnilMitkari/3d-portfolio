@@ -138,7 +138,7 @@ const Phone = ({ screen, compact = false, onPay }) => {
     );
   }
   return (
-    <div className="mx-auto w-full max-w-[15rem] rounded-3xl border-[6px] border-ink bg-ink p-1 shadow-xl" aria-live="polite">
+    <div className="mx-auto w-full max-w-[15rem] rounded-[2rem] border-[6px] border-ink bg-ink p-1 shadow-xl" aria-live="polite">
       <div className={`flex aspect-[9/14] flex-col items-center justify-center rounded-[1.5rem] px-5 text-center transition-colors duration-500 ${look}`}>
         {badge("h-14 w-14 text-2xl")}
         <p className="mt-4 text-lg font-semibold leading-tight">{head}</p>
@@ -203,11 +203,12 @@ const BreakPayment = () => {
   );
 
   return (
-    <section id="break" className="section sm:!pt-0">
-      <Reveal className="rounded-3xl border border-line bg-surface p-6 sm:p-12">
-        <h2 className="text-[2.3rem] font-serif font-normal leading-none sm:text-5xl">
-          Pay ₹20 for chai. Then break it.
-        </h2>
+    <section id="break" className="section !pt-0">
+      <Reveal className="rounded-[2rem] border border-line bg-surface p-6 sm:p-12">
+        <p className="eyebrow">Try it · UPI simulator</p>
+        <h3 className="mt-4 text-[2.3rem] font-semibold leading-none tracking-tight sm:text-5xl">
+          Pay ₹20 for chai. <em className="font-serif font-normal text-accent">Then break it.</em>
+        </h3>
         <p className="mt-4 max-w-2xl leading-relaxed text-muted sm:text-lg">
           First send ₹20 and watch it pass through five stops. Then pick what goes wrong and see how UPI recovers. Product work in payments is mostly designing these moments.
         </p>
@@ -281,7 +282,7 @@ const BreakPayment = () => {
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold leading-tight">
                         {node.label}
-                        {node.mine && <span className="ml-2 whitespace-nowrap rounded-full bg-accent-soft px-2 py-0.5 align-middle font-mono text-xs font-medium text-accent2">I worked here</span>}
+                        {node.mine && <span className="ml-2 whitespace-nowrap rounded-full bg-accent-soft px-2 py-0.5 align-middle font-mono text-[11px] font-medium text-accent2">I worked here</span>}
                       </span>
                       <span className="block text-sm text-muted">{node.sub}</span>
                     </span>
@@ -313,7 +314,7 @@ const BreakPayment = () => {
 
         {finished && (
           <div className={`caption-in mt-8 rounded-2xl p-5 sm:p-6 ${scenario.lesson.mine ? "bg-accent text-white" : "bg-ink text-white"}`}>
-            <p className="text-sm font-semibold text-white">{scenario.lesson.mine ? "Where I sat in this" : "Why it matters"}</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white">{scenario.lesson.mine ? "Where I sat in this" : "Why it matters"}</p>
             <p className="mt-2 text-xl font-semibold leading-snug">{scenario.lesson.title}</p>
             <p className="mt-2 leading-relaxed text-white">{scenario.lesson.body}</p>
             <div className="mt-4 flex flex-wrap gap-3 text-sm">

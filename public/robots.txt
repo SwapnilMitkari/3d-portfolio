@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.swapnilmitkari.com/sitemap.xml
+Sitemap: https://swapnilmitkari.com/sitemap.xml

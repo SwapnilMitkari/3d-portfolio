@@ -5,19 +5,27 @@ import BrandLogo, { logosFor } from "./BrandLogo";
 import ExperimentScene from "./ExperimentScene";
 import useBackToClose from "./useBackToClose";
 import { track } from "../track";
-import { habits, habitsQuote, profile } from "../data/content";
+import { archive, caseFiles, habits, habitsQuote, numbers, path, profile, quotes, snapshot } from "../data/content";
 import { experiments } from "../data/experiments";
 import { paymentOverviews, paymentsHero, paymentSystems } from "../data/payments";
 
-// On phones the three longest sections become stories: full-screen chapters you tap through.
-// Larger screens show those sections in full. Everything here is phone-only.
+// On phones the long page becomes stories: full-screen chapters you tap through, like Instagram.
+// Laptops keep the full page. Everything here is phone-only.
 
 export const isPhone = () => typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches;
 
 // Which story chapter stands in for each section that phones don't show.
 const sectionToChapter = {
+  "#snapshot": "snapshot",
+  "#can-do": "payments",
   "#payments": "payments",
   "#playground": "playground",
+  "#done": "work",
+  "#work": "work",
+  "#numbers": "numbers",
+  "#path": "path",
+  "#archive": "path",
+  "#person": "habits",
   "#habits": "habits",
 };
 
@@ -38,12 +46,12 @@ const send = (name, detail) => window.dispatchEvent(new CustomEvent(name, { deta
 /* ---------- Frame building blocks ---------- */
 
 const Kicker = ({ children, dark }) => (
-  <p className={`text-sm font-semibold ${dark ? "text-white/75" : "text-muted"}`}>{children}</p>
+  <p className={`font-mono text-[11px] uppercase tracking-[0.18em] ${dark ? "text-white/55" : "text-muted"}`}>{children}</p>
 );
 
-const Big = ({ children, className = "" }) => <h3 className={`mt-3 font-serif text-[2.1rem] leading-[1.08] min-[380px]:text-[2.4rem] ${className}`}>{children}</h3>;
+const Big = ({ children, className = "" }) => <h3 className={`mt-3 text-[2rem] font-semibold leading-[1.05] tracking-tight min-[380px]:text-[2.4rem] ${className}`}>{children}</h3>;
 
-const Em = ({ children }) => <>{children}</>;
+const Em = ({ children }) => <em className="font-serif font-normal text-accent">{children}</em>;
 
 const Action = ({ onClick, children, dark, href, download }) => {
   const cls = `mt-6 inline-flex min-h-[2.75rem] items-center gap-2 rounded-full px-5 text-sm font-semibold transition ${
@@ -62,16 +70,49 @@ const Action = ({ onClick, children, dark, href, download }) => {
   );
 };
 
-const Stat = ({ value, label, dark }) => (
-  <div className={`rounded-2xl p-4 ${dark ? "bg-white/[0.08]" : "bg-surface ring-1 ring-line"}`}>
-    <p className="font-serif text-3xl leading-tight">{value}</p>
-    <p className={`mt-1 text-sm leading-snug ${dark ? "text-white/75" : "text-muted"}`}>{label}</p>
+const Stat = ({ value, label, dark, hidden }) => (
+  <div className={`rounded-2xl p-4 ${dark ? "bg-white/[0.07]" : "bg-surface ring-1 ring-line"}`}>
+    <p className="text-3xl font-semibold tracking-tight">
+      {hidden ? (
+        <span aria-label="Kept confidential">
+          ₹<span className="select-none blur-md" aria-hidden="true">88 Cr+</span>
+        </span>
+      ) : (
+        value
+      )}
+    </p>
+    <p className={`mt-1 text-xs leading-snug ${dark ? "text-white/60" : "text-muted"}`}>{label}</p>
   </div>
 );
 
 /* ---------- Chapters ---------- */
 
 const chapters = [
+  {
+    id: "snapshot",
+    cover: "/stories/snapshot.webp",
+    label: "30-sec",
+    dark: false,
+    frames: [
+      () => (
+        <>
+          <Kicker>The 30-second read</Kicker>
+          <Big>
+            Four questions, <Em>one line each.</Em>
+          </Big>
+          <p className="mt-4 text-lg leading-relaxed text-muted">Who I am, what I can do, what I've done, and how I am. Tap the right side to go on.</p>
+        </>
+      ),
+      ...snapshot.map((item, i) => () => (
+        <>
+          <p className="font-serif text-6xl italic leading-none text-accent">{String(i + 1).padStart(2, "0")}</p>
+          <Big>{item.q}</Big>
+          <p className="mt-4 text-xl leading-relaxed text-ink/80">{item.a}</p>
+          {sectionToChapter[item.href] && <Action onClick={() => send("stories:jump", { chapter: sectionToChapter[item.href] })}>{item.link} →</Action>}
+        </>
+      )),
+    ],
+  },
   {
     id: "payments",
     cover: "/stories/payments.webp",
@@ -80,7 +121,7 @@ const chapters = [
     frames: [
       () => (
         <>
-          <Kicker dark>Payments, country by country</Kicker>
+          <Kicker dark>What I can do · Payments, globally</Kicker>
           <Big>
             How the world <Em>moves money.</Em>
           </Big>
@@ -140,7 +181,7 @@ const chapters = [
     frames: [
       () => (
         <>
-          <Kicker dark>Product ideas</Kicker>
+          <Kicker dark>On the side · Playground</Kicker>
           <Big>
             Eight everyday apps, and what they <Em>still miss.</Em>
           </Big>
@@ -156,16 +197,145 @@ const chapters = [
               </div>
             </div>
           </div>
-          <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-white/75">
+          <p className="mt-5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">
             {logosFor[e.brand] ? <BrandLogo id={e.brand} size="sm" /> : e.brand}
           </p>
-          <h3 className="mt-2 text-3xl font-serif font-normal">{e.title}</h3>
+          <h3 className="mt-2 text-3xl font-semibold tracking-tight">{e.title}</h3>
           <p className="mt-2 leading-relaxed text-white/70">{e.why}</p>
           <Action dark onClick={() => send("concept:open", { brand: e.brand })}>
             See the concept →
           </Action>
         </>
       )),
+    ],
+  },
+  {
+    id: "work",
+    cover: "/stories/work.webp",
+    label: "Case files",
+    dark: true,
+    frames: [
+      () => (
+        <>
+          <Kicker dark>What I've done · RBL Bank</Kicker>
+          <Big>
+            Five products, each built from a customer <Em>pain.</Em>
+          </Big>
+          <p className="mt-4 text-lg leading-relaxed text-white/70">One story per case: the pain, and what changed. Open any of them for the full read.</p>
+        </>
+      ),
+      ...caseFiles.map((c, i) => () => {
+        const q = quotes[c.id];
+        return (
+          <>
+            <Kicker dark>
+              Case {String(i + 1).padStart(2, "0")} · {c.product}
+            </Kicker>
+            <p className="mt-3 font-serif text-2xl italic text-accent">{c.pain}</p>
+            <h3 className="mt-3 text-2xl font-semibold leading-snug tracking-tight">{c.hook}</h3>
+            <div className="mt-5 grid grid-cols-2 gap-2">
+              {c.results.map((r) => (
+                <Stat key={r.label} dark value={r.value} label={r.label} hidden={r.hidden} />
+              ))}
+            </div>
+            {q && (
+              <figure className="mt-5 border-l-2 border-accent pl-4">
+                <blockquote className="font-serif text-lg italic leading-snug">“{q.text}”</blockquote>
+                <figcaption className="mt-2 text-xs text-white/60">
+                  {q.name} · {q.role}
+                </figcaption>
+              </figure>
+            )}
+            <Action dark onClick={() => send("case:open", { index: i })}>
+              Read the full case →
+            </Action>
+          </>
+        );
+      }),
+    ],
+  },
+  {
+    id: "numbers",
+    cover: "/stories/numbers.webp",
+    label: "Numbers",
+    dark: false,
+    frames: [
+      () => (
+        <>
+          <Kicker>At scale</Kicker>
+          <p className="mt-6 text-6xl font-semibold tracking-tight text-accent">{numbers.hero.value}</p>
+          <p className="mt-4 text-xl leading-relaxed text-ink/80">{numbers.hero.label}</p>
+        </>
+      ),
+      () => (
+        <>
+          <Kicker>The numbers behind the work</Kicker>
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            {numbers.tiles.map((t) => (
+              <Stat key={t.label} value={t.value} label={t.label} />
+            ))}
+          </div>
+        </>
+      ),
+      () => (
+        <>
+          <Kicker>Recognition</Kicker>
+          <ul className="mt-5 grid gap-4">
+            {numbers.recognition.map((r) => (
+              <li key={r.title} className="border-b border-line pb-4">
+                <p className="text-xl font-semibold">🏆 {r.title}</p>
+                <p className="mt-1 text-sm text-muted">{r.note}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      ),
+    ],
+  },
+  {
+    id: "path",
+    cover: "/stories/path.webp",
+    label: "Path",
+    dark: false,
+    frames: [
+      ...[path.slice(0, 4), path.slice(4)].map((part, n) => () => (
+        <>
+          <Kicker>The path · {n === 0 ? "trainee to AVP" : "where it started"}</Kicker>
+          <ol className="mt-5 grid gap-4 border-l-2 border-line pl-5">
+            {part.map((step) => (
+              <li key={step.role} className="relative">
+                <span className={`absolute -left-[1.6rem] top-1.5 h-3 w-3 rounded-full ${step.now ? "bg-accent" : "bg-ink"}`} aria-hidden="true" />
+                <p className="font-mono text-[11px] text-muted">{step.period}</p>
+                <p className="font-semibold leading-snug">
+                  {step.role} · <span className="text-accent2">{step.org}</span>
+                </p>
+                <p className="mt-0.5 text-sm leading-snug text-muted">{step.note}</p>
+              </li>
+            ))}
+          </ol>
+        </>
+      )),
+      () => (
+        <>
+          <Kicker>The archive</Kicker>
+          <Big>
+            +{archive.length} more stories, some best told <Em>in person.</Em>
+          </Big>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {archive.map((item) =>
+              item.href ? (
+                <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" className="chip border-ink/30 py-1.5 text-xs">
+                  {item.label} ↗
+                </a>
+              ) : (
+                <span key={item.label} className="chip py-1.5 text-xs">
+                  {item.label}
+                </span>
+              )
+            )}
+          </div>
+        </>
+      ),
     ],
   },
   {
@@ -176,15 +346,15 @@ const chapters = [
     frames: [
       () => (
         <>
-          <Kicker>Six habits</Kicker>
-          <p className="mt-6 font-serif text-3xl leading-snug text-ink">“{habitsQuote}”</p>
+          <Kicker>How I am as a person · six habits</Kicker>
+          <p className="mt-6 font-serif text-3xl italic leading-snug text-ink">“{habitsQuote}”</p>
         </>
       ),
       ...habits.map((h, i) => () => (
         <>
-          <p className="flex items-center gap-3 font-serif text-6xl leading-none text-accent">
+          <p className="flex items-center gap-3 font-serif text-6xl italic leading-none text-accent">
             {String(i + 1).padStart(2, "0")}
-            {h.tag && <span className="rounded-full bg-accent-soft px-2.5 py-1 font-mono text-xs not-italic text-accent2">{h.tag}</span>}
+            {h.tag && <span className="rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[11px] not-italic uppercase tracking-wide text-accent2">{h.tag}</span>}
           </p>
           <Big>{h.title}</Big>
           <p className="mt-4 text-lg leading-relaxed text-ink/80">{h.body}</p>
@@ -397,10 +567,10 @@ const StoryViewer = ({ start, onClose, onSeen }) => {
           <img src={asset(chapter.cover)} alt="" className="h-9 w-9 rounded-full bg-paper object-cover ring-1 ring-black/10" />
           <p className="flex-1 text-sm font-semibold">
             {chapter.label}
-            <span className={`ml-2 font-mono text-xs font-normal ${dark ? "text-white/70" : "text-muted"}`}>
+            <span className={`ml-2 font-mono text-[11px] font-normal ${dark ? "text-white/50" : "text-muted"}`}>
               {pos.f + 1}/{chapter.frames.length}
             </span>
-            {held && <span className={`ml-2 font-mono text-xs font-normal ${dark ? "text-white/70" : "text-muted"}`}>paused</span>}
+            {held && <span className={`ml-2 font-mono text-[11px] font-normal ${dark ? "text-white/50" : "text-muted"}`}>paused</span>}
           </p>
           <button
             ref={closeRef}
@@ -428,15 +598,15 @@ const StoryViewer = ({ start, onClose, onSeen }) => {
         >
           <div key={`${pos.c}-${pos.f}`} className="story-in story-frame my-auto w-full">
             {pos.f === 0 && (
-              <img src={asset(chapter.cover)} alt="" className="mb-6 h-[30vh] w-full rounded-3xl object-cover" />
+              <img src={asset(chapter.cover)} alt="" className="mb-6 h-[30vh] w-full rounded-3xl bg-[#F4EFEA] object-contain p-2" />
             )}
             <Frame />
           </div>
         </div>
         {more && (
           <span
-            className={`pointer-events-none absolute inset-x-0 bottom-0 flex h-14 items-end justify-center pb-1 font-mono text-xs ${
-              dark ? "bg-gradient-to-t from-ink text-white/75" : "bg-gradient-to-t from-paper text-muted"
+            className={`pointer-events-none absolute inset-x-0 bottom-0 flex h-14 items-end justify-center pb-1 font-mono text-[11px] ${
+              dark ? "bg-gradient-to-t from-ink text-white/60" : "bg-gradient-to-t from-paper text-muted"
             }`}
             aria-hidden="true"
           >
@@ -445,7 +615,7 @@ const StoryViewer = ({ start, onClose, onSeen }) => {
         )}
       </div>
 
-      <div className={`flex items-center justify-between gap-3 px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 font-mono text-xs ${dark ? "text-white/70" : "text-muted"}`}>
+      <div className={`flex items-center justify-between gap-3 px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 font-mono text-[11px] ${dark ? "text-white/45" : "text-muted"}`}>
         <span>{pos.c === 0 && pos.f === 0 ? "Tap right → next · hold to pause" : "← tap · swipe for chapters →"}</span>
         <button type="button" onClick={next} className={`rounded-full px-3 py-2 font-sans text-xs font-semibold ${dark ? "bg-white/10 text-white" : "bg-ink/5 text-ink"}`}>
           {lastFrame ? (upNext ? `Next: ${upNext.label} →` : "Finish ✓") : "Next →"}
@@ -464,7 +634,7 @@ const StoryMode = () => {
   const markSeen = useCallback((id) => setSeen((s) => (s.has(id) ? s : new Set(s).add(id))), []);
   const close = useCallback(() => setOpen(null), []);
 
-  // Anything on the page can open a story: the 60-second view or an in-page link.
+  // Anything on the page can open a story: the tour, the 60-second view, the hero numbers, in-page links.
   useEffect(() => {
     const onOpen = (e) => setOpen(chapterIndex(e.detail?.chapter || chapters[0].id));
     const onClick = (e) => {
@@ -484,27 +654,27 @@ const StoryMode = () => {
   }, []);
 
   return (
-    <section id="stories" aria-labelledby="stories-title" className="px-6 pb-14 sm:hidden">
+    <section id="stories" aria-labelledby="stories-title" className="px-6 pb-10 pt-2 sm:hidden">
       <div className="rounded-3xl border border-line bg-surface p-5">
-        <p className="text-sm font-semibold text-muted">Three longer reads</p>
-        <h2 id="stories-title" className="mt-2 text-2xl font-serif leading-tight">
-          Tap through them.
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">On a phone? Good.</p>
+        <h2 id="stories-title" className="mt-2 text-2xl font-semibold leading-tight tracking-tight">
+          My work, as <em className="font-serif font-normal text-accent">stories.</em>
         </h2>
-        <p className="mt-1 text-sm text-muted">How payments work around the world, eight product ideas, and how I work.</p>
-        <ul className="mt-5 grid grid-cols-3 gap-x-2 gap-y-4">
+        <p className="mt-1 text-sm text-muted">8 chapters · tap one, or watch them all in about 4 minutes.</p>
+        <ul className="mt-5 grid grid-cols-4 gap-x-2 gap-y-4">
           {chapters.map((c, i) => (
             <li key={c.id}>
               <button type="button" onClick={() => setOpen(i)} className="group flex w-full flex-col items-center gap-1.5">
-                <span className={`rounded-full p-[2.5px] ${seen.has(c.id) ? "bg-line" : "bg-[conic-gradient(from_200deg,#C8201A,#FFB45E,#C8201A)]"}`}>
-                  <img src={asset(c.cover)} alt="" width="80" height="80" loading="lazy" className="block h-20 w-20 rounded-full border-[3px] border-surface bg-paper object-cover" />
+                <span className={`rounded-full p-[2.5px] ${seen.has(c.id) ? "bg-line" : "bg-[conic-gradient(from_200deg,#E1262D,#F59E0B,#E1262D)]"}`}>
+                  <img src={asset(c.cover)} alt="" width="56" height="56" loading="lazy" className="block h-14 w-14 rounded-full border-[3px] border-surface bg-paper object-cover" />
                 </span>
-                <span className="text-sm font-semibold leading-tight text-ink">{c.label}</span>
+                <span className="text-[11px] font-medium leading-tight text-ink">{c.label}</span>
               </button>
             </li>
           ))}
         </ul>
         <button type="button" onClick={() => setOpen(0)} className="btn-dark mt-6 w-full justify-center !bg-accent !py-3 hover:!bg-ink">
-          Play all three
+          ▶ Watch all stories
         </button>
       </div>
       {open !== null && <StoryViewer start={open} onClose={close} onSeen={markSeen} />}

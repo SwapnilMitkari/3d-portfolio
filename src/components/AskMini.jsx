@@ -15,8 +15,7 @@ const STARTERS = [
 
 const HELLO = "Hi, I'm Swapnil. Ask me anything about my work, payments, or how I think. Answers come only from what's on this site.";
 
-const OFFLINE = `The chat is off right now. Email me at ${profile.email} and I'll reply.`;
-const offlineAnswer = (q) => import("../lib/answers").then((m) => m.default(q)).catch(() => OFFLINE);
+const OFFLINE = `I'm offline right now. Email the real Swapnil at ${profile.email} and he'll reply.`;
 const BUSY = "Lots of questions right now! Give me a minute and try again.";
 
 const Panel = ({ onClose }) => {
@@ -54,9 +53,9 @@ const Panel = ({ onClose }) => {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.reply) reply = { role: "assistant", content: data.reply };
-      else reply = { role: "assistant", content: res.status === 429 ? BUSY : await offlineAnswer(q), note: true };
+      else reply = { role: "assistant", content: res.status === 429 ? BUSY : OFFLINE, note: true };
     } catch {
-      reply = { role: "assistant", content: await offlineAnswer(q), note: true };
+      reply = { role: "assistant", content: OFFLINE, note: true };
     }
     setMessages((m) => [...m, reply]);
     setWaiting(false);
@@ -139,7 +138,7 @@ const Panel = ({ onClose }) => {
           ↑
         </button>
       </form>
-      <p className="bg-surface px-4 pb-2 text-center text-xs text-muted">AI answers, may be wrong. For anything important, email Swapnil.</p>
+      <p className="bg-surface px-4 pb-2 text-center text-[11px] text-muted">AI answers, may be wrong. For anything important, email Swapnil.</p>
     </div>
   );
 };
@@ -153,17 +152,7 @@ const Bubble = ({ from, children }) =>
 
 const AskMini = () => {
   const [open, setOpen] = useState(false);
-  const [atCounter, setAtCounter] = useState(true);
   const close = useCallback(() => setOpen(false), []);
-
-  // On phones the button would sit on top of the amounts, so it waits until the counter is scrolled past.
-  useEffect(() => {
-    const hero = document.getElementById("home");
-    if (!hero) return setAtCounter(false);
-    const io = new IntersectionObserver(([e]) => setAtCounter(e.isIntersecting), { rootMargin: "-40% 0px 0px 0px" });
-    io.observe(hero);
-    return () => io.disconnect();
-  }, []);
 
   useEffect(() => {
     const show = () => setOpen(true);
@@ -177,7 +166,7 @@ const AskMini = () => {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className={`chat-launch ${atCounter ? "max-sm:hidden" : ""} fixed bottom-24 right-3 z-30 flex items-center gap-2 rounded-full bg-surface py-1.5 pl-1.5 pr-1.5 text-sm font-semibold text-ink shadow-xl ring-1 ring-ink/10 transition hover:scale-105 sm:bottom-6 sm:right-6 sm:pr-4`}
+          className="chat-launch fixed bottom-24 right-3 z-30 flex items-center gap-2 rounded-full bg-surface py-1.5 pl-1.5 pr-1.5 text-sm font-semibold text-ink shadow-xl ring-1 ring-ink/10 transition hover:scale-105 sm:bottom-6 sm:right-6 sm:pr-4"
           aria-label="Ask about my work"
         >
           <span className="relative">

@@ -4,11 +4,7 @@
     },
     "rewrites": [
         {
-            "source": "/((?!api/)[^.]*)",
-            "destination": "/"
-        },
-        {
-            "source": "/_vercel/insights/script.js",
+            "source": "/((?!api/).*)",
             "destination": "/"
         }
     ],
@@ -16,25 +12,5 @@
         "api/chat.js": {
             "maxDuration": 30
         }
-    },
-    "headers": [
-        {
-            "source": "/fonts/(.*)",
-            "headers": [
-                {
-                    "key": "Cache-Control",
-                    "value": "public, max-age=31536000, immutable"
-                }
-            ]
-        },
-        {
-            "source": "/(stall|work|film|stories|logos|people)/(.*)",
-            "headers": [
-                {
-                    "key": "Cache-Control",
-                    "value": "public, max-age=604800, stale-while-revalidate=86400"
-                }
-            ]
-        }
-    ]
+    }
 }

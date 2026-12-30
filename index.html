@@ -6,86 +6,44 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#EEF1E6" />
+    <meta name="theme-color" content="#F6F5F2" />
     <meta
       name="description"
-      content="Swapnil Mitkari, Product Manager who turns customer pain points into products. Six case files from six years at a bank: UPI, failed-payment recovery, settlement, deposits, API banking and Paytm POS."
+      content="Swapnil Mitkari, Product Manager who turns customer pain points into products. Five case files from six years in fintech: UPI, failed-payment recovery, settlement, term deposits and API banking."
     />
-    <link rel="canonical" href="https://www.swapnilmitkari.com/" />
-    <link rel="preload" href="/fonts/rozha.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/mukta-400.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- Day or night at the stall, by the visitor's own clock. Runs first so the right picture loads once. -->
-    <script>
-      (function () {
-        var d = new Date(), h = d.getHours() + d.getMinutes() / 60;
-        var tod = h >= 6.5 && h < 18.5 ? "day" : "night";
-        document.documentElement.dataset.tod = tod;
-        var l = document.createElement("link");
-        l.rel = "preload"; l.as = "image"; l.type = "image/avif"; l.fetchPriority = "high";
-        l.href = "/stall/" + (matchMedia("(max-width: 1023px)").matches ? "m-" : "") + tod + "-idle.avif";
-        document.head.appendChild(l);
-      })();
-    </script>
-    <!-- The first screen. Kept here so it paints before any script loads; src/components/Hero.jsx uses the same classes. -->
-    <style>
-      @font-face { font-family: "Rozha One"; src: url(/fonts/rozha.woff2) format("woff2"); font-display: swap; }
-      @font-face { font-family: "Rozha One"; src: url(/fonts/rozha-deva.woff2) format("woff2"); font-display: swap; unicode-range: U+0900-097F, U+200C-200D; }
-      @font-face { font-family: "Mukta"; font-weight: 400; src: url(/fonts/mukta-400.woff2) format("woff2"); font-display: swap; }
-      @font-face { font-family: "Mukta"; font-weight: 600; src: url(/fonts/mukta-600.woff2) format("woff2"); font-display: swap; }
-      @font-face { font-family: "Plex Mono"; src: url(/fonts/plexmono.woff2) format("woff2"); font-display: swap; }
-      body { margin: 0; background: #eef1e6; }
-      .hero { position: relative; display: flex; flex-direction: column; overflow: hidden; background: #15201a; color: #fbf6e9; font-family: Mukta, "Nirmala UI", system-ui, sans-serif; }
-      [data-tod="night"] .hero { background: #0b1013; }
-      .hero-copy { position: relative; z-index: 2; padding: 1.75rem 1.5rem 0; }
-      .hero h1 { margin: 0; text-wrap: balance; font: 400 clamp(2.9rem, 13.6vw, 4rem)/0.98 "Rozha One", Georgia, serif; }
-      .hero-sub { text-wrap: pretty; margin: 0.9rem 0 0; max-width: 31rem; font-size: 1.0625rem; line-height: 1.5; color: #f1e8d3; }
-      .stall { position: relative; z-index: 1; height: 96vw; max-height: 34rem; margin-top: -3.25rem; container-type: size; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 5.5rem, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 5.5rem, #000 90%, transparent); }
-      .scene { --r: 0.75; --w: max(100cqw, calc(100cqh * var(--r))); --h: calc(var(--w) / var(--r)); position: absolute; width: var(--w); height: var(--h); left: calc((100cqw - var(--w)) * 0.66); top: calc((100cqh - var(--h)) * 0.72); background: center / 100% 100% no-repeat; }
-      [data-tod="day"] .scene { background-image: url(/stall/m-day-idle.webp); background-image: image-set(url(/stall/m-day-idle.avif) type("image/avif"), url(/stall/m-day-idle.webp) type("image/webp")); }
-      [data-tod="night"] .scene { background-image: url(/stall/m-night-idle.webp); background-image: image-set(url(/stall/m-night-idle.avif) type("image/avif"), url(/stall/m-night-idle.webp) type("image/webp")); }
-      .hero-pay { position: relative; z-index: 2; padding: 0 1.5rem 1.75rem; }
-      .shell-pay { min-height: 17rem; }
-      @media (min-width: 640px) and (max-width: 1023px) { .hero-copy { padding: 3rem 2.5rem 0; } .hero-pay { padding: 0 2.5rem 2.5rem; } .stall { margin-top: -1rem; } }
-      @media (min-width: 1024px) {
-        .hero { height: clamp(37rem, calc(100svh - 4.25rem), 56rem); justify-content: center; }
-        .hero-copy, .hero-pay { width: 100%; max-width: 78rem; box-sizing: border-box; margin: 0 auto; padding: 0 2.5rem; }
-        .hero h1 { font-size: clamp(3.4rem, 6.1vw, 6rem); }
-        .hero-sub { font-size: 1.2rem; max-width: 29rem; }
-        .stall { position: absolute; inset: 0; height: auto; max-height: none; margin: 0; -webkit-mask-image: none; mask-image: none; }
-        .stall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 16, 13, 0.86) 0, rgba(12, 16, 13, 0.66) 34%, rgba(12, 16, 13, 0) 62%); }
-        .scene { --r: 1.7778; left: calc((100cqw - var(--w)) * 0.92); top: calc((100cqh - var(--h)) * 0.78); }
-        [data-tod="day"] .scene { background-image: url(/stall/day-idle.webp); background-image: image-set(url(/stall/day-idle.avif) type("image/avif"), url(/stall/day-idle.webp) type("image/webp")); }
-        [data-tod="night"] .scene { background-image: url(/stall/night-idle.webp); background-image: image-set(url(/stall/night-idle.avif) type("image/avif"), url(/stall/night-idle.webp) type("image/webp")); }
-      }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+    <link rel="canonical" href="https://swapnilmitkari.com/" />
     <meta property="og:type" content="profile" />
     <meta property="og:locale" content="en_IN" />
-    <meta property="og:url" content="https://www.swapnilmitkari.com/" />
+    <meta property="og:url" content="https://swapnilmitkari.com/" />
     <meta property="og:site_name" content="Swapnil Mitkari" />
     <meta property="og:title" content="Swapnil Mitkari · Product Manager, Payments" />
-    <meta property="og:description" content="I make payments go through. Pay ₹20 at the counter and hear what six years of payments work sounds like. UPI success 79% → 92%." />
-    <meta property="og:image" content="https://www.swapnilmitkari.com/og.png" />
+    <meta property="og:description" content="I turn customer pain into products that feel effortless. UPI success 79% → 92%, 8 lakh+ users, 15 payment systems. Watch the 1-minute film." />
+    <meta property="og:image" content="https://swapnilmitkari.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="A red shop soundbox on a chai counter, beside the line: I make payments go through. Swapnil Mitkari, Product Manager, Payments." />
+    <meta property="og:image:alt" content="Swapnil Mitkari, Product Manager. Mini Swapnil, a pixel character in a hard hat, beside the line: I turn customer pain into products that feel effortless." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Swapnil Mitkari · Product Manager, Payments" />
-    <meta name="twitter:description" content="I make payments go through. Pay ₹20 at the counter and listen." />
-    <meta name="twitter:image" content="https://www.swapnilmitkari.com/og.png" />
+    <meta name="twitter:description" content="I turn customer pain into products that feel effortless. Watch the 1-minute film." />
+    <meta name="twitter:image" content="https://swapnilmitkari.com/og.png" />
     <title>Swapnil Mitkari · Product Manager, Payments</title>
     <!-- Tells Google who this site is about, for a richer search result. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
-        "url": "https://www.swapnilmitkari.com/",
+        "url": "https://swapnilmitkari.com/",
         "mainEntity": {
           "@type": "Person",
           "name": "Swapnil Mitkari",
           "jobTitle": "Product Manager, Payments",
           "description": "Product manager in payments. Six years at RBL Bank, from trainee to AVP. UPI success lifted from 79% to 92%, 8 lakh+ customers reached.",
-          "url": "https://www.swapnilmitkari.com/",
-          "image": "https://www.swapnilmitkari.com/og.png",
+          "url": "https://swapnilmitkari.com/",
+          "image": "https://swapnilmitkari.com/og.png",
           "alumniOf": [
             { "@type": "CollegeOrUniversity", "name": "Masters' Union" },
             { "@type": "CollegeOrUniversity", "name": "Pune Institute of Computer Technology" },
@@ -98,18 +56,7 @@
     </script>
   </head>
   <body>
-    <div id="root">
-      <!-- Shown until React takes over, and to anyone without JavaScript. -->
-      <div style="height: 4.25rem"></div>
-      <section class="hero">
-        <div class="hero-copy">
-          <h1>I make payments go through.</h1>
-          <p class="hero-sub">I'm Swapnil Mitkari, a payments product manager. Six years at RBL Bank, from trainee to AVP. Now at Masters' Union.</p>
-        </div>
-        <div class="stall"><div class="scene"></div></div>
-        <div class="hero-pay shell-pay"></div>
-      </section>
-    </div>
+    <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

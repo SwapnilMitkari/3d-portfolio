@@ -8,11 +8,9 @@ import Reveal from "./Reveal";
 import PhoneStack from "./PhoneStack";
 import { experiments } from "../data/experiments";
 
-// Payments ideas lead; the other five wait behind a button.
-const featured = ["split", "refund", "emi"].map((scene) => experiments.find((e) => e.scene === scene));
+// The three phones fanned out in the hero card.
+const featured = ["split", "gate", "spice"].map((scene) => experiments.find((e) => e.scene === scene));
 const fan = ["-rotate-6 translate-y-6", "z-10 -mx-6 scale-105", "rotate-6 translate-y-6"];
-
-const others = experiments.filter((e) => !featured.includes(e));
 
 const rows = [
   ["What", "what"],
@@ -51,7 +49,7 @@ const ConceptSheet = ({ concept, onClose }) => {
         </div>
         <div className="p-7 sm:p-9">
           <div className="flex items-start justify-between gap-4">
-            <p className="flex items-center gap-2 text-sm font-semibold text-muted">
+            <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
               {logosFor[concept.brand] ? <BrandLogo id={concept.brand} /> : <span className="h-2.5 w-2.5 rounded-full" style={{ background: concept.tint }} />}
               Concept for {concept.brand}
             </p>
@@ -59,13 +57,13 @@ const ConceptSheet = ({ concept, onClose }) => {
               Close ✕
             </button>
           </div>
-          <h3 id="concept-title" className="mt-3 text-3xl font-serif font-normal">
+          <h3 id="concept-title" className="mt-3 text-3xl font-semibold tracking-tight">
             {concept.title}
           </h3>
           <dl className="mt-6 grid gap-5">
             {rows.map(([label, key]) => (
               <div key={key}>
-                <dt className={`text-sm font-semibold ${key === "ux" ? "text-accent" : "text-muted"}`}>
+                <dt className={`font-mono text-[11px] uppercase tracking-[0.18em] ${key === "ux" ? "text-accent" : "text-muted"}`}>
                   {key === "ux" ? "How the UX changes" : label}
                 </dt>
                 <dd className={`mt-1 leading-relaxed ${key === "ux" ? "text-lg font-medium" : "text-muted"}`}>{concept[key]}</dd>
@@ -81,7 +79,6 @@ const ConceptSheet = ({ concept, onClose }) => {
 
 const Playground = () => {
   const [open, setOpen] = useState(null);
-  const [all, setAll] = useState(false);
   const close = useCallback(() => setOpen(null), []);
 
   // On phones, stories open this section's popups while the section itself is hidden.
@@ -92,16 +89,27 @@ const Playground = () => {
   }, []);
 
   return (
-    <section id="playground" className="section !pt-0">
-      <Reveal className="overflow-hidden rounded-3xl bg-ink text-white">
+    <section id="playground" className="section">
+      <Reveal className="overflow-hidden rounded-[2rem] bg-ink text-white">
         <div className="grid items-center gap-6 p-6 sm:gap-10 sm:p-12 lg:grid-cols-[1fr_1.05fr]">
           <div className="min-w-0">
-                        <div className="mt-4 flex items-center gap-4 sm:mt-5 sm:block">
-              <h2 className="min-w-0 flex-1 text-[2.3rem] font-serif font-normal leading-none sm:text-6xl">Three payments ideas I would ship next.</h2>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/50">On the side · Playground</p>
+            <div className="mt-4 flex items-center gap-4 sm:mt-5 sm:block">
+              <h3 className="min-w-0 flex-1 text-[2.3rem] font-semibold leading-none tracking-tight sm:text-6xl">
+                Eight everyday apps, and what they <em className="font-serif font-normal text-accent">still miss.</em>
+              </h3>
             </div>
             <p className="mt-4 max-w-lg leading-relaxed text-white/70 sm:mt-6 sm:text-lg">
-              Concept screens for apps I use every week: a bill split at the counter, a refund you can watch, and an EMI that shows its full cost.
+              <span className="sm:hidden">Small everyday pains these apps still miss, and how I would fix them.</span>
+              <span className="hidden sm:inline">Concept screens for apps I use every day. Each one is a small pain these apps still miss, like the wrong pickup gate or a hidden EMI fee, and what I would change as their product manager.</span>
             </p>
+            <div className="mt-5 flex flex-wrap gap-1.5 font-mono text-xs sm:mt-8 sm:gap-2">
+              {["What it is", "Why it matters", "How the UX changes"].map((label, i) => (
+                <span key={label} className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] sm:px-3 sm:text-xs ${i === 2 ? "bg-accent" : "border border-white/25"}`}>
+                  {label}
+                </span>
+              ))}
+            </div>
           </div>
           {/* The same three phones on every screen. Phones get them scaled down, under the text. */}
           <div className="flex min-w-0 justify-center pb-8 pt-2 max-sm:-my-14 max-sm:scale-[0.62] max-[379px]:-my-16 max-[379px]:scale-[0.54]" aria-hidden="true">
@@ -116,13 +124,13 @@ const Playground = () => {
         </div>
 
         <PhoneStack
-          label="Concepts"
+          label="Eight concepts"
           dark
           className="px-7 pb-7 sm:p-0"
           gap="gap-3 sm:gap-px"
-          grid="sm:grid sm:grid-cols-3 sm:bg-white/10"
+          grid="sm:grid sm:grid-cols-4 sm:bg-white/10"
         >
-          {(all ? [...featured, ...others] : featured).map((e) => (
+          {experiments.map((e) => (
             <button
               key={e.brand}
               type="button"
@@ -130,9 +138,9 @@ const Playground = () => {
               data-track="Concept opened"
               data-track-label={e.brand}
               onClick={() => setOpen(e)}
-              className="group flex h-full w-full flex-col rounded-2xl bg-white/[0.06] p-5 text-left transition hover:bg-white/[0.1] focus-visible:bg-white/[0.1] focus-visible:outline-none sm:rounded-none sm:bg-ink sm:hover:bg-[#33201a]"
+              className="group flex h-full w-full flex-col rounded-2xl bg-white/[0.06] p-5 text-left transition hover:bg-white/[0.1] focus-visible:bg-white/[0.1] focus-visible:outline-none sm:rounded-none sm:bg-ink sm:hover:bg-[#1c1c1c]"
             >
-              <span className="flex h-6 items-center gap-2 text-sm font-semibold text-white/70">
+              <span className="flex h-6 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">
                 {logosFor[e.brand] ? (
                   <BrandLogo id={e.brand} size="sm" />
                 ) : (
@@ -141,14 +149,11 @@ const Playground = () => {
                 {!logosFor[e.brand] && <span>{e.brand}</span>}
               </span>
               <span className="mt-3 font-semibold leading-snug">{e.title}</span>
-              <span className="mt-2 flex-1 text-xs leading-relaxed text-white/75">{e.why}</span>
+              <span className="mt-2 flex-1 text-xs leading-relaxed text-white/55">{e.why}</span>
               <span className="mt-4 text-sm font-medium text-white/80 group-hover:text-white">See the concept →</span>
             </button>
           ))}
         </PhoneStack>
-        <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="block min-h-[3.25rem] w-full border-t border-white/15 font-semibold transition hover:bg-white hover:text-ink">
-          {all ? "Show only the payments ideas" : "Show five more, outside payments"}
-        </button>
       </Reveal>
       <p className="mt-3 text-xs text-muted">Speculative practice. Not affiliated with any of these brands. Logos belong to their companies.</p>
 

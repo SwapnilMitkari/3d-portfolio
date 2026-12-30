@@ -44,14 +44,14 @@ const Art = ({ type }) => {
               {veg}
             </span>
           ))}
-          <div className="relative z-10 w-full rounded-b-3xl rounded-t-md border-4 border-ink bg-[#d9a066] py-2 text-center font-mono text-xs font-bold text-ink">
+          <div className="relative z-10 w-full rounded-b-3xl rounded-t-md border-4 border-ink bg-[#d9a066] py-2 text-center font-mono text-[10px] font-bold uppercase tracking-wider text-ink">
             QuickFarm
           </div>
         </div>
         <div className="text-center">
-          <p className="text-3xl font-serif font-normal text-ink">180</p>
-          <p className="font-mono text-xs text-muted">customers · 3 weeks</p>
-          <p className="mt-2 rounded-full bg-[#d9fdd3] px-2 py-0.5 text-xs font-semibold text-green-800">Organic · at your door</p>
+          <p className="text-3xl font-semibold tracking-tight text-ink">180</p>
+          <p className="font-mono text-[10px] uppercase tracking-wider text-muted">customers · 3 weeks</p>
+          <p className="mt-2 rounded-full bg-[#d9fdd3] px-2 py-0.5 text-[10px] font-semibold text-green-800">Organic · at your door</p>
         </div>
       </div>
     );
@@ -82,7 +82,7 @@ const Art = ({ type }) => {
     return (
       <div className="flex h-full items-center justify-center gap-6 px-6">
         <div className="w-40 rounded-xl bg-surface p-3 shadow ring-1 ring-line">
-          <p className="font-mono text-xs text-muted">Employee view</p>
+          <p className="font-mono text-[10px] uppercase tracking-wider text-muted">Employee view</p>
           <p className="mt-1 text-sm font-semibold">Customer context</p>
           <div className="mt-2 grid gap-1">
             {range(3).map((i) => (
@@ -105,7 +105,7 @@ const Art = ({ type }) => {
       <span className="h-4 overflow-hidden rounded-full bg-surface ring-1 ring-line">
         <span className="habit-shrink block h-full rounded-full bg-accent" />
       </span>
-      <span className="flex justify-between font-mono text-xs text-muted">
+      <span className="flex justify-between font-mono text-[10px] text-muted">
         <span>before</span>
         <span>after · −72%</span>
       </span>
@@ -151,10 +151,15 @@ const Habits = () => {
   return (
     <section id="habits" className="section !pt-10">
       <Reveal className="grid gap-6 md:grid-cols-[auto_1fr] md:items-end md:gap-12">
-        <h2 className="title">How I work.</h2>
-        <blockquote className="max-w-2xl md:justify-self-end">
-          <p className="font-serif text-xl leading-snug">"{habitsQuote}"</p>
-          <footer className="mt-2 text-sm font-semibold text-muted">From my LinkedIn. Each habit below comes with the number it moved.</footer>
+        <div>
+          <p className="eyebrow">How I work</p>
+          <h3 className="title">
+            Six <em>habits.</em>
+          </h3>
+        </div>
+        <blockquote className="max-w-2xl border-l-4 border-accent pl-5 md:justify-self-end">
+          <p className="font-serif text-xl italic leading-snug">"{habitsQuote}"</p>
+          <footer className="mt-2 font-mono text-xs uppercase tracking-[0.18em] text-muted">From my LinkedIn · each habit below comes with the number it moved</footer>
         </blockquote>
       </Reveal>
 
@@ -178,10 +183,10 @@ const Habits = () => {
                   on ? "border-ink bg-surface text-ink shadow-sm before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-accent before:content-['']" : "border-line bg-paper/60 text-ink hover:border-ink"
                 }`}
               >
-                <span className="font-serif text-2xl leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-serif text-2xl italic leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-[15px] font-semibold leading-snug">
                   {h.title}
-                  {h.tag && <span className={`ml-2 whitespace-nowrap rounded-full bg-accent-soft text-accent2 px-2 py-0.5 align-middle font-mono text-xs font-medium`}>{h.tag}</span>}
+                  {h.tag && <span className={`ml-2 whitespace-nowrap rounded-full bg-accent-soft text-accent2 px-2 py-0.5 align-middle font-mono text-[10px] font-medium uppercase tracking-wide`}>{h.tag}</span>}
                 </span>
                 <span className={`whitespace-nowrap font-mono text-xs ${on ? "text-ink" : "text-muted"}`}>{h.metric}</span>
                 {/* While it cycles on its own, a thin bar shows when it moves on. */}
@@ -201,11 +206,11 @@ const Habits = () => {
             <Art type={habit.art} />
           </div>
           <div key={`text-${active}`} className="caption-in flex flex-1 flex-col p-6">
-            {habit.tag && <p className="mb-2 text-sm font-semibold text-accent2">{habit.tag} · QuickFarm</p>}
-            <h3 className="text-xl font-semibold leading-snug tracking-tight">{habit.title}</h3>
+            {habit.tag && <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-accent2">{habit.tag} · QuickFarm</p>}
+            <h4 className="text-xl font-semibold leading-snug tracking-tight">{habit.title}</h4>
             <p className="mt-2 flex-1 leading-relaxed text-muted">{habit.body}</p>
             <p className="mt-4 flex items-baseline gap-3 border-t border-line pt-4">
-              <span className="whitespace-nowrap text-4xl font-serif font-normal">{habit.metric}</span>
+              <span className="whitespace-nowrap text-4xl font-semibold tracking-tight">{habit.metric}</span>
               <span className="text-sm text-muted">{habit.metricLabel}</span>
             </p>
           </div>

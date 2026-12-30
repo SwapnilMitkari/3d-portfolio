@@ -1,31 +1,45 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-
-import Picture from "./Picture";
-import Reveal from "./Reveal";
 import useBackToClose from "./useBackToClose";
-import { receipt } from "../lib/stall";
+
+import Reveal from "./Reveal";
+import PhoneStack from "./PhoneStack";
+import VaultModal from "./VaultModal";
 import { caseFiles, quotes } from "../data/content";
+
+const pad = (n) => String(n).padStart(2, "0");
+
+// A blurred stand-in for a revenue figure that stays confidential. The real number is not in the page.
+const Masked = () => (
+  <span aria-label="Revenue figure kept confidential">
+    ₹
+    <span className="select-none blur-md" aria-hidden="true">
+      88 Cr+
+    </span>
+  </span>
+);
 
 // A recommendation in the person's own words. Only rendered once one is added in content.js.
 const Quote = ({ quote }) => (
-  <figure className="mt-10 rounded-2xl bg-paper p-6">
-    <blockquote className="font-serif text-xl leading-relaxed">“{quote.text}”</blockquote>
+  <figure className="mt-10 rounded-2xl border-l-4 border-accent bg-paper p-6">
+    <blockquote className="font-serif text-xl italic leading-relaxed text-ink">“{quote.text}”</blockquote>
     <figcaption className="mt-4 text-sm">
-      <a href={quote.link} target="_blank" rel="noreferrer" className="font-semibold underline-offset-4 hover:underline">
-        {quote.name}
-      </a>
+      {quote.link ? (
+        <a href={quote.link} target="_blank" rel="noreferrer" className="font-semibold text-ink underline-offset-4 hover:underline">
+          {quote.name}
+        </a>
+      ) : (
+        <span className="font-semibold text-ink">{quote.name}</span>
+      )}
       <span className="text-muted"> · {quote.role}</span>
+      {quote.relation && <span className="mt-1 block font-mono text-[11px] uppercase tracking-[0.14em] text-accent2">{quote.relation}</span>}
     </figcaption>
   </figure>
 );
 
-const CaseModal = ({ index, onClose, onNext }) => {
-  const study = caseFiles[index];
-  const next = caseFiles[(index + 1) % caseFiles.length];
+const CaseModal = ({ study, index, onClose, onVault }) => {
   useBackToClose(onClose);
   const closeRef = useRef(null);
-  const sheetRef = useRef(null);
 
   useEffect(() => {
     const previous = document.body.style.overflow;
@@ -39,165 +53,167 @@ const CaseModal = ({ index, onClose, onNext }) => {
     };
   }, [onClose]);
 
-  useEffect(() => {
-    sheetRef.current?.scrollTo(0, 0);
-    receipt.add(`${study.product} case`, study.metric);
-  }, [study]);
-
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/70 sm:items-center sm:p-6" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/60 backdrop-blur-sm sm:items-center sm:p-6" onClick={onClose}>
       <article
-        ref={sheetRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={`case-${study.id}-title`}
-        className="relative max-h-[94vh] w-full min-w-0 max-w-4xl overflow-y-auto rounded-t-3xl bg-surface shadow-2xl sm:rounded-3xl"
+        className="max-h-[92vh] w-full min-w-0 max-w-3xl overflow-y-auto rounded-t-3xl bg-surface p-7 shadow-2xl sm:rounded-3xl sm:p-10"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex h-0 justify-end">
-          <button ref={closeRef} type="button" onClick={onClose} className="m-4 h-11 rounded-md bg-surface px-4 text-sm font-semibold shadow-lg hover:bg-lamp">
-            Close
+        <div className="flex items-start justify-between gap-6">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
+            Case {pad(index + 1)} · {study.org} · {study.product}
+          </p>
+          <button ref={closeRef} type="button" onClick={onClose} className="rounded-full border border-line px-3 py-1 text-sm hover:border-ink">
+            Close ✕
           </button>
         </div>
-        <Picture key={study.cover} name={study.cover} alt={study.alt} eager sizes="(min-width: 960px) 896px, 100vw" className="aspect-[16/9] w-full object-cover" />
 
-        <div className="p-6 sm:p-10">
-          <p className="font-semibold text-muted">
-            {study.org} · {study.product}
-          </p>
-          <h3 id={`case-${study.id}-title`} className="mt-2 max-w-2xl font-serif text-3xl leading-tight sm:text-[2.75rem]">
-            {study.hook}
-          </h3>
+        <h3 id={`case-${study.id}-title`} className="mt-5 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+          {study.hook}
+        </h3>
 
-          <dl className="mt-7 grid gap-4 border-y border-line py-5 sm:grid-cols-3">
-            {[
-              ["Role", study.role],
-              ["When", study.period],
-              ["Scope", study.scope],
-            ].map(([label, value]) => (
-              <div key={label}>
-                <dt className="text-sm text-muted">{label}</dt>
-                <dd className="font-semibold leading-snug">{value}</dd>
+        <dl className="mt-8 grid gap-4 rounded-2xl bg-paper p-5 text-sm sm:grid-cols-3">
+          {[
+            ["Role", study.role],
+            ["When", study.period],
+            ["Scope", study.scope],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">{label}</dt>
+              <dd className="mt-1 font-medium">{value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <section className="mt-10">
+          <h4 className="font-serif text-3xl italic text-accent">The pain point</h4>
+          <p className="mt-3 text-lg leading-relaxed text-muted">{study.problem}</p>
+        </section>
+
+        <section className="mt-10">
+          <h4 className="font-serif text-3xl italic text-accent">What I did</h4>
+          <ol className="mt-4 grid gap-4">
+            {study.steps.map((step, i) => (
+              <li key={step} className="flex gap-4">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-xs text-white">{i + 1}</span>
+                <span className="leading-relaxed">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="mt-10">
+          <h4 className="font-serif text-3xl italic text-accent">What changed</h4>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {study.results.map((result) => (
+              <div key={result.label} className="rounded-2xl border border-line p-5">
+                <p className="text-4xl font-semibold tracking-tight">{result.hidden ? <Masked /> : result.value}</p>
+                <p className="mt-2 text-sm text-muted">{result.label}</p>
+                {result.hidden && <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">🔒 Kept in the vault</p>}
               </div>
             ))}
-          </dl>
-
-          <div className="mt-8 grid gap-10 md:grid-cols-[1.35fr_1fr]">
-            <div>
-              <h4 className="font-serif text-2xl">The problem</h4>
-              <p className="mt-2 text-lg leading-relaxed">{study.problem}</p>
-              <h4 className="mt-8 font-serif text-2xl">What I did</h4>
-              <ul className="mt-3 grid gap-3">
-                {study.steps.map((step) => (
-                  <li key={step} className="border-l-2 border-accent pl-4 text-lg leading-relaxed">
-                    {step}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-serif text-2xl">What changed</h4>
-              <dl className="mt-3 grid gap-5">
-                {study.results.map((result) => (
-                  <div key={result.label} className="flex flex-col-reverse border-b border-line pb-4">
-                    <dt className="mt-1 leading-snug text-muted">{result.label}</dt>
-                    <dd className="font-serif text-4xl leading-none text-accent">{result.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
           </div>
+        </section>
 
-          {quotes[study.id] && <Quote quote={quotes[study.id]} />}
+        {quotes[study.id] && <Quote quote={quotes[study.id]} />}
 
-          <button type="button" onClick={onNext} className="mt-10 flex w-full items-center justify-between gap-4 rounded-2xl bg-paper p-5 text-left transition hover:bg-accent-soft">
-            <span>
-              <span className="block text-sm text-muted">Next case</span>
-              <span className="block font-serif text-2xl leading-tight">{next.product}</span>
-            </span>
-            <span className="text-2xl" aria-hidden="true">→</span>
+        {study.confidential && (
+          <button type="button" data-cursor="peek" onClick={onVault} className="mt-6 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition hover:bg-accent">
+            See the real numbers 🔒
           </button>
+        )}
+
+        <div className="mt-8 flex flex-wrap gap-2">
+          {study.tags.map((tag) => (
+            <span key={tag} className="chip">
+              {tag}
+            </span>
+          ))}
         </div>
       </article>
     </div>
   );
 };
 
-// The UPI cover shows both states of the same box: before, and four months later.
-const BeforeAfter = ({ study }) => {
-  const [after, setAfter] = useState(true);
-  return (
-    <>
-      <Picture name={study.cover} alt={study.alt} sizes="(min-width: 1024px) 60vw, 100vw" className="case-img" />
-      <div className={`absolute inset-0 transition-opacity duration-500 ${after ? "opacity-0" : ""}`} aria-hidden={after}>
-        <Picture name="upi-red" alt="The same soundbox glowing red, its display reading 79%" sizes="(min-width: 1024px) 60vw, 100vw" className="case-img" />
-      </div>
-      <div className="absolute right-4 top-4 z-20 flex rounded-md bg-ink p-1 text-sm font-semibold text-white" role="group" aria-label="Compare UPI success">
-        {[
-          ["Before", false],
-          ["After", true],
-        ].map(([label, value]) => (
-          <button key={label} type="button" aria-pressed={after === value} onClick={() => setAfter(value)} className={`min-h-[2.5rem] rounded px-4 transition ${after === value ? "bg-[#fbf6e9] text-ink" : "hover:text-lamp"}`}>
-            {label}
-          </button>
-        ))}
-      </div>
-    </>
-  );
-};
-
-const Card = ({ study, wide, onOpen }) => (
-  <Reveal as="article" className={`case group relative overflow-hidden rounded-3xl bg-surface ${wide ? "md:col-span-2 lg:grid lg:grid-cols-[1.55fr_1fr]" : "flex flex-col"}`}>
-    <div className={`relative overflow-hidden bg-ink ${wide ? "aspect-[16/10] lg:aspect-auto lg:min-h-[30rem]" : "aspect-[16/10]"}`}>
-      {study.id === "upi" ? <BeforeAfter study={study} /> : <Picture name={study.cover} alt={study.alt} sizes={wide ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 768px) 50vw, 100vw"} className="case-img" />}
-    </div>
-    <div className={`flex flex-1 flex-col p-6 sm:p-8 ${wide ? "lg:justify-between lg:p-10" : ""}`}>
-      <div>
-        <p className="font-semibold text-muted">
-          {study.product} · {study.period.match(/\d{4}$/)[0]}
-        </p>
-        <h3 className={`mt-2 font-serif leading-[1.12] ${wide ? "text-3xl lg:text-[2.6rem]" : "text-2xl sm:text-3xl"}`}>
-          <button type="button" data-track="Case opened" data-track-label={study.product} onClick={onOpen} className="text-left after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none">
-            {study.hook}
-          </button>
-        </h3>
-      </div>
-      <div className="mt-6 flex items-end justify-between gap-4">
-        <p>
-          <span className="block font-serif text-4xl leading-none text-accent sm:text-5xl">{study.metric}</span>
-          <span className="mt-1.5 block text-muted">{study.metricNote}</span>
-        </p>
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-ink text-xl text-white transition group-hover:bg-accent" aria-hidden="true">
-          →
-        </span>
-      </div>
-    </div>
-  </Reveal>
-);
-
 const CaseFiles = () => {
-  const [open, setOpen] = useState(null);
-  const close = useCallback(() => setOpen(null), []);
+  const [openIndex, setOpenIndex] = useState(null);
+  const [vaultIndex, setVaultIndex] = useState(null);
+  const closeCase = useCallback(() => setOpenIndex(null), []);
+  const closeVault = useCallback(() => setVaultIndex(null), []);
+  const openVault = useCallback(() => {
+    setVaultIndex(openIndex);
+    setOpenIndex(null);
+  }, [openIndex]);
 
-  // The chat, the summary and the stories can open a case too.
+  // On phones, stories open this section's popups while the section itself is hidden.
   useEffect(() => {
-    const on = (e) => setOpen(e.detail?.index ?? 0);
+    const on = (e) => setOpenIndex(e.detail?.index ?? 0);
     window.addEventListener("case:open", on);
     return () => window.removeEventListener("case:open", on);
   }, []);
 
   return (
-    <section id="work" className="section">
-      <Reveal>
-        <h2 className="title">Six problems, and what changed.</h2>
-        <p className="lede">Every case starts with a customer or a shopkeeper who was stuck. Open one to see what I did about it.</p>
+    <section id="work" className="section !pt-10">
+      <Reveal className="overflow-hidden rounded-[2rem] bg-ink text-white">
+        <div className="grid gap-8 p-7 sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/50">Selected work · RBL Bank</p>
+            <h3 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+              Five products, each built from a customer <em className="font-serif font-normal text-accent">pain.</em>
+            </h3>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/70">Pick any case to see the pain, what I did and what changed. Each one takes about two minutes to read.</p>
+          </div>
+          <dl className="grid grid-cols-3 gap-2 sm:gap-3">
+            {[
+              ["79→92%", "UPI success"],
+              ["320+", "APIs for partners"],
+              ["8 lakh+", "customers reached"],
+            ].map(([value, label]) => (
+              <div key={label} className="min-w-0 rounded-2xl bg-white/[0.06] p-3 sm:p-4">
+                <dt className="sr-only">{label}</dt>
+                <dd className="whitespace-nowrap text-lg font-semibold tracking-tight min-[380px]:text-xl sm:text-3xl">{value}</dd>
+                <dd className="mt-1 text-xs text-white/60">{label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <PhoneStack
+          label="Five case files"
+          dark
+          className="px-7 pb-7 sm:p-0"
+          gap="gap-3 sm:gap-px"
+          grid="sm:grid sm:grid-cols-2 sm:bg-white/10 lg:grid-cols-5"
+        >
+          {caseFiles.map((study, index) => (
+            <button
+              key={study.id}
+              type="button"
+              data-cursor="open"
+              data-tour={index === 0 ? "case-1" : undefined}
+              data-track="Case opened"
+              data-track-label={study.product}
+              onClick={() => setOpenIndex(index)}
+              className="group flex h-full w-full flex-col rounded-2xl bg-white/[0.06] p-5 text-left transition hover:bg-white/[0.1] focus-visible:bg-white/[0.1] focus-visible:outline-none sm:rounded-none sm:bg-ink sm:p-6 sm:hover:bg-[#1c1c1c]"
+            >
+              <span className="flex items-center justify-between font-mono text-[11px] text-white/50">
+                <span>Case {pad(index + 1)}</span>
+                {study.confidential && <span aria-label="Revenue kept confidential">🔒</span>}
+              </span>
+              <span className="mt-4 text-lg font-semibold leading-snug">{study.product}</span>
+              <span className="mt-2 flex-1 text-sm leading-relaxed text-white/60">{study.pain}</span>
+              <span className="mt-5 text-3xl font-semibold tracking-tight text-accent">{study.confidential ? <Masked /> : study.metric}</span>
+              <span className="mt-4 text-sm font-medium text-white/80 group-hover:text-white">Open the case →</span>
+            </button>
+          ))}
+        </PhoneStack>
       </Reveal>
-      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:gap-7">
-        {caseFiles.map((study, i) => (
-          <Card key={study.id} study={study} wide={study.id === "upi" || study.id === "pos"} onOpen={() => setOpen(i)} />
-        ))}
-      </div>
-      {open !== null && createPortal(<CaseModal index={open} onClose={close} onNext={() => setOpen((open + 1) % caseFiles.length)} />, document.body)}
+
+      {openIndex !== null && createPortal(<CaseModal study={caseFiles[openIndex]} index={openIndex} onClose={closeCase} onVault={openVault} />, document.body)}
+      {vaultIndex !== null && createPortal(<VaultModal caseTitle={caseFiles[vaultIndex].product} onClose={closeVault} />, document.body)}
     </section>
   );
 };
