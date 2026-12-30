@@ -314,7 +314,9 @@ const BreakPayment = () => {
 
   return (
     <section id="break" ref={wrap} data-three={three} className="machine relative scroll-mt-14" aria-label="UPI simulator">
-      <canvas ref={canvas} className={`machine-stage ${pin3d}`} role="img" aria-label="A 3D payment machine that follows the payment. Drag to turn it." />
+      <div className="machine-hold">
+        <canvas ref={canvas} className={`machine-stage ${pin3d}`} role="img" aria-label="A 3D payment machine that follows the payment. Drag to turn it." />
+      </div>
 
       <p className="machine-wait font-mono text-xs text-muted" aria-hidden="true">
         Setting up the machine
@@ -456,6 +458,7 @@ const BreakPayment = () => {
 
       {/* Inside the machine: each part stands for a product */}
       <div ref={secB} className="machine-b relative">
+        <div className="machine-stay">
         <div className={`${pin3d} overflow-clip`}>
           <h3 className="sr-only">Inside the machine: six products I worked on</h3>
           <svg ref={lines} className="machine-lines" aria-hidden="true">
@@ -504,11 +507,12 @@ const BreakPayment = () => {
             </button>
           </div>
         </div>
+        </div>
       </div>
 
       <div ref={secC} className="machine-c relative">
         <div className={`${pin3d} mx-auto flex max-w-6xl items-end px-6 pb-10 sm:items-center sm:px-10 sm:pb-0`}>
-          <div className="machine-end w-full sm:ml-auto sm:max-w-md">
+          <div className="machine-end w-full max-sm:pr-12 sm:ml-auto sm:max-w-md">
             <h3 className="text-[2.3rem] font-semibold leading-none tracking-tight sm:text-6xl">
               All six, back in <em className="sm:block font-serif font-normal text-accent">one.</em>
             </h3>

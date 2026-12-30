@@ -192,7 +192,7 @@ const CaseFiles = () => {
             </h3>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/70">Pick any case to see the pain, what I did and what changed. Each one takes about two minutes to read.</p>
           </div>
-          <dl className="grid grid-cols-3 gap-2 sm:gap-3">
+          <dl className="grid grid-cols-[1.25fr_1fr_1.1fr] gap-2 sm:gap-3">
             {[
               ["79→92%", "UPI success"],
               ["320+", "APIs for partners"],
@@ -200,7 +200,7 @@ const CaseFiles = () => {
             ].map(([value, label]) => (
               <div key={label} className="min-w-0 rounded-2xl bg-white/[0.06] p-3 sm:p-4">
                 <dt className="sr-only">{label}</dt>
-                <dd className="whitespace-nowrap text-lg font-semibold tracking-tight min-[380px]:text-xl sm:text-2xl xl:text-[1.7rem]">
+                <dd className="whitespace-nowrap text-lg font-semibold tracking-tight min-[380px]:text-xl sm:text-2xl lg:text-xl xl:text-2xl">
                   <Count>{value}</Count>
                 </dd>
                 <dd className="mt-1 text-xs text-white/60">{label}</dd>
