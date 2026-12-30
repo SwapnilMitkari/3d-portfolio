@@ -6,6 +6,10 @@
         {
             "source": "/((?!api/)[^.]*)",
             "destination": "/"
+        },
+        {
+            "source": "/_vercel/insights/script.js",
+            "destination": "/"
         }
     ],
     "functions": {
