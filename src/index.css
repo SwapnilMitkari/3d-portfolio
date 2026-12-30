@@ -5,34 +5,43 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
 }
 
 body {
   @apply bg-paper text-ink font-sans antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection {
+  background: #ffb45e;
+  color: #21120d;
+}
+
+:focus-visible {
+  outline: 3px solid #ffb45e;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #21120d;
 }
 
 @layer components {
   .section {
-    @apply mx-auto max-w-6xl px-6 py-14 sm:px-10 sm:py-20;
+    @apply mx-auto max-w-[78rem] px-6 py-16 sm:px-10 sm:py-24;
   }
 
-  /* Small label above a section title, e.g. "— SELECTED WORK" */
-  .eyebrow {
-    @apply flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-muted before:h-px before:w-6 before:bg-muted before:content-[''];
-  }
-
-  /* Section title: sans, with one word in serif italic via <em> */
   .title {
-    @apply mt-4 text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl;
+    @apply font-serif text-5xl font-normal leading-[1.02] sm:text-6xl lg:text-7xl;
   }
 
-  .title em {
-    @apply font-serif font-normal italic text-accent;
+  .lede {
+    @apply mt-4 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl;
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold text-muted;
   }
 
   .btn-dark {
-    @apply inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition hover:bg-accent;
+    @apply inline-flex min-h-[2.75rem] items-center gap-2 rounded-md bg-ink px-5 text-[15px] font-semibold text-white transition hover:bg-accent;
   }
 
   .btn-light {
@@ -69,74 +78,6 @@ body {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
   }
-}
-
-/* Avatar (see src/components/Avatar.jsx) */
-.avatar-bob {
-  animation: avatar-bob 3.2s ease-in-out infinite;
-}
-
-/* Pixel mascot: glancing pupils and a blink */
-.pixel-look {
-  animation: pixel-look 5s steps(1) infinite;
-}
-
-.pixel-blink {
-  opacity: 0;
-  animation: pixel-blink 4.6s steps(1) infinite;
-}
-
-@keyframes avatar-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-
-@keyframes pixel-look {
-  0%, 45% { transform: translateX(0); }
-  50%, 75% { transform: translateX(1px); }
-  80%, 100% { transform: translateX(0); }
-}
-
-@keyframes pixel-blink {
-  0%, 93% { opacity: 0; }
-  94%, 97% { opacity: 1; }
-  98%, 100% { opacity: 0; }
-}
-
-/* Guide pill spinner in the nav */
-.guide-ring {
-  animation: guide-spin 1.6s linear infinite;
-}
-
-@keyframes guide-spin {
-  to { transform: rotate(360deg); }
-}
-
-/* "Why?" chain in the story (see src/components/StoryPlayer.jsx) */
-.flow-node {
-  @apply h-3.5 w-3.5 rounded-full border-2 border-accent bg-surface;
-  animation: flow-pulse 4.5s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 1.1s);
-}
-
-.flow-dot {
-  @apply absolute h-2 w-2 rounded-full bg-accent;
-  top: 50%;
-  margin-top: -4px;
-  animation: flow-move 4.5s linear infinite;
-  animation-delay: calc(var(--i) * -1.5s);
-}
-
-@keyframes flow-pulse {
-  0%, 100% { background-color: #fff; }
-  12%, 24% { background-color: #e1262d; }
-}
-
-@keyframes flow-move {
-  0% { left: 4%; opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { left: 94%; opacity: 0; }
 }
 
 /* Habit illustrations (see src/components/Habits.jsx) */
@@ -277,7 +218,7 @@ body {
 }
 
 .story-fail {
-  background-color: #e1262d;
+  background-color: #c8201a;
 }
 
 .story-shake {
@@ -307,7 +248,7 @@ body {
 }
 
 @keyframes story-light {
-  to { background-color: #e1262d; }
+  to { background-color: #c8201a; }
 }
 
 @keyframes story-tap {
@@ -349,47 +290,13 @@ body {
   }
 }
 
-/* Vault card (see src/components/VaultModal.jsx) */
-.vault-in {
-  animation: vault-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
-}
-
-.vault-dial {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: vault-dial 0.6s ease-in-out both;
-}
-
-.vault-peek {
-  animation: vault-peek 0.5s ease 0.9s both;
-}
-
-@keyframes vault-in {
-  from { opacity: 0; transform: scale(0.85) rotate(-2deg); }
-}
-
-@keyframes vault-dial {
-  0% { transform: rotate(0deg); }
-  70% { transform: rotate(-300deg); }
-  100% { transform: rotate(-270deg); }
-}
-
-@keyframes vault-peek {
-  from { opacity: 0; transform: translateY(16px); }
-}
-
-/* Background rings turn very slowly (see src/components/Backdrop.jsx) */
-.backdrop-spin {
-  animation: guide-spin 240s linear infinite;
-}
-
 /* A ring that keeps pinging around a play button, to draw the eye */
 .cta-ping::after {
   content: "";
   position: absolute;
   inset: -4px;
   border-radius: 9999px;
-  border: 2px solid #e1262d;
+  border: 2px solid #c8201a;
   animation: cta-ping 1.8s ease-out infinite;
   pointer-events: none;
 }
@@ -397,191 +304,6 @@ body {
 @keyframes cta-ping {
   0% { transform: scale(0.9); opacity: 0.8; }
   100% { transform: scale(1.6); opacity: 0; }
-}
-
-/* The "Psst!" nudge above the story card */
-.nudge-in {
-  animation: nudge-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both, nudge-bob 2.4s ease-in-out 0.6s infinite;
-}
-
-@keyframes nudge-in {
-  from { opacity: 0; transform: translateY(10px) scale(0.9); }
-}
-
-@keyframes nudge-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
-
-/* Guided tour (see src/components/Navbar.jsx) */
-.tour-in {
-  animation: tour-in 0.35s ease both;
-}
-
-.tour-text {
-  animation: story-in 0.4s ease both;
-}
-
-.tour-progress {
-  animation-name: story-progress;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
-}
-
-.tour-spot {
-  outline: 2px dashed #e1262d;
-  outline-offset: 10px;
-  border-radius: 1.5rem;
-  transition: outline-offset 0.3s ease;
-}
-
-@keyframes tour-in {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tour-progress {
-    animation-duration: 5000ms !important;
-  }
-}
-
-/* Custom ring cursor (see src/components/Cursor.jsx) */
-.has-cursor,
-.has-cursor * {
-  cursor: none !important;
-}
-
-.cur {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 100;
-  pointer-events: none;
-}
-
-.cur.off {
-  opacity: 0;
-}
-
-.cur-ring {
-  position: absolute;
-  left: -11px;
-  top: -11px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 2px solid #111;
-  box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff;
-  transition: left 0.18s ease, top 0.18s ease, width 0.18s ease, height 0.18s ease, border-color 0.18s, transform 0.12s;
-}
-
-.cur.hov .cur-ring {
-  left: -17px;
-  top: -17px;
-  width: 34px;
-  height: 34px;
-  border-color: #e1262d;
-}
-
-.cur.down .cur-ring {
-  transform: scale(0.82);
-}
-
-.cur-pill {
-  position: absolute;
-  left: 26px;
-  top: 24px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px 5px 8px;
-  border-radius: 999px;
-  background: #111;
-  color: #fff;
-  font: 600 13px/1.2 Inter, system-ui, sans-serif;
-  white-space: nowrap;
-  box-shadow: 0 0 0 2px #fff, 0 4px 14px rgba(0, 0, 0, 0.28);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(4px) scale(0.96);
-  transition: opacity 0.15s, transform 0.18s ease, visibility 0s linear 0.15s;
-}
-
-.cur.hov.hasv .cur-pill {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition: opacity 0.15s, transform 0.18s ease, visibility 0s;
-}
-
-.cur.fl .cur-pill {
-  left: auto;
-  right: 26px;
-}
-
-.cur.fb .cur-pill {
-  top: auto;
-  bottom: 24px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cur * {
-    transition: none !important;
-  }
-}
-
-/* Builder mascot: the hammer swings, lands on the MVP brick, sparks fly (see Avatar.jsx) */
-.build-hammer {
-  transform-box: view-box;
-  transform-origin: 20px 19.6px;
-  animation: build-swing 1.4s ease-in-out infinite;
-}
-
-.build-sparks {
-  opacity: 0;
-  animation: build-sparks 1.4s steps(1) infinite;
-}
-
-.build-brick {
-  transform-box: view-box;
-  transform-origin: 28.5px 27px;
-  animation: build-brick 1.4s ease-out infinite;
-}
-
-@keyframes build-swing {
-  0%, 45% { transform: rotate(-42deg); }
-  68% { transform: rotate(5deg); }
-  76% { transform: rotate(-3deg); }
-  100% { transform: rotate(-42deg); }
-}
-
-@keyframes build-sparks {
-  0%, 67% { opacity: 0; }
-  68%, 80% { opacity: 1; }
-  81%, 100% { opacity: 0; }
-}
-
-@keyframes build-brick {
-  0%, 67% { transform: scaleY(1); }
-  70% { transform: scaleY(0.9); }
-  80%, 100% { transform: scaleY(1); }
-}
-
-/* With reduced motion, the hammer rests on the brick instead of freezing mid-air */
-@media (prefers-reduced-motion: reduce) {
-  .build-hammer { animation: none; transform: rotate(-12deg); }
-  .build-sparks { animation: none; opacity: 0; }
-  .build-brick { animation: none; }
-}
-
-/* Floating "Who was it built for?" pill for first-time visitors (see Hero.jsx) */
-.pill-up {
-  animation: pill-up 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
-}
-
-@keyframes pill-up {
-  from { opacity: 0; transform: translateY(24px); }
 }
 
 /* Habits: maintenance cost bar shrinking by 72% (see Habits.jsx) */
@@ -593,15 +315,6 @@ body {
 @keyframes habit-shrink {
   0%, 15% { width: 100%; }
   85%, 100% { width: 28%; }
-}
-
-/* Name sides in the hero: letters drop in one by one (see NameSides.jsx) */
-.side-letter {
-  animation: side-letter 0.35s cubic-bezier(0.2, 1.3, 0.4, 1) both;
-}
-
-@keyframes side-letter {
-  from { opacity: 0; transform: translateY(0.35em) rotate(6deg); }
 }
 
 /* QuickFarm habit: vegetables dropping into the basket (see Habits.jsx) */
@@ -618,33 +331,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .veg-drop { animation: none; transform: translateY(70px); opacity: 1; }
-}
-
-/* Keep the floating story pill out of the way while any pop-up is open */
-body:has([aria-modal="true"]) .pill-up,
-body:has([data-tour-panel]) .pill-up {
-  display: none;
-}
-
-/* Mini Swapnil's first-visit greeting (see Greeter in src/components/Navbar.jsx) */
-.greeter-in { animation: greeter-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
-.greeter-wave { animation: greeter-wave 1.6s ease-in-out 0.5s 3; transform-origin: 70% 70%; }
-.guide-face::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 9999px;
-  border: 2px solid #e1262d;
-  animation: guide-face 2s ease-out infinite;
-}
-@keyframes greeter-in { from { opacity: 0; transform: translateY(-12px) scale(0.95); } to { opacity: 1; transform: none; } }
-@media (min-width: 640px) {
-  @keyframes greeter-in { from { opacity: 0; transform: translate(-50%, -12px) scale(0.95); } to { opacity: 1; transform: translate(-50%, 0); } }
-}
-@keyframes greeter-wave { 0%, 60%, 100% { transform: rotate(0); } 15%, 45% { transform: rotate(18deg); } 30% { transform: rotate(-10deg); } }
-@keyframes guide-face { 0% { transform: scale(0.9); opacity: 0.9; } 100% { transform: scale(1.5); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  .greeter-in, .greeter-wave, .guide-face::after { animation: none; }
 }
 
 /* Nothing may widen the page on phones: browsers zoom out to fit when something pokes past the edge. */
@@ -670,7 +356,7 @@ html {
   appearance: none;
   height: 4px;
   border-radius: 999px;
-  background: linear-gradient(to right, #E1262D var(--p, 0%), rgba(255, 255, 255, 0.25) var(--p, 0%));
+  background: linear-gradient(to right, #C8201A var(--p, 0%), rgba(255, 255, 255, 0.25) var(--p, 0%));
   cursor: pointer;
 }
 .film-seek::-webkit-slider-thumb {
@@ -775,4 +461,59 @@ html {
 @keyframes habit-timer {
   from { width: 0; }
   to { width: 100%; }
+}
+
+/* The counter (layout and first image live in index.html; see src/components/Hero.jsx) */
+.scene { transition: transform 0.5s ease-out; }
+.scene-light { position: absolute; inset: 0; height: 100%; width: 100%; max-width: none; opacity: 0; transition: opacity 0.45s ease; }
+.scene-light.is-on { opacity: 1; transition-duration: 0.12s; }
+.scene-screen {
+  position: absolute; left: 47.2%; top: 61.8%; width: 32.3%; height: 6.8%;
+  display: flex; align-items: center; justify-content: center; container-type: size;
+  font-family: "Plex Mono", ui-monospace, monospace; color: #ffc46b; text-shadow: 0 0 0.5em currentColor; pointer-events: none; white-space: nowrap;
+}
+.scene-screen > span { font-size: 58cqh; line-height: 1; }
+.scene-screen.is-green { color: #6dffab; }
+.scene-screen.is-red { color: #ff7a63; }
+.scene-box { position: absolute; left: 38.5%; top: 33.5%; width: 49%; height: 38.5%; border-radius: 12%; }
+@media (min-width: 1024px) {
+  .scene-screen { left: 69.06%; top: 73.2%; width: 16.8%; height: 8.4%; }
+  .scene-box { left: 63.4%; top: 38.5%; width: 26%; height: 47.5%; }
+  .scene-box, .scene-screen { z-index: 1; }
+  .stall { z-index: auto; }
+}
+.screen-in { animation: screen-in 0.5s steps(2) both; }
+@keyframes screen-in { 0% { opacity: 0; } 30% { opacity: 1; } 50% { opacity: 0.2; } 100% { opacity: 1; } }
+
+.till {
+  min-height: 2.9rem; padding: 0 1rem; border-radius: 6px; font-family: "Rozha One", Georgia, serif; font-size: 1.25rem; line-height: 1;
+  color: #fbf6e9; border: 1px solid rgba(251, 246, 233, 0.55); background: rgba(12, 16, 13, 0.35); transition: background-color 0.15s, color 0.15s, transform 0.1s;
+}
+.till:hover, .till.is-paid { background: #ffb45e; border-color: #ffb45e; color: #21120d; }
+.till:active { transform: translateY(2px); }
+
+.case-img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (hover: hover) { .case:hover .case-img { transform: scale(1.03); } }
+.case:focus-within { outline: 3px solid #21120d; outline-offset: 4px; }
+
+.rate-seek { height: 10px; background: linear-gradient(to right, #ffb45e var(--p, 0%), rgba(255, 255, 255, 0.3) var(--p, 0%)); }
+.rate-seek::-webkit-slider-thumb { height: 34px; width: 34px; border: 5px solid #fbf6e9; background: #c8201a; }
+.rate-seek::-moz-range-thumb { height: 26px; width: 26px; border: 5px solid #fbf6e9; background: #c8201a; }
+
+/* The passbook prints line by line the first time it is seen. */
+.passbook { background: #fbfbf6; border: 1px solid #b9c4ab; border-radius: 8px; overflow: hidden; }
+.reveal.passbook { transform: none; }
+.reveal.passbook .print { opacity: 0; }
+.reveal.passbook.is-in .print { animation: print 0.45s steps(14) forwards; animation-delay: calc(0.2s + var(--i) * 0.16s); }
+@keyframes print { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+.stamp { display: inline-block; border: 3px double #a01711; border-radius: 6px; padding: 0.5rem 0.9rem; font-family: "Rozha One", Georgia, serif; font-size: 1.25rem; line-height: 1.1; color: #a01711; mix-blend-mode: multiply; }
+
+.receipt {
+  font-family: "Plex Mono", ui-monospace, monospace; background: #fffef8; color: #21120d; padding: 2rem 1.5rem 2.25rem;
+  --z: 10px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene, .scene-light, .case-img, .till { transition: none; }
+  .reveal.passbook .print { opacity: 1; animation: none; }
 }

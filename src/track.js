@@ -36,7 +36,6 @@ export const installTracking = () => {
   const on = (event, name, pick) => window.addEventListener(event, (e) => track(name, pick?.(e)));
   on("quick:open", "60-second view opened");
   on("chat:open", "Chat opened");
-  on("tour:start", "Tour started", () => ({ device: phone() ? "phone" : "desktop" }));
   on("story:open", "Film opened");
   on("stories:open", "Stories opened", (e) => ({ chapter: e.detail?.chapter || "all" }));
   // Opened from inside a phone story.

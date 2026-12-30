@@ -26,11 +26,16 @@ export const profile = {
     encodeURIComponent("swapnil.mitkari2027@mastersunion.org"),
 };
 
-// The three numbers in the hero, so the proof is visible before anyone scrolls.
-export const proof = [
-  { value: "79→92%", label: "UPI payment success, in 4 months", href: "#work" },
-  { value: "₹197 Cr+", label: "Business impact at RBL Bank", href: "#work" },
-  { value: "320+", label: "APIs in the portfolio I managed", href: "#work" },
+// The amounts a visitor can "pay" at the counter. Each one is a real number from the work.
+// state: which light the soundbox shows. audio: optional recording in public/voice/ (see src/lib/stall.js).
+export const tills = [
+  { amount: 20, state: "lit", title: "One chai.", body: "Everything I work on happens between this tap and the word “received”.", say: "Received twenty rupees." },
+  { amount: 79, state: "red", title: "Payment failed.", body: "This is where we began: 79 of every 100 UPI payments went through.", say: "Payment failed.", href: "#work", link: "See what was wrong" },
+  { amount: 92, state: "green", title: "92 of every 100.", body: "Four months later, with the UPI roadmap in my hands and every failure tracked.", say: "Received ninety two rupees.", href: "#work", link: "Open the case" },
+  { amount: 12, state: "green", title: "12%, down from 18%.", body: "The share of people who gave up after a failed payment, once we gave them a way back.", say: "Received twelve rupees.", href: "#work", link: "Open the case" },
+  { amount: 320, state: "lit", title: "320+ APIs.", body: "The portfolio I managed, taking 20 lakh calls a day. Partners plugged in twice as fast.", say: "Received three hundred and twenty rupees.", href: "#work", link: "Open the case" },
+  { amount: 400, state: "lit", title: "400+ merchants.", body: "Paytm POS onboarding, end to end: ₹30 Cr in six months, and the CEO Award.", say: "Received four hundred rupees.", href: "#work", link: "Open the case" },
+  { amount: 8, state: "lit", title: "Almost 8 people.", body: "The people I have led so far, including a cross-functional pod of six.", say: "Received eight rupees.", href: "#lead", link: "How I lead" },
 ];
 
 // Recommendation quotes, one per case file. Each stays hidden until filled in.
@@ -96,46 +101,34 @@ export const recommendations = [
 
 // The 30-second read under the hero: four questions a recruiter asks, answered in one line each.
 export const snapshot = [
-  { q: "Who I am", a: "A product manager in payments. Six years at RBL Bank, from trainee to AVP. Now doing a PGP at Masters' Union.", href: "#path", link: "See the path" },
-  { q: "What I can do", a: "Payments end to end, API platforms, 0-to-1 launches, partnerships and GTM, with the system design underneath.", href: "#payments", link: "See payments, globally" },
+  { q: "Who I am", a: "A product manager in payments. Six years at RBL Bank, from trainee to AVP. Now doing a PGP at Masters' Union.", href: "#passbook", link: "Open the passbook" },
+  { q: "What I can do", a: "Payments end to end, API platforms, 0-to-1 launches, partnerships and GTM, with the system design underneath.", href: "#payments", link: "See how payments work" },
   { q: "What I've done", a: "₹197 Cr+ business impact, 8 lakh+ customers reached, and UPI success lifted from 79% to 92%.", href: "#work", link: "Open the case files" },
   { q: "How I am", a: "I start from the customer's pain and stay until it's fixed. Off the clock: horse rider, poet, cook and speaker.", href: "#habits", link: "Meet the person" },
 ];
 
-// Sections the nav guide follows, in page order.
-export const guide = [
-  { id: "home", title: "Swapnil Mitkari", note: "Payments product leader" },
-  { id: "snapshot", title: "The 30-second read", note: "Who, skills, work, person" },
-  { id: "payments", title: "Payments, globally", note: "How 15 systems move money" },
-  { id: "playground", title: "Playground", note: "Eight apps, and what they still miss" },
-  { id: "work", title: "Case files", note: "Five pain points, five products" },
-  { id: "numbers", title: "At scale", note: "The numbers behind the work" },
-  { id: "path", title: "The path", note: "From trainee to AVP" },
-  { id: "archive", title: "The archive", note: "More work, told quickly" },
-  { id: "habits", title: "How I work", note: "Six habits, all with receipts" },
-  { id: "contact", title: "Say hello", note: "My inbox is open" },
-];
-
 export const navLinks = [
-  { label: "Snapshot", href: "#snapshot" },
-  { label: "Skills", href: "#can-do" },
-  { label: "Work", href: "#done" },
-  { label: "Person", href: "#person" },
+  { label: "Work", href: "#work" },
+  { label: "Leadership", href: "#lead" },
+  { label: "Payments", href: "#payments" },
+  { label: "Passbook", href: "#passbook" },
 ];
 
-// Cases marked `confidential` keep their revenue figures out of the site entirely.
+// The first result is the one on the cover. Revenue for settlement and deposits is left out on purpose.
 export const caseFiles = [
   {
     id: "upi",
+    cover: "upi",
+    alt: "A red shop soundbox glowing green on a chai counter at night, its display reading 92%",
     pain: "Payments failing one time in five.",
     org: "RBL Bank",
     product: "UPI Payments",
     metric: "79→92%",
+    metricNote: "UPI success, in 4 months",
     hook: "One in five UPI payments failed. Four months later, fewer than one in ten did.",
     role: "AVP, Digital Payments & Acquiring",
     period: "Oct 2024 – Jun 2026",
     scope: "UPI payments · 6–12 month roadmap",
-    variant: "dark",
     problem:
       "UPI transaction success sat at 79%, so roughly one payment in five failed. Roadmap decision cycle time across digital channels stood at 65%.",
     steps: [
@@ -150,15 +143,17 @@ export const caseFiles = [
   },
   {
     id: "recovery",
+    cover: "recovery",
+    alt: "A coin rolling along a glowing road that turns back from red to green",
     pain: "No way forward after a failed payment.",
     org: "RBL Bank",
     product: "Digital Payments",
     metric: "18→12%",
+    metricNote: "drop-off after a failure",
     hook: "When a payment failed, people walked away. We built them a way back.",
     role: "AVP, Digital Payments & Acquiring",
     period: "Oct 2024 – Jun 2026",
     scope: "Failed-transaction journeys · 8 lakh users",
-    variant: "red",
     problem:
       "After a failed transaction, 18% of users dropped off, across a base of 8 lakh users.",
     steps: [
@@ -174,38 +169,39 @@ export const caseFiles = [
   },
   {
     id: "settlement",
-    confidential: true,
+    cover: "settlement",
+    alt: "Coins crossing in an arc from one stack to another on a shop counter",
     pain: "Corporate settlement stuck on manual work.",
     org: "RBL Bank",
     product: "Corporate Payments",
-    metric: "",
+    metric: "80%",
+    metricNote: "less manual effort",
     hook: "Corporate settlement ran on manual effort. We made it real time.",
     role: "AVP, Digital Payments & Acquiring",
     period: "Oct 2024 – Jun 2026",
     scope: "Real-time settlement · corporate clients",
-    variant: "light",
     problem: "Settlement for corporate payments depended on heavy manual work.",
     steps: [
       "Defined the requirements for a real-time settlement system for corporate payments.",
     ],
     results: [
       { value: "80%", label: "Less manual effort" },
-      { value: "", label: "Revenue unlocked", hidden: true },
     ],
     tags: ["Settlement", "Requirements", "Corporate payments"],
   },
   {
     id: "deposits",
-    confidential: true,
+    cover: "deposits",
+    alt: "A coin dropping into a clay money pot in morning light",
     pain: "No simple digital way to open a deposit.",
     org: "RBL Bank",
     product: "Term Deposits",
-    metric: "",
+    metric: "5,000+",
+    metricNote: "deposits in 2 months",
     hook: "Two new ways to open a deposit: on WhatsApp, and through GIFT City fund transfers.",
     role: "Senior Manager, Digital Payments",
     period: "Oct 2023 – Oct 2024",
     scope: "WhatsApp Banking · GIFT City · digital term deposits",
-    variant: "soft",
     problem: "Term deposits and GIFT City fund transfers needed new digital journeys.",
     steps: [
       "Led WhatsApp Banking from product discovery to launch, optimising the process along the way.",
@@ -214,21 +210,22 @@ export const caseFiles = [
     results: [
       { value: "5,000+", label: "Term deposits through WhatsApp in 2 months" },
       { value: "+35%", label: "User engagement on WhatsApp Banking, with a 4% better ARPPU" },
-      { value: "", label: "Business revenue from GIFT City and digital deposits", hidden: true },
     ],
     tags: ["Discovery to launch", "WhatsApp Banking", "GIFT City"],
   },
   {
     id: "api",
+    cover: "api",
+    alt: "A wooden switchboard with rows of sockets and bright patch cables",
     pain: "Partners waiting too long to integrate.",
     org: "RBL Bank",
     product: "API Banking",
-    metric: "320+ APIs",
+    metric: "2×",
+    metricNote: "faster partner integration",
     hook: "A bank's APIs only matter if partners can plug in fast. We made it twice as fast.",
     role: "Manager → Senior Manager → AVP",
     period: "Oct 2021 – Jun 2026",
     scope: "Enterprise API portal · partner ecosystem",
-    variant: "dark",
     problem:
       "The enterprise API portal held 320+ APIs, but partner integration was slow, usage was hard to see, and support teams lacked visibility into middleware.",
     steps: [
@@ -246,10 +243,34 @@ export const caseFiles = [
     ],
     tags: ["API banking", "Partnerships", "Security"],
   },
+  {
+    id: "pos",
+    cover: "pos",
+    alt: "Rows of shop soundboxes, one for each merchant, lit up at dusk",
+    pain: "Merchant onboarding that had to be led end to end.",
+    org: "RBL Bank",
+    product: "Paytm POS",
+    metric: "400+",
+    metricNote: "merchants in 6 months",
+    hook: "More than 400 merchants and ₹30 Cr, in six months.",
+    role: "AVP, Digital Payments & Acquiring",
+    period: "Oct 2024 – Jun 2026",
+    scope: "Merchant acquiring · Paytm partnership",
+    problem: "Paytm POS needed one person to lead merchant onboarding from start to finish.",
+    steps: [
+      "Led Paytm POS onboarding end to end.",
+      "Scaled it to more than 400 merchants within six months.",
+    ],
+    results: [
+      { value: "400+", label: "Merchants onboarded" },
+      { value: "₹30 Cr", label: "In 6 months" },
+      { value: "CEO Award", label: "RBL Bank, 2024" },
+    ],
+    tags: ["Merchant acquiring", "Partnerships", "Launch"],
+  },
 ];
 
 export const archive = [
-  { label: "Paytm POS onboarding · CEO Award '24" },
   { label: "Protectt.ai mobile banking security" },
   { label: "Disaster recovery · RTO/RPO 30→18 min" },
   { label: "Darpan · access for 400 branches, 3 days → 4 hours" },
@@ -267,7 +288,7 @@ export const archive = [
 ];
 
 export const path = [
-  { org: "Masters' Union", short: "PGP student", since: 202607, role: "PGP, Technology & Business Management", note: "Back in the classroom, in Gurugram.", period: "2026 · now", now: true },
+  { org: "Masters' Union", short: "PGP student", since: 202607, role: "PGP, Technology & Business Management", note: "In Gurugram, after six years at RBL Bank.", period: "2026 · now", now: true },
   { org: "RBL Bank", short: "AVP", since: 202410, role: "AVP, Digital Payments & Acquiring", note: "UPI roadmap, failed-transaction recovery, real-time settlement, Paytm POS onboarding.", period: "Oct '24 – Jun '26" },
   { org: "RBL Bank", short: "Senior Manager", since: 202310, role: "Senior Manager, Digital Payments", note: "WhatsApp Banking, GIFT City and digital deposits, API partner strategy.", period: "Oct '23 – Oct '24" },
   { org: "RBL Bank", short: "Manager", since: 202110, role: "Manager, Digital Technology & API", note: "A 320+ API portfolio, mobile banking security, disaster recovery.", period: "Oct '21 – Oct '23" },
@@ -276,6 +297,16 @@ export const path = [
   { org: "Grad2Live", short: "BD intern", since: 202008, role: "Business Development Intern", note: "100+ leads from market research and 5 client demos.", period: "Aug '20 – Oct '20" },
   { org: "PICT, Pune", short: "BE, IT", since: 201707, role: "BE, Information Technology · 8.36 CGPA", note: "President of IEEE '18, Vice President of Inc '19.", period: "2017 – 2020" },
 ];
+
+// Leading people. Every figure is on the resume.
+export const leadership = {
+  people: "Almost 8",
+  lines: [
+    { from: "12 days", to: "6 days", label: "Release delays, halved", how: "I led a cross-functional pod of six on JIRA and we shipped more than 25 user stories together." },
+    { from: "40%", to: "72%", label: "Sprint velocity", how: "I started a Buddy Program and a Holiday Planner to lift how engaged the team felt." },
+    { from: "40%", to: "80%", label: "Customer satisfaction, payments unit", how: "It doubled, and earned RBL Bank's Sensei Award." },
+  ],
+};
 
 // How Swapnil works. Titles come from his LinkedIn About section; every number is his.
 // Off the clock. No longer a section on the page, but the chat (api/_knowledge.js) answers from it.
@@ -359,42 +390,20 @@ export const toolkit = {
   certifications: ["CSPO", "PMP", "AlgoExpert"],
 };
 
-// The one-minute film behind "Who was it built for?" in the hero: Mini Swapnil's story,
-// with captions timed to the video (seconds). `em` is the part set in red italics.
+// The one-minute film. Its captions are part of the picture; this copy is for screen readers and the chat.
 export const film = {
-  src: "/film/story.mp4",
+  src: "/film/soundbox.mp4",
   poster: "/film/poster.webp",
-  teaser: "/film/teaser.mp4",
   seconds: 60,
   captions: [
-    { start: 0.4, end: 5.8, text: "Hi, I'm Swapnil. I love building", em: "products." },
-    { start: 6.0, end: 11.8, text: "Products real people use.", em: "8 lakh+ of them." },
-    { start: 12.2, end: 17.0, text: "Before AI was everywhere, I built", em: "Darpan." },
-    { start: 17.2, end: 23.8, text: "Fingerprint and face recognition that unlocked Finacle. Access for 400 branches:", em: "3 days → 4 hours." },
-    { start: 24.2, end: 29.0, text: "When something breaks, most people", em: "patch it." },
-    { start: 29.2, end: 35.8, text: "I don't do workarounds. I find the exact cause, and fix", em: "that." },
-    { start: 36.2, end: 41.0, text: "UPI success:", em: "79% → 92%." },
-    { start: 41.6, end: 47.8, text: "Off the clock, I write", em: "poems…" },
-    { start: 48.2, end: 52.6, text: "…cook for the people at my", em: "table…" },
-    { start: 52.8, end: 56.8, text: "…and ride", em: "horses." },
-    { start: 57.0, end: 60.0, text: "I'm Swapnil. Let's build something people", em: "love." },
+    { start: 0.8, end: 5.9, text: "Every shop counter in India has a voice." },
+    { start: 7.0, end: 11.2, text: "₹20 for a chai." },
+    { start: 12.2, end: 18.1, text: "I work on everything that happens before “received”." },
+    { start: 19.5, end: 22.7, text: "One in five of our UPI payments was failing." },
+    { start: 23.1, end: 26.3, text: "I don’t patch. I find the exact cause." },
+    { start: 27.5, end: 34.1, text: "UPI success, 79% to 92%. In four months." },
+    { start: 35.8, end: 44.1, text: "400+ merchants. ₹30 Cr in six months." },
+    { start: 45.3, end: 52.1, text: "Almost eight people. One counter." },
+    { start: 53.9, end: 59.3, text: "I’m Swapnil. Let’s build something people love." },
   ],
 };
-
-// The guided tour from the nav pill. Each step scrolls to `target` and stays for 5 seconds.
-export const tourSteps = [
-  { target: '[data-tour="headline"]', title: "Hello", text: "A one-minute walk through Swapnil's work. Try hovering his name, or tap it on a phone." },
-  { target: '[data-tour="story"]', title: "Start here", text: "This one-minute film is the fastest way to know him. Sound on.", action: "story" },
-  { target: "#snapshot", title: "The 30-second read", text: "Short on time? Who he is, what he can do, what he's done and how he is, in four lines." },
-  { target: '[data-tour="payments"]', title: "Payments, globally", text: "How UPI, Alipay, Pix, M-Pesa, cards and FedNow really move money, one payment at a time. It starts at a chai stall in Mumbai." },
-  { target: "#break", title: "Break a payment", text: "Pay ₹20 for chai, then break it. Pick what goes wrong and watch UPI recover. Step 5, the payer's bank, is where he worked." },
-  { target: "#playground", title: "Playground", text: "Eight everyday apps, and the small pains they still miss. Each concept shows what he would change as their product manager." },
-  { target: "#work", title: "Case files", text: "Five case files. Every one starts with a customer pain point." },
-  { target: '[data-tour="case-1"]', title: "Inside a case", text: "Open one to see the pain, what he did, and what changed." },
-  { target: "#numbers", title: "At scale", text: "The receipts: ₹197 Cr+ impact, 8 lakh+ customers and a few awards." },
-  { target: "#path", title: "The path", text: "From Technology Trainee to AVP at RBL Bank, and now back in the classroom." },
-  { target: "#archive", title: "The archive", text: "Fifteen more pieces of work, from Darpan to a grocery startup he co-founded." },
-  { target: "#habits", title: "How he works", text: "Six habits, each with the number it moved." },
-  { target: "#people", title: "What people say", text: "Three recommendations, word for word, from a VP at IndusInd Bank, Product at NPCI International and PwC India." },
-  { target: "#contact", title: "That's the tour", text: "That's everything. His inbox is open." },
-];

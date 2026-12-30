@@ -6,7 +6,7 @@ import { film } from "../data/content";
 const asset = (path) => import.meta.env.BASE_URL + path.replace(/^\//, "");
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-// The one-minute film: Mini Swapnil's story with captions and soft lo-fi underneath.
+// The one-minute film: a day at the counter, with sound.
 const StoryPlayer = ({ onClose }) => {
   const videoRef = useRef(null);
   const closeRef = useRef(null);
@@ -96,7 +96,7 @@ const StoryPlayer = ({ onClose }) => {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={`Who was it built for? A ${film.seconds}-second film`}
+        aria-label={`A day at the counter, a ${film.seconds}-second film`}
         className="relative w-full max-w-5xl min-w-0 overflow-hidden rounded-3xl bg-ink shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
@@ -118,31 +118,17 @@ const StoryPlayer = ({ onClose }) => {
             onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
             onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || film.seconds)}
           />
-
-          {/* From tablet up, captions sit over the film on a soft gradient. */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden min-h-[38%] items-end justify-center bg-gradient-to-t from-black/75 via-black/30 to-transparent px-10 pb-8 sm:flex">
-            {caption && !ended && (
-              <p key={caption.start} className="caption-in max-w-3xl [text-wrap:balance] text-center text-2xl font-semibold leading-snug tracking-tight text-white [text-shadow:0_1px_12px_rgba(0,0,0,.6)] md:text-3xl">
-                {caption.text} {caption.em && <em className="font-serif font-medium text-[#ff6b70]">{caption.em}</em>}
-              </p>
-            )}
-          </div>
-
         </div>
 
-        {/* On phones the picture is small, so captions get their own strip under it. */}
-        <div aria-live="polite" className="flex min-h-[4.75rem] items-center justify-center px-4 pt-3 text-center sm:sr-only">
-          {caption && !ended && (
-            <p key={caption.start} className="caption-in [text-wrap:balance] text-[15px] font-semibold leading-snug tracking-tight text-white">
-              {caption.text} {caption.em && <em className="font-serif font-medium text-[#ff6b70]">{caption.em}</em>}
-            </p>
-          )}
+        {/* The captions are part of the picture; this repeats them for screen readers. */}
+        <div aria-live="polite" className="sr-only">
+          {caption && !ended && caption.text}
         </div>
 
         {ended && (
           <div className="absolute inset-x-0 top-0 bottom-[3.75rem] z-10 flex flex-col items-center justify-center gap-3 bg-black/70 px-5 text-center text-white sm:gap-4">
             <p className="max-w-2xl text-lg font-semibold leading-snug tracking-tight sm:text-4xl">
-              Swapnil turns customer pain into products that feel <em className="font-serif font-normal text-[#ff5a5f]">effortless.</em>
+              That was a day at the counter. The numbers in it are real.
             </p>
             <div className="flex flex-wrap justify-center gap-2">
               <button type="button" onClick={replay} className="rounded-full bg-white px-4 py-1.5 text-sm font-medium text-ink sm:py-2">
@@ -180,7 +166,7 @@ const StoryPlayer = ({ onClose }) => {
             className="film-seek min-w-0 flex-1"
             style={{ "--p": `${(Math.min(time, duration) / duration) * 100}%` }}
           />
-          <span className="hidden shrink-0 font-mono text-xs text-white/60 min-[400px]:inline">
+          <span className="hidden shrink-0 font-mono text-xs text-white/75 min-[400px]:inline">
             {clock(time)} / {clock(duration)}
           </span>
           <button ref={closeRef} type="button" onClick={onClose} className="shrink-0 rounded-full border border-white/25 px-3 py-1.5 text-sm hover:border-white">

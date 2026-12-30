@@ -32,7 +32,7 @@ const PhoneStack = ({ label, children, grid = "", preview = 3, gap = "gap-4", da
         >
           {all ? "Show fewer ↑" : `Show all ${count} ↓`}
           <span className="sr-only"> in {label}</span>
-          {!all && <span className={`font-mono text-[11px] ${dark ? "text-white/50" : "text-muted"}`}>+{hidden} more</span>}
+          {!all && <span className={`font-mono text-xs ${dark ? "text-white/70" : "text-muted"}`}>+{hidden} more</span>}
         </button>
       )}
     </div>

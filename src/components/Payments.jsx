@@ -15,7 +15,7 @@ const FILM_MS = 5000;
 const GRID_MS = 4200;
 const flags = { India: "🇮🇳", China: "🇨🇳", Brazil: "🇧🇷", Kenya: "🇰🇪", Global: "🌐", USA: "🇺🇸", CN: "🇨🇳", UK: "🇬🇧", EU: "🇪🇺", SG: "🇸🇬", TH: "🇹🇭", ID: "🇮🇩", JP: "🇯🇵", SE: "🇸🇪", AU: "🇦🇺" };
 
-// The section opener: one tap at a Mumbai chai stall freezes time, then the same
+// The section opener: one ₹20 coin at a chai stall hangs in the air, then the same
 // two seconds play out in 15 countries, each its own way. Every tile opens its system.
 const PayFilm = ({ onSystem, onOverview }) => {
   const videoRef = useRef(null);
@@ -179,7 +179,7 @@ const PayFilm = ({ onSystem, onOverview }) => {
           <p key={caption} className="caption-in text-center text-xl font-semibold tracking-tight text-white [text-shadow:0_1px_12px_rgba(0,0,0,.6)] sm:text-3xl">
             {caption === "Except the money." ? (
               <>
-                Except the <em className="font-serif font-medium text-[#ff6b70]">money.</em>
+                Except the money.
               </>
             ) : (
               caption
@@ -190,8 +190,8 @@ const PayFilm = ({ onSystem, onOverview }) => {
 
       {phase === "grid" && (
         <div className="absolute inset-0 flex flex-col bg-ink p-3 sm:p-5">
-          <p className="caption-in text-center text-[11px] font-semibold tracking-tight min-[380px]:text-xs sm:text-xl">
-            One tap. 15 countries. <em className="font-serif font-medium text-[#ff6b70]">15 different journeys.</em>
+          <p className="caption-in text-center text-xs font-semibold tracking-tight min-[380px]:text-xs sm:text-xl">
+            One tap. 15 countries. 15 different journeys.
           </p>
           <div className="mt-2 grid min-h-0 flex-1 grid-cols-5 gap-1.5 sm:mt-4 sm:gap-2">
             {tiles.map((tile, i) => (
@@ -213,7 +213,7 @@ const PayFilm = ({ onSystem, onOverview }) => {
         </div>
       )}
     </div>
-    <p className="mt-2 text-center font-mono text-[10px] text-white/45">{phase === "grid" ? "Tap any country to see how it moves money ↓" : "One tap at a chai stall in Mumbai"}</p>
+    <p className="mt-2 text-center font-mono text-xs text-white/70">{phase === "grid" ? "Tap any country to see how it moves money ↓" : "One coin at a chai stall"}</p>
     </div>
   );
 };
@@ -255,7 +255,7 @@ const Sheet = ({ labelId, onClose, children, wide = true }) => {
 };
 
 const Label = ({ n, children }) => (
-  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+  <p className="text-sm font-semibold text-muted">
     {n} · {children}
   </p>
 );
@@ -268,7 +268,7 @@ const CaseSheet = ({ system, onClose }) => {
     <Sheet labelId={`pay-${s.id}`} onClose={onClose}>
       <header className="rounded-3xl bg-ink p-6 text-white sm:p-9">
         <BrandLogo id={s.id} size="lg" className="mb-5" />
-        <div className="flex flex-wrap gap-2 font-mono text-[11px]">
+        <div className="flex flex-wrap gap-2 font-mono text-xs">
           {[s.country, `Launched ${s.year}`, s.owner].map((t) => (
             <span key={t} className="rounded-md bg-white/10 px-2 py-1">
               {t}
@@ -283,14 +283,14 @@ const CaseSheet = ({ system, onClose }) => {
       </header>
 
       <div className="mt-6 grid gap-2 rounded-2xl bg-accent-soft p-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">Explain it like I'm new</p>
-        <p className="font-serif text-xl italic leading-snug">{s.eli5}</p>
+        <p className="text-sm font-semibold text-accent">Explain it like I'm new</p>
+        <p className="font-serif text-xl leading-snug">{s.eli5}</p>
       </div>
 
       <section className="mt-12">
         <Label n={next()}>Who is involved</Label>
         <h4 className="mt-2 text-2xl font-semibold tracking-tight">
-          Five players, one <em className="font-serif font-normal text-accent">payment.</em>
+          Five players, one payment.
         </h4>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {s.players.map(([who, what]) => (
@@ -312,7 +312,7 @@ const CaseSheet = ({ system, onClose }) => {
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <p className="font-semibold">{title}</p>
-                  <span className="rounded-full border border-line bg-surface px-2 py-0.5 font-mono text-[10px] text-muted">{where}</span>
+                  <span className="rounded-full border border-line bg-surface px-2 py-0.5 font-mono text-xs text-muted">{where}</span>
                 </div>
                 <p className="mt-1 text-sm leading-relaxed text-muted">{body}</p>
               </div>
@@ -336,16 +336,16 @@ const CaseSheet = ({ system, onClose }) => {
       </section>
 
       <section className="mt-12 rounded-3xl bg-ink p-6 text-white sm:p-9">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">{next()} · The system design underneath</p>
+        <p className="text-sm font-semibold text-white/70">{next()} · The system design underneath</p>
         <h4 className="mt-2 text-2xl font-semibold tracking-tight">
-          {s.ideas.length} ideas that make {s.name} <em className="font-serif font-normal text-accent">work.</em>
+          {s.ideas.length} ideas that make {s.name} work.
         </h4>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {s.ideas.map(([title, body, tag]) => (
             <div key={title} className="rounded-2xl bg-white/[0.06] p-4">
               <p className="font-semibold">{title}</p>
               <p className="mt-1 text-sm leading-relaxed text-white/70">{body}</p>
-              <span className="mt-3 inline-block rounded bg-accent px-2 py-0.5 font-mono text-[10px]">{tag}</span>
+              <span className="mt-3 inline-block rounded bg-accent px-2 py-0.5 font-mono text-xs">{tag}</span>
             </div>
           ))}
         </div>
@@ -356,7 +356,7 @@ const CaseSheet = ({ system, onClose }) => {
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {s.lessons.map(([title, body], i) => (
             <div key={title} className="rounded-2xl border border-line bg-surface p-4">
-              <p className="font-serif text-2xl italic text-accent">{pad(i + 1)}</p>
+              <p className="font-serif text-2xl text-accent">{pad(i + 1)}</p>
               <p className="mt-1 font-semibold">{title}</p>
               <p className="mt-1 text-sm leading-relaxed text-muted">{body}</p>
             </div>
@@ -365,14 +365,14 @@ const CaseSheet = ({ system, onClose }) => {
       </section>
 
       <section className="mt-12 rounded-2xl border border-line bg-surface p-5">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">● {next()} · What changed in 2026</p>
+        <p className="text-sm font-semibold text-accent">● {next()} · What changed in 2026</p>
         <ul className="mt-3 grid gap-3">
           {s.changed.map(([when, what, source]) => (
             <li key={what} className="grid gap-1 sm:grid-cols-[5.5rem_1fr]">
-              <span className="w-fit rounded-full bg-paper px-2 py-0.5 font-mono text-[10px]">{when}</span>
+              <span className="w-fit rounded-full bg-paper px-2 py-0.5 font-mono text-xs">{when}</span>
               <span>
                 <span className="text-sm">{what}</span>
-                <span className="block font-mono text-[10px] text-muted">Source: {source}</span>
+                <span className="block font-mono text-xs text-muted">Source: {source}</span>
               </span>
             </li>
           ))}
@@ -382,18 +382,18 @@ const CaseSheet = ({ system, onClose }) => {
       {s.sat ? (
         <section className="mt-6 grid gap-6 rounded-3xl bg-accent p-6 text-white sm:grid-cols-[1fr_auto] sm:items-center sm:p-9">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">Where I sat in this system</p>
+            <p className="text-sm font-semibold text-white/70">Where I sat in this system</p>
             <p className="mt-2 text-xl font-semibold leading-snug sm:text-2xl">{s.sat.title}</p>
             <p className="mt-2 text-sm leading-relaxed text-white/85">{s.sat.body}</p>
           </div>
           <div className="rounded-2xl bg-white/15 p-5">
-            <p className="text-4xl font-semibold tracking-tight">{s.sat.metric}</p>
+            <p className="text-4xl font-serif font-normal">{s.sat.metric}</p>
             <p className="mt-1 text-xs text-white/80">{s.sat.metricLabel}</p>
           </div>
         </section>
       ) : (
         <section className="mt-6 rounded-2xl bg-accent-soft p-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">Compared with UPI</p>
+          <p className="text-sm font-semibold text-accent">Compared with UPI</p>
           <p className="mt-2 leading-relaxed">{s.compare}</p>
         </section>
       )}
@@ -403,25 +403,25 @@ const CaseSheet = ({ system, onClose }) => {
 
 const BlueprintSheet = ({ onClose }) => (
   <Sheet labelId="pay-blueprint" onClose={onClose}>
-    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">The blueprint</p>
-    <h3 id="pay-blueprint" className="mt-2 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-      Every payment, in every country, goes through the same eight <em className="font-serif font-normal text-accent">steps.</em>
+    <p className="text-sm font-semibold text-muted">The blueprint</p>
+    <h3 id="pay-blueprint" className="mt-2 text-3xl font-serif font-normal leading-tight sm:text-4xl">
+      Every payment, in every country, goes through the same eight steps.
     </h3>
     <p className="mt-3 leading-relaxed text-muted">Learn these once and every case becomes easy to read: what happens in plain words, then the system design idea that makes it work.</p>
     <ol className="mt-8 grid gap-3">
       {blueprint.map((step, i) => (
         <li key={step.title} className="grid gap-4 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-[3rem_1fr_1.4fr]">
-          <span className="font-serif text-4xl italic text-accent">{pad(i + 1)}</span>
+          <span className="font-serif text-4xl text-accent">{pad(i + 1)}</span>
           <div>
             <p className="text-lg font-semibold">{step.title}</p>
             <p className="mt-1 text-sm leading-relaxed">{step.plain}</p>
           </div>
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">Under the hood</p>
+            <p className="text-sm font-semibold text-muted">Under the hood</p>
             <p className="mt-1 text-sm leading-relaxed text-muted">{step.hood}</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {step.tags.map((t) => (
-                <span key={t} className="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-[10px] text-accent">
+                <span key={t} className="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-xs text-accent">
                   {t}
                 </span>
               ))}
@@ -431,11 +431,11 @@ const BlueprintSheet = ({ onClose }) => (
       ))}
     </ol>
     <div className="mt-4 rounded-2xl bg-ink p-5 text-white">
-      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/50">Running underneath all eight steps</p>
+      <p className="text-sm font-semibold text-white/70">Running underneath all eight steps</p>
       <p className="mt-2 text-sm leading-relaxed">{blueprintAlways.text}</p>
       <div className="mt-3 flex flex-wrap gap-1.5">
         {blueprintAlways.tags.map((t) => (
-          <span key={t} className="rounded-full border border-white/20 px-2 py-0.5 font-mono text-[10px]">
+          <span key={t} className="rounded-full border border-white/20 px-2 py-0.5 font-mono text-xs">
             {t}
           </span>
         ))}
@@ -447,10 +447,10 @@ const BlueprintSheet = ({ onClose }) => (
 const OverviewSheet = ({ item, onClose }) => (
   <Sheet labelId="pay-overview" onClose={onClose} wide={false}>
     <BrandLogo id={item.name} size="lg" className="mb-4" />
-    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+    <p className="text-sm font-semibold text-muted">
       {item.code} · {item.year} · Overview
     </p>
-    <h3 id="pay-overview" className="mt-2 text-3xl font-semibold tracking-tight">
+    <h3 id="pay-overview" className="mt-2 text-3xl font-serif font-normal">
       {item.name}
     </h3>
     <p className="mt-1 text-sm text-accent">{item.owner}</p>
@@ -483,7 +483,7 @@ const Payments = () => {
 
   return (
     <section id="payments" className="section !pt-10">
-      <Reveal data-tour="payments" className="overflow-hidden rounded-[2rem] bg-ink text-white">
+      <Reveal data-tour="payments" className="overflow-hidden rounded-3xl bg-ink text-white">
         <div className="p-3 pb-0 sm:p-5 sm:pb-0">
           <PayFilm onSystem={openSystem} onOverview={setOverview} />
         </div>
@@ -491,15 +491,13 @@ const Payments = () => {
           <div className="min-w-0">
             <div className="flex flex-wrap gap-1.5 font-mono text-xs sm:gap-2">
               {paymentsHero.tags.map((t, i) => (
-                <span key={t} className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] sm:px-3 sm:text-xs ${i === 0 ? "bg-accent" : "border border-white/25"}`}>
+                <span key={t} className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs sm:px-3 sm:text-xs ${i === 0 ? "bg-accent" : "border border-white/25"}`}>
                   {i === 0 && "● "}
                   {t}
                 </span>
               ))}
             </div>
-            <h3 className="mt-5 text-[2.6rem] font-semibold leading-none tracking-tight sm:mt-6 sm:text-7xl">
-              How payments work, <em className="font-serif font-normal text-accent">globally.</em>
-            </h3>
+            <h2 className="mt-5 text-[2.6rem] font-serif font-normal leading-none sm:mt-6 sm:text-7xl">How the world pays for chai.</h2>
             <p className="mt-4 max-w-xl leading-relaxed text-white/70 sm:mt-6 sm:text-lg">
               <span className="sm:hidden">{paymentsHero.short}</span>
               <span className="hidden sm:inline">{paymentsHero.intro}</span>
@@ -531,16 +529,16 @@ const Payments = () => {
               data-track="Payment system opened"
               data-track-label={s.name}
               onClick={() => setOpen(s)}
-              className="group flex h-full w-full flex-col rounded-2xl bg-white/[0.06] p-5 text-left transition hover:bg-white/[0.1] focus-visible:bg-white/[0.1] focus-visible:outline-none sm:rounded-none sm:bg-ink sm:hover:bg-[#1c1c1c]"
+              className="group flex h-full w-full flex-col rounded-2xl bg-white/[0.06] p-5 text-left transition hover:bg-white/[0.1] focus-visible:bg-white/[0.1] focus-visible:outline-none sm:rounded-none sm:bg-ink sm:hover:bg-[#33201a]"
             >
               <BrandLogo id={s.id} size="sm" className="self-start" />
-              <span className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">
+              <span className="mt-3 text-sm font-semibold text-white/70">
                 {s.country} · {s.year}
               </span>
               <span className="mt-1 text-lg font-semibold leading-tight">{s.name}</span>
-              <span className="mt-1 flex-1 text-xs leading-relaxed text-white/55">{s.card}</span>
-              <span className="mt-4 text-2xl font-semibold tracking-tight text-accent">{s.big}</span>
-              <span className="text-[11px] text-white/50">{s.bigLabel}</span>
+              <span className="mt-1 flex-1 text-xs leading-relaxed text-white/75">{s.card}</span>
+              <span className="mt-4 font-serif text-2xl text-lamp">{s.big}</span>
+              <span className="text-xs text-white/70">{s.bigLabel}</span>
               <span className="mt-3 text-sm font-medium text-white/80 group-hover:text-white">Open →</span>
             </button>
           ))}

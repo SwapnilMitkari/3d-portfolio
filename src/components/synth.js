@@ -1,4 +1,4 @@
-// Small Web Audio helpers shared by the story and the vault card.
+// Small Web Audio helpers shared by the counter and the payments film.
 // Everything is synthesised in the browser, so there are no audio files.
 
 export const createSynth = (volume = 0.35) => {
@@ -45,30 +45,6 @@ export const createSynth = (volume = 0.35) => {
   };
 
   return { ctx, master, tone, whoosh };
-};
-
-// Vault card: the dial clicks round, the bolt clunks shut, then a cheeky "nope".
-export const playVaultSound = () => {
-  const synth = createSynth(0.4);
-  if (!synth) return null;
-  const { ctx, tone, whoosh } = synth;
-  const t = ctx.currentTime + 0.05;
-
-  [0, 1, 2, 3, 4, 5, 6].forEach((i) => tone(2400 - i * 120, t + i * 0.07, 0.03, { type: "square", gain: 0.05 }));
-  tone(90, t + 0.6, 0.35, { gain: 0.6, slideTo: 45 });
-  whoosh(t + 0.6, 0.18, { gain: 0.25, from: 900, to: 200, type: "lowpass" });
-  tone(659.25, t + 1.05, 0.16, { type: "triangle", gain: 0.18 });
-  tone(523.25, t + 1.22, 0.3, { type: "triangle", gain: 0.18 });
-
-  return ctx;
-};
-
-// A soft blip for each step of the guided tour.
-export const tourBlip = (synth) => {
-  if (!synth) return;
-  const t = synth.ctx.currentTime + 0.02;
-  synth.tone(880, t, 0.09, { type: "triangle", gain: 0.12 });
-  synth.tone(1318.5, t + 0.07, 0.12, { type: "triangle", gain: 0.08 });
 };
 
 // Payments opener, timed to the 5-second chai stall film.

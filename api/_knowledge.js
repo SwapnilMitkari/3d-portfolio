@@ -1,6 +1,6 @@
 // Turns the site's own copy into the only source the chat may answer from.
 // Everything here already appears on swapnilmitkari.com, so the chat can't say more than the site does.
-import { profile, snapshot, caseFiles, archive, path, habitsQuote, habits, numbers, beyond, recommendations, toolkit, film } from "../src/data/content.js";
+import { profile, snapshot, caseFiles, archive, path, habitsQuote, habits, leadership, numbers, beyond, recommendations, toolkit, film } from "../src/data/content.js";
 import { paymentSystems, paymentOverviews } from "../src/data/payments.js";
 import { experiments } from "../src/data/experiments.js";
 import { resume } from "./_resume.js";
@@ -28,6 +28,10 @@ export const knowledge = lines([
     ]),
   ),
   "",
+  "# Leading people",
+  `${leadership.people} people led so far, including a cross-functional pod of six.`,
+  ...leadership.lines.map((l) => `- ${l.label}: ${l.from} to ${l.to}. ${l.how}`),
+  "",
   "# Career path (newest first)",
   ...path.map((p) => `- ${p.period}: ${p.role}, ${p.org}. ${p.note}`),
   "",
@@ -53,7 +57,7 @@ export const knowledge = lines([
   `Business: ${toolkit.business.join(", ")}. Technical: ${toolkit.technical.join(", ")}. Certifications: ${toolkit.certifications.join(", ")}.`,
   "",
   "# The one-minute film (captions)",
-  film.captions.map((c) => `${c.text} ${c.em || ""}`.trim()).join(" "),
+  film.captions.map((c) => c.text).join(" "),
   "",
   "# Payments knowledge on the site",
   ...paymentSystems.map((s) => lines([`## ${s.name} (${s.country}, ${s.year})`, s.summary, s.sat ? `Where Swapnil sat: ${s.sat.title} ${s.sat.body}` : ""])),

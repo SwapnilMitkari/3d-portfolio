@@ -1,57 +1,38 @@
 import { profile, toolkit } from "../data/content";
 
-const Footer = () => {
-  return (
-    <footer className="mx-auto max-w-6xl px-6 pb-28 sm:px-10 sm:pb-10">
-      <p className="text-[19vw] font-semibold leading-none tracking-tighter sm:text-[10rem] lg:text-[12rem]">
-        {profile.firstName[0]}.<em className="font-serif font-normal text-accent">{profile.lastName}</em>
-      </p>
-      <p className="mt-4 inline-flex items-center gap-2 text-sm text-muted">
-        <span className="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-xs text-accent2">● Now</span>
-        PGP in Technology & Business Management at Masters' Union.
-      </p>
-
-      <div className="mt-12 grid gap-8 border-t border-line pt-8 text-sm sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Business</p>
-          <p className="mt-2 leading-relaxed">{toolkit.business.join(" · ")}</p>
-        </div>
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Technical</p>
-          <p className="mt-2 leading-relaxed">{toolkit.technical.join(" · ")}</p>
-          <p className="mt-2 text-muted">Certified: {toolkit.certifications.join(" · ")}</p>
-        </div>
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Colour</p>
-          <p className="mt-2 flex items-center gap-1.5">
-            {["bg-ink", "bg-accent", "bg-accent-soft", "bg-paper ring-1 ring-line"].map((swatch) => (
-              <span key={swatch} className={`h-4 w-4 rounded-full ${swatch}`} />
-            ))}
-          </p>
-          <p className="mt-2 text-muted">Black for words, red for what matters.</p>
-        </div>
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Made with</p>
-          <p className="mt-2 leading-relaxed text-muted">Designed and built by me in React and Tailwind. The 60-second film stars my pixel-art alter ego.</p>
-        </div>
+const Footer = () => (
+  <footer className="bg-ink text-[#efe4d2]">
+    <div className="mx-auto max-w-[78rem] px-6 pb-28 pt-14 sm:px-10 sm:pb-14">
+      <div className="grid gap-8 md:grid-cols-3">
+        {[
+          ["Business", toolkit.business],
+          ["Technical", toolkit.technical],
+          ["Certified", toolkit.certifications],
+        ].map(([label, list]) => (
+          <div key={label}>
+            <h2 className="font-serif text-xl">{label}</h2>
+            <p className="mt-2 leading-relaxed">{list.join(", ")}</p>
+          </div>
+        ))}
       </div>
-
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
-        <p>© {new Date().getFullYear()} {profile.name}</p>
-        <p className="w-full max-w-xl sm:order-last">
-          All logos and trademarks belong to their respective companies. They are used only to identify the products discussed and do not imply affiliation or endorsement.
+      <p className="mt-10 max-w-3xl border-t border-white/20 pt-6 text-sm leading-relaxed">
+        The stall, the soundbox and every picture of them were modelled and rendered for this site, not photographed. Company names and logos belong to their owners and only identify the products discussed.
+      </p>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-4 text-sm">
+        <p>
+          © {new Date().getFullYear()} {profile.name}
         </p>
-        <span className="flex gap-5">
-          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-block py-2 hover:text-ink">
-            GitHub ↗
+        <p className="flex gap-6 font-semibold">
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="py-2 hover:text-lamp">
+            GitHub
           </a>
-          <a href="#home" className="inline-block py-2 hover:text-ink">
-            Back to top ↑
+          <a href="#home" className="py-2 hover:text-lamp">
+            Back to the counter
           </a>
-        </span>
+        </p>
       </div>
-    </footer>
-  );
-};
+    </div>
+  </footer>
+);
 
 export default Footer;

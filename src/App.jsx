@@ -1,59 +1,74 @@
-import Backdrop from "./components/Backdrop";
-import Cursor from "./components/Cursor";
-import Navbar from "./components/Navbar";
+import { lazy, Suspense, useEffect, useState } from "react";
+
 import Hero from "./components/Hero";
-import Snapshot from "./components/Snapshot";
-import Chapter from "./components/Chapter";
-import CaseFiles from "./components/CaseFiles";
-import Payments from "./components/Payments";
-import BreakPayment from "./components/BreakPayment";
-import Archive from "./components/Archive";
-import Path from "./components/Path";
-import Habits from "./components/Habits";
-import Playground from "./components/Playground";
-import Numbers from "./components/Numbers";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import AskMini from "./components/AskMini";
-import QuickView from "./components/QuickView";
-import Recommendations from "./components/Recommendations";
-import StoryMode from "./components/StoryMode";
+import Navbar from "./components/Navbar";
+
+// Everything below the first screen loads separately, so the counter is ready first.
+const CaseFiles = lazy(() => import("./components/CaseFiles"));
+const ThousandPayments = lazy(() => import("./components/ThousandPayments"));
+const Leadership = lazy(() => import("./components/Leadership"));
+const Film = lazy(() => import("./components/Film"));
+const StoryMode = lazy(() => import("./components/StoryMode"));
+const Payments = lazy(() => import("./components/Payments"));
+const BreakPayment = lazy(() => import("./components/BreakPayment"));
+const Playground = lazy(() => import("./components/Playground"));
+const Passbook = lazy(() => import("./components/Passbook"));
+const Archive = lazy(() => import("./components/Archive"));
+const Habits = lazy(() => import("./components/Habits"));
+const Recommendations = lazy(() => import("./components/Recommendations"));
+const Contact = lazy(() => import("./components/Contact"));
+const Footer = lazy(() => import("./components/Footer"));
+const AskMini = lazy(() => import("./components/AskMini"));
+const QuickView = lazy(() => import("./components/QuickView"));
 
 const App = () => {
+  const [rest, setRest] = useState(false);
+
+  useEffect(() => {
+    const id = setTimeout(() => setRest(true), 60);
+    return () => clearTimeout(id);
+  }, []);
+
   return (
     <>
-      <a href="#work" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
-        Skip to content
+      <a href="#work" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
+        Skip to the work
       </a>
-      <Backdrop />
-      <Cursor />
       <Navbar />
       <main>
         <Hero />
-        {/* Phones: these chapters play as stories instead of one long scroll. */}
-        <StoryMode />
-        <div className="max-sm:hidden">
-          <Snapshot />
-          <Chapter id="can-do" n="02" title="What I can do" answer="I understand payments end to end, from the tap to the bank ledger, and I design products people trust." />
-          <Payments />
-        </div>
-        <BreakPayment />
-        <div className="max-sm:hidden">
-          <Playground />
-          <Chapter id="done" n="03" title="What I've done" answer="Five products built from customer pain, the numbers they moved, and six years from trainee to AVP." />
-          <CaseFiles />
-          <Numbers />
-          <Path />
-          <Archive />
-          <Chapter id="person" n="04" title="How I am as a person" answer="How I work with people and problems, and the numbers each habit moved." />
-          <Habits />
-        </div>
-        <Recommendations />
-        <Contact />
+        {rest && (
+          <Suspense fallback={<div className="min-h-screen" />}>
+            <CaseFiles />
+            <ThousandPayments />
+            <Leadership />
+            <Film />
+            {/* Phones get the three longest sections as stories they can tap through. */}
+            <StoryMode />
+            <div className="max-sm:hidden">
+              <Payments />
+            </div>
+            <BreakPayment />
+            <div className="max-sm:hidden">
+              <Playground />
+            </div>
+            <Passbook />
+            <Archive />
+            <div className="max-sm:hidden">
+              <Habits />
+            </div>
+            <Recommendations />
+            <Contact />
+          </Suspense>
+        )}
       </main>
-      <Footer />
-      <AskMini />
-      <QuickView />
+      {rest && (
+        <Suspense fallback={null}>
+          <Footer />
+          <AskMini />
+          <QuickView />
+        </Suspense>
+      )}
     </>
   );
 };

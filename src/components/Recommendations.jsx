@@ -21,8 +21,7 @@ const Card = ({ person }) => {
   const id = `rec-${person.name.replace(/\W+/g, "-").toLowerCase()}`;
   return (
     <figure className="flex flex-col rounded-3xl border border-line bg-surface p-6 max-sm:p-5">
-      <span className="font-serif text-5xl leading-none text-accent" aria-hidden="true">“</span>
-      <blockquote className="-mt-3 flex-1 text-lg font-medium leading-snug text-ink">{person.pull}</blockquote>
+      <blockquote className="flex-1 font-serif text-2xl leading-snug text-ink">{person.pull}</blockquote>
       <div id={id} hidden={!open} className="mt-4 space-y-3 text-sm leading-relaxed text-muted">
         {person.text.map((t) => <p key={t.slice(0, 24)}>{t}</p>)}
       </div>
@@ -33,7 +32,7 @@ const Card = ({ person }) => {
         aria-controls={id}
         data-track="Recommendation expanded"
         data-track-label={person.name}
-        className="mt-4 self-start text-sm font-semibold text-accent2 underline-offset-4 hover:underline"
+        className="mb-4 mt-4 min-h-[2rem] self-start text-sm font-semibold text-accent2 underline-offset-4 hover:underline"
       >
         {open ? "Show less ↑" : "Read the full recommendation ↓"}
       </button>
@@ -64,12 +63,7 @@ const Card = ({ person }) => {
 const Recommendations = () => (
   <section id="people" className="section">
     <Reveal className="grid gap-6 md:grid-cols-2 md:items-end">
-      <div>
-        <p className="eyebrow">In their words</p>
-        <h3 className="title">
-          What people <em>say.</em>
-        </h3>
-      </div>
+      <h2 className="title">What colleagues say.</h2>
       <p className="text-lg text-muted md:max-w-md md:justify-self-end">
         From people I worked with at RBL Bank. Quoted word for word from their LinkedIn recommendations.
       </p>

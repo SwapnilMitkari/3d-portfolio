@@ -138,7 +138,7 @@ const Panel = ({ onClose }) => {
           ↑
         </button>
       </form>
-      <p className="bg-surface px-4 pb-2 text-center text-[11px] text-muted">AI answers, may be wrong. For anything important, email Swapnil.</p>
+      <p className="bg-surface px-4 pb-2 text-center text-xs text-muted">AI answers, may be wrong. For anything important, email Swapnil.</p>
     </div>
   );
 };
@@ -152,7 +152,17 @@ const Bubble = ({ from, children }) =>
 
 const AskMini = () => {
   const [open, setOpen] = useState(false);
+  const [atCounter, setAtCounter] = useState(true);
   const close = useCallback(() => setOpen(false), []);
+
+  // On phones the button would sit on top of the amounts, so it waits until the counter is scrolled past.
+  useEffect(() => {
+    const hero = document.getElementById("home");
+    if (!hero) return setAtCounter(false);
+    const io = new IntersectionObserver(([e]) => setAtCounter(e.isIntersecting), { rootMargin: "-40% 0px 0px 0px" });
+    io.observe(hero);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const show = () => setOpen(true);
@@ -166,7 +176,7 @@ const AskMini = () => {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="chat-launch fixed bottom-24 right-3 z-30 flex items-center gap-2 rounded-full bg-surface py-1.5 pl-1.5 pr-1.5 text-sm font-semibold text-ink shadow-xl ring-1 ring-ink/10 transition hover:scale-105 sm:bottom-6 sm:right-6 sm:pr-4"
+          className={`chat-launch ${atCounter ? "max-sm:hidden" : ""} fixed bottom-24 right-3 z-30 flex items-center gap-2 rounded-full bg-surface py-1.5 pl-1.5 pr-1.5 text-sm font-semibold text-ink shadow-xl ring-1 ring-ink/10 transition hover:scale-105 sm:bottom-6 sm:right-6 sm:pr-4`}
           aria-label="Ask about my work"
         >
           <span className="relative">

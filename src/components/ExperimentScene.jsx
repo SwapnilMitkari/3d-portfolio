@@ -110,7 +110,7 @@ const ExperimentScene = ({ scene }) => {
           <StatusBar dark />
           <p className="px-3 text-[11px] font-bold">Paneer Tikka Masala</p>
         </div>
-        <p className="mx-3 mt-3 text-[8px] font-semibold uppercase tracking-wider text-muted">How spicy it really is</p>
+        <p className="mx-3 mt-3 text-[8px] font-semibold text-muted">How spicy it really is</p>
         <div className="mx-3 mt-1.5 flex gap-1 text-base">
           {range(5).map((i) => (
             <span key={i} className="xp-heat" style={{ "--i": i }}>
@@ -148,7 +148,7 @@ const ExperimentScene = ({ scene }) => {
           <span className="xp-pile absolute inset-3 rounded-full bg-gradient-to-br from-[#f2b45a] to-[#c9772d]" />
           <span className="absolute -right-6 bottom-0 text-[7px] text-muted">27 cm plate</span>
         </div>
-        <p className="mx-3 mt-2 text-[8px] font-semibold uppercase tracking-wider text-muted">Feeds how many?</p>
+        <p className="mx-3 mt-2 text-[8px] font-semibold text-muted">Feeds how many?</p>
         <div className="mx-3 mt-1 space-y-1">
           {[
             ["1 person", "18%"],
