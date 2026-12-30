@@ -79,6 +79,7 @@ const ConceptSheet = ({ concept, onClose }) => {
 
 const Playground = () => {
   const [open, setOpen] = useState(null);
+  const [peek, setPeek] = useState(null); // the concept under the pointer plays on the middle phone
   const close = useCallback(() => setOpen(null), []);
 
   // On phones, stories open this section's popups while the section itself is hidden.
@@ -116,7 +117,7 @@ const Playground = () => {
             {featured.map((e, i) => (
               <div key={e.scene} className={fan[i]}>
                 <div className="phone">
-                  <ExperimentScene scene={e.scene} />
+                  <ExperimentScene key={i === 1 ? peek || e.scene : e.scene} scene={i === 1 && peek ? peek : e.scene} />
                 </div>
               </div>
             ))}
@@ -138,6 +139,8 @@ const Playground = () => {
               data-track="Concept opened"
               data-track-label={e.brand}
               onClick={() => setOpen(e)}
+              onMouseEnter={() => setPeek(e.scene)}
+              onFocus={() => setPeek(e.scene)}
               className="group flex h-full w-full flex-col rounded-2xl bg-white/[0.06] p-5 text-left transition hover:bg-white/[0.1] focus-visible:bg-white/[0.1] focus-visible:outline-none sm:rounded-none sm:bg-ink sm:hover:bg-[#1c1c1c]"
             >
               <span className="flex h-6 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">

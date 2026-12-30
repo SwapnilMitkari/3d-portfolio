@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
+
 import Reveal from "./Reveal";
 import { recommendations } from "../data/content";
 
@@ -16,13 +17,20 @@ export const Face = ({ person, size = "h-12 w-12" }) =>
 
 export const headline = (p) => [p.role, p.company].filter(Boolean).join(", ");
 
-const Card = ({ person }) => {
+const Card = ({ person, order }) => {
   const [open, setOpen] = useState(false);
   const id = `rec-${person.name.replace(/\W+/g, "-").toLowerCase()}`;
   return (
-    <figure className="flex flex-col rounded-3xl border border-line bg-surface p-6 max-sm:p-5">
+    <Reveal as="figure" delay={order * 120} className="flex h-full flex-col rounded-3xl border border-line bg-surface p-6 max-sm:p-5">
       <span className="font-serif text-5xl leading-none text-accent" aria-hidden="true">“</span>
-      <blockquote className="-mt-3 flex-1 text-lg font-medium leading-snug text-ink">{person.pull}</blockquote>
+      <blockquote className="-mt-3 flex-1 text-lg font-medium leading-snug text-ink">
+        {/* The quote lights up word by word, at reading speed. */}
+        {person.pull.split(" ").map((word, i) => (
+          <Fragment key={i}>
+            <span className="read-word" style={{ "--d": `${500 + order * 500 + i * 70}ms` }}>{word}</span>{" "}
+          </Fragment>
+        ))}
+      </blockquote>
       <div id={id} hidden={!open} className="mt-4 space-y-3 text-sm leading-relaxed text-muted">
         {person.text.map((t) => <p key={t.slice(0, 24)}>{t}</p>)}
       </div>
@@ -57,7 +65,7 @@ const Card = ({ person }) => {
           </span>
         </a>
       </figcaption>
-    </figure>
+    </Reveal>
   );
 };
 
@@ -75,7 +83,7 @@ const Recommendations = () => (
       </p>
     </Reveal>
     <div className="mt-8 grid items-stretch gap-5 xl:grid-cols-3">
-      {recommendations.map((p) => <Card key={p.name} person={p} />)}
+      {recommendations.map((p, i) => <Card key={p.name} person={p} order={i} />)}
     </div>
   </section>
 );

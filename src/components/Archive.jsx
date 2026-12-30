@@ -1,3 +1,4 @@
+import Count from "./Count";
 import Reveal from "./Reveal";
 import { archive } from "../data/content";
 
@@ -10,20 +11,20 @@ const Archive = () => {
       >
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">The archive</p>
-          <p className="mt-1 text-6xl font-semibold tracking-tight">+{archive.length}</p>
+          <p className="mt-1 text-6xl font-semibold tracking-tight"><Count>{`+${archive.length}`}</Count></p>
         </div>
 
         <div className="min-w-0">
           <p className="text-2xl font-semibold tracking-tight">More stories, some best told in person.</p>
           <p className="mt-1 text-muted">Six years of work that didn't fit in five case files. Linked ones open the real thing.</p>
           <div className="mt-5 flex flex-wrap gap-2">
-            {archive.map((item) =>
+            {archive.map((item, i) =>
               item.href ? (
-                <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" className="chip border-ink/30 py-2 hover:border-accent hover:text-accent">
+                <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" style={{ "--d": `${i * 55}ms` }} className="rise chip border-ink/30 py-2 hover:border-accent hover:text-accent">
                   {item.label} ↗
                 </a>
               ) : (
-                <span key={item.label} className="chip">
+                <span key={item.label} style={{ "--d": `${i * 55}ms` }} className="rise chip">
                   {item.label}
                 </span>
               )

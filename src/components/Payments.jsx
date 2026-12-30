@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import useBackToClose from "./useBackToClose";
 
+import PayRoute from "./PayRoute";
 import BrandLogo from "./BrandLogo";
 import { createSynth, playPayFilmSound, playTileTicks } from "./synth";
 import Reveal from "./Reveal";
@@ -534,6 +535,7 @@ const Payments = () => {
               className="group flex h-full w-full flex-col rounded-2xl bg-white/[0.06] p-5 text-left transition hover:bg-white/[0.1] focus-visible:bg-white/[0.1] focus-visible:outline-none sm:rounded-none sm:bg-ink sm:hover:bg-[#1c1c1c]"
             >
               <BrandLogo id={s.id} size="sm" className="self-start" />
+              <PayRoute id={s.id} />
               <span className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">
                 {s.country} · {s.year}
               </span>

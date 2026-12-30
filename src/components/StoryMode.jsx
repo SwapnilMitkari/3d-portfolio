@@ -1,3 +1,5 @@
+import CaseField from "./CaseField";
+import Count from "./Count";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -78,7 +80,7 @@ const Stat = ({ value, label, dark, hidden }) => (
           ₹<span className="select-none blur-md" aria-hidden="true">88 Cr+</span>
         </span>
       ) : (
-        value
+        <Count>{value}</Count>
       )}
     </p>
     <p className={`mt-1 text-xs leading-snug ${dark ? "text-white/60" : "text-muted"}`}>{label}</p>
@@ -231,6 +233,7 @@ const chapters = [
             <Kicker dark>
               Case {String(i + 1).padStart(2, "0")} · {c.product}
             </Kicker>
+            <CaseField scene={c.id} caption={false} className="-mx-6 mt-3 h-36" />
             <p className="mt-3 font-serif text-2xl italic text-accent">{c.pain}</p>
             <h3 className="mt-3 text-2xl font-semibold leading-snug tracking-tight">{c.hook}</h3>
             <div className="mt-5 grid grid-cols-2 gap-2">
