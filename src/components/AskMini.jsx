@@ -15,7 +15,8 @@ const STARTERS = [
 
 const HELLO = "Hi, I'm Swapnil. Ask me anything about my work, payments, or how I think. Answers come only from what's on this site.";
 
-const OFFLINE = `I'm offline right now. Email the real Swapnil at ${profile.email} and he'll reply.`;
+const OFFLINE = `The chat is off right now. Email me at ${profile.email} and I'll reply.`;
+const offlineAnswer = (q) => import("../lib/answers").then((m) => m.default(q)).catch(() => OFFLINE);
 const BUSY = "Lots of questions right now! Give me a minute and try again.";
 
 const Panel = ({ onClose }) => {
@@ -53,9 +54,9 @@ const Panel = ({ onClose }) => {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.reply) reply = { role: "assistant", content: data.reply };
-      else reply = { role: "assistant", content: res.status === 429 ? BUSY : OFFLINE, note: true };
+      else reply = { role: "assistant", content: res.status === 429 ? BUSY : await offlineAnswer(q), note: true };
     } catch {
-      reply = { role: "assistant", content: OFFLINE, note: true };
+      reply = { role: "assistant", content: await offlineAnswer(q), note: true };
     }
     setMessages((m) => [...m, reply]);
     setWaiting(false);
