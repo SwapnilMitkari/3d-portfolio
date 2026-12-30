@@ -1,10 +1,27 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 import useBackToClose from "./useBackToClose";
+import StoryFx from "./StoryFx";
 import { film } from "../data/content";
 
 const asset = (path) => import.meta.env.BASE_URL + path.replace(/^\//, "");
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+// A caption that arrives word by word, with its last words in red.
+const Words = ({ caption, red }) => (
+  <>
+    {caption.text.split(" ").map((word, i) => (
+      <Fragment key={i}>
+        <span className="film-word" style={{ "--i": i }}>{word}</span>{" "}
+      </Fragment>
+    ))}
+    {caption.em && (
+      <em className={`film-word font-serif font-medium ${red}`} style={{ "--i": caption.text.split(" ").length + 1 }}>
+        {caption.em}
+      </em>
+    )}
+  </>
+);
 
 // The one-minute film: Mini Swapnil's story with captions and soft lo-fi underneath.
 const StoryPlayer = ({ onClose }) => {
@@ -119,11 +136,13 @@ const StoryPlayer = ({ onClose }) => {
             onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || film.seconds)}
           />
 
+          <StoryFx video={videoRef} />
+
           {/* From tablet up, captions sit over the film on a soft gradient. */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden min-h-[38%] items-end justify-center bg-gradient-to-t from-black/75 via-black/30 to-transparent px-10 pb-8 sm:flex">
             {caption && !ended && (
               <p key={caption.start} className="caption-in max-w-3xl [text-wrap:balance] text-center text-2xl font-semibold leading-snug tracking-tight text-white [text-shadow:0_1px_12px_rgba(0,0,0,.6)] md:text-3xl">
-                {caption.text} {caption.em && <em className="font-serif font-medium text-[#ff6b70]">{caption.em}</em>}
+                <Words caption={caption} red="text-[#ff6b70]" />
               </p>
             )}
           </div>
@@ -134,7 +153,7 @@ const StoryPlayer = ({ onClose }) => {
         <div aria-live="polite" className="flex min-h-[4.75rem] items-center justify-center px-4 pt-3 text-center sm:sr-only">
           {caption && !ended && (
             <p key={caption.start} className="caption-in [text-wrap:balance] text-[15px] font-semibold leading-snug tracking-tight text-white">
-              {caption.text} {caption.em && <em className="font-serif font-medium text-[#ff6b70]">{caption.em}</em>}
+              <Words caption={caption} red="text-[#ff6b70]" />
             </p>
           )}
         </div>
