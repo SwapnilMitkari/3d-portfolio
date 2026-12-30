@@ -4,6 +4,8 @@ import useBackToClose from "./useBackToClose";
 
 import Reveal from "./Reveal";
 import PhoneStack from "./PhoneStack";
+import CaseField from "./CaseField";
+import Count from "./Count";
 import VaultModal from "./VaultModal";
 import { caseFiles, quotes } from "../data/content";
 
@@ -71,6 +73,8 @@ const CaseModal = ({ study, index, onClose, onVault }) => {
           </button>
         </div>
 
+        <CaseField scene={study.id} className="-mx-1 mt-5 h-52 overflow-hidden rounded-2xl bg-ink sm:h-64" />
+
         <h3 id={`case-${study.id}-title`} className="mt-5 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
           {study.hook}
         </h3>
@@ -97,10 +101,10 @@ const CaseModal = ({ study, index, onClose, onVault }) => {
           <h4 className="font-serif text-3xl italic text-accent">What I did</h4>
           <ol className="mt-4 grid gap-4">
             {study.steps.map((step, i) => (
-              <li key={step} className="flex gap-4">
+              <Reveal as="li" key={step} delay={i * 90} className="flex gap-4">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-xs text-white">{i + 1}</span>
                 <span className="leading-relaxed">{step}</span>
-              </li>
+              </Reveal>
             ))}
           </ol>
         </section>
@@ -110,7 +114,7 @@ const CaseModal = ({ study, index, onClose, onVault }) => {
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {study.results.map((result) => (
               <div key={result.label} className="rounded-2xl border border-line p-5">
-                <p className="text-4xl font-semibold tracking-tight">{result.hidden ? <Masked /> : result.value}</p>
+                <p className="text-4xl font-semibold tracking-tight">{result.hidden ? <Masked /> : <Count>{result.value}</Count>}</p>
                 <p className="mt-2 text-sm text-muted">{result.label}</p>
                 {result.hidden && <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">🔒 Kept in the vault</p>}
               </div>
@@ -138,15 +142,37 @@ const CaseModal = ({ study, index, onClose, onVault }) => {
   );
 };
 
+const CASE_MS = 9000;
+
 const CaseFiles = () => {
   const [openIndex, setOpenIndex] = useState(null);
   const [vaultIndex, setVaultIndex] = useState(null);
+  const [active, setActive] = useState(0);
+  const [auto, setAuto] = useState(false); // moves to the next case on its own until the visitor takes over
+  const panel = useRef(null);
   const closeCase = useCallback(() => setOpenIndex(null), []);
   const closeVault = useCallback(() => setVaultIndex(null), []);
   const openVault = useCallback(() => {
     setVaultIndex(openIndex);
     setOpenIndex(null);
   }, [openIndex]);
+
+  useEffect(() => {
+    const node = panel.current;
+    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const io = new IntersectionObserver(([entry]) => setAuto((on) => (on === null ? null : entry.isIntersecting)), { threshold: 0.4 });
+    io.observe(node);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!auto || openIndex !== null || vaultIndex !== null) return undefined;
+    const timer = setTimeout(() => setActive((n) => (n + 1) % caseFiles.length), CASE_MS);
+    return () => clearTimeout(timer);
+  }, [auto, active, openIndex, vaultIndex]);
+  const choose = (i) => {
+    setAuto(null);
+    setActive(i);
+  };
 
   // On phones, stories open this section's popups while the section itself is hidden.
   useEffect(() => {
@@ -174,11 +200,18 @@ const CaseFiles = () => {
             ].map(([value, label]) => (
               <div key={label} className="min-w-0 rounded-2xl bg-white/[0.06] p-3 sm:p-4">
                 <dt className="sr-only">{label}</dt>
-                <dd className="whitespace-nowrap text-lg font-semibold tracking-tight min-[380px]:text-xl sm:text-3xl">{value}</dd>
+                <dd className="whitespace-nowrap text-lg font-semibold tracking-tight min-[380px]:text-xl sm:text-2xl xl:text-[1.7rem]">
+                  <Count>{value}</Count>
+                </dd>
                 <dd className="mt-1 text-xs text-white/60">{label}</dd>
               </div>
             ))}
           </dl>
+        </div>
+
+        {/* One live picture for the case that is selected below. */}
+        <div ref={panel}>
+          <CaseField scene={caseFiles[active].id} className="h-72 border-t border-white/10 lg:h-[21rem]" />
         </div>
 
         <PhoneStack
@@ -197,8 +230,11 @@ const CaseFiles = () => {
               data-track="Case opened"
               data-track-label={study.product}
               onClick={() => setOpenIndex(index)}
-              className="group flex h-full w-full flex-col rounded-2xl bg-white/[0.06] p-5 text-left transition hover:bg-white/[0.1] focus-visible:bg-white/[0.1] focus-visible:outline-none sm:rounded-none sm:bg-ink sm:p-6 sm:hover:bg-[#1c1c1c]"
+              onMouseEnter={() => choose(index)}
+              onFocus={() => choose(index)}
+              className={`group relative flex h-full w-full flex-col rounded-2xl p-5 text-left transition-colors focus-visible:bg-white/[0.1] focus-visible:outline-none sm:rounded-none sm:p-6 ${active === index ? "bg-white/[0.1] sm:bg-[#212121]" : "bg-white/[0.06] sm:bg-ink"}`}
             >
+              {active === index && <span key={`${auto}`} className={`absolute left-0 top-0 h-0.5 bg-accent ${auto ? "case-timer" : "w-full"}`} aria-hidden="true" />}
               <span className="flex items-center justify-between font-mono text-[11px] text-white/50">
                 <span>Case {pad(index + 1)}</span>
                 {study.confidential && <span aria-label="Revenue kept confidential">🔒</span>}

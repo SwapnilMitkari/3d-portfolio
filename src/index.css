@@ -776,3 +776,6 @@ html {
   from { width: 0; }
   to { width: 100%; }
 }
+
+/* The line over the case file that is playing (see CaseFiles.jsx) */
+.case-timer { animation: habit-timer 9s linear both; }
