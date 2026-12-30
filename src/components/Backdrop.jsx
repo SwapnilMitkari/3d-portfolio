@@ -14,11 +14,10 @@ const Backdrop = () => {
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
       <svg className="h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <g className="backdrop-spin" style={{ transformOrigin: "720px 40px" }} fill="none" stroke="#111" strokeOpacity="0.06">
+        <g fill="none" stroke="#111" strokeOpacity="0.06">
           {[160, 300, 460, 640, 840].map((r) => (
             <circle key={r} cx="720" cy="40" r={r} />
           ))}
-          <circle cx="720" cy="40" r="560" stroke="#e1262d" strokeOpacity="0.12" strokeDasharray="2 10" />
         </g>
         <g fill="none" stroke="#111" strokeOpacity="0.05">
           {[380, 620].map((r) => (
@@ -33,6 +32,10 @@ const Backdrop = () => {
             <circle key={i} cx={dot.x} cy={dot.y} r={dot.r} fill={i % 9 === 0 ? "#e1262d" : undefined} fillOpacity={i % 9 === 0 ? 0.35 : undefined} />
           ))}
         </g>
+      </svg>
+      {/* Only this dashed ring visibly turns, so only it moves, on its own layer. */}
+      <svg className="backdrop-spin absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <circle cx="720" cy="40" r="560" fill="none" stroke="#e1262d" strokeOpacity="0.12" strokeDasharray="2 10" />
       </svg>
     </div>
   );

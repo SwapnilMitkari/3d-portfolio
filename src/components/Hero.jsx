@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 
 import NameSides from "./NameSides";
-import StoryPlayer from "./StoryPlayer";
 import HeroEndorsement from "./HeroEndorsement";
 import { film, profile, proof } from "../data/content";
 
@@ -79,7 +78,16 @@ const Teaser = ({ onOpen }) => {
   );
 };
 
+// The film player waits until the page is quiet, then downloads, so it opens at once when asked for.
+const loadPlayer = () => import("./StoryPlayer");
+const StoryPlayer = lazy(loadPlayer);
+
 const Hero = () => {
+  useEffect(() => {
+    const timer = setTimeout(loadPlayer, 4000);
+    return () => clearTimeout(timer);
+  }, []);
+
   const [storyOpen, setStoryOpen] = useState(false);
   const [nameRolled, setNameRolled] = useState(false);
   const cardRef = useRef(null);
@@ -203,7 +211,11 @@ const Hero = () => {
         <Coords />
       </div>
 
-      {storyOpen && <StoryPlayer onClose={closeStory} />}
+      {storyOpen && (
+        <Suspense fallback={null}>
+          <StoryPlayer onClose={closeStory} />
+        </Suspense>
+      )}
     </section>
   );
 };

@@ -14,8 +14,8 @@ export default {
         "accent-soft": "#FBE4E2",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        serif: ['"Instrument Serif"', "Georgia", "serif"],
+        sans: ["Inter", '"Inter stand-in"', "system-ui", "sans-serif"],
+        serif: ['"Instrument Serif"', '"Serif stand-in"', "Georgia", "serif"],
         mono: ['"JetBrains Mono"', "monospace"],
       },
       keyframes: {

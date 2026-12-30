@@ -212,7 +212,8 @@ const BreakPayment = () => {
   const runRef = useRef(run);
   runRef.current = run;
 
-  // The machine is a separate download. It starts when the visitor is about two screens away.
+  // The machine is a separate download. It starts once the visitor has begun to move down the page
+  // and is about two screens away, so nobody waits for it on the first screen.
   useEffect(() => {
     let gone = false;
     const io = new IntersectionObserver(
@@ -243,9 +244,15 @@ const BreakPayment = () => {
       },
       { rootMargin: "1600px 0px" }
     );
-    io.observe(wrap.current);
+    const moved = () => {
+      window.removeEventListener("scroll", moved);
+      if (!gone) io.observe(wrap.current);
+    };
+    if (window.scrollY > 0) moved();
+    else window.addEventListener("scroll", moved, { passive: true });
     return () => {
       gone = true;
+      window.removeEventListener("scroll", moved);
       io.disconnect();
       stage.current?.destroy();
       stage.current = null;
@@ -296,6 +303,10 @@ const BreakPayment = () => {
   return (
     <section id="break" ref={wrap} data-three={three} className="machine relative scroll-mt-14" aria-label="UPI simulator">
       <canvas ref={canvas} className={`machine-stage ${pin3d}`} role="img" aria-label="A 3D payment machine that follows the payment. Drag to turn it." />
+
+      <p className="machine-wait font-mono text-xs text-muted" aria-hidden="true">
+        Setting up the machine
+      </p>
 
       {/* The simulator */}
       <div ref={secA} className="machine-a relative">

@@ -1,23 +1,24 @@
+import { Suspense, lazy, useEffect } from "react";
 import Backdrop from "./components/Backdrop";
 import Cursor from "./components/Cursor";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import Snapshot from "./components/Snapshot";
-import Chapter from "./components/Chapter";
-import CaseFiles from "./components/CaseFiles";
-import Payments from "./components/Payments";
-import BreakPayment from "./components/BreakPayment";
-import Archive from "./components/Archive";
-import Path from "./components/Path";
-import Habits from "./components/Habits";
-import Playground from "./components/Playground";
-import Numbers from "./components/Numbers";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
 import AskMini from "./components/AskMini";
 import QuickView from "./components/QuickView";
-import Recommendations from "./components/Recommendations";
-import StoryMode from "./components/StoryMode";
+
+// The first screen comes in the first download. The rest is asked for straight away but drawn after it.
+const loadRest = import("./Rest.jsx");
+const Rest = lazy(() => loadRest);
+const Footer = lazy(() => loadRest.then((m) => ({ default: m.Footer })));
+
+// Arriving straight at an #anchor: the section only exists once the rest has been drawn.
+const Arrive = () => {
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+  }, []);
+  return null;
+};
 
 const App = () => {
   return (
@@ -30,28 +31,14 @@ const App = () => {
       <Navbar />
       <main>
         <Hero />
-        {/* Phones: these chapters play as stories instead of one long scroll. */}
-        <StoryMode />
-        <div className="max-sm:hidden">
-          <Snapshot />
-          <Chapter id="can-do" n="02" title="What I can do" answer="I understand payments end to end, from the tap to the bank ledger, and I design products people trust." />
-          <Payments />
-        </div>
-        <BreakPayment />
-        <div className="max-sm:hidden">
-          <Playground />
-          <Chapter id="done" n="03" title="What I've done" answer="Five products built from customer pain, the numbers they moved, and six years from trainee to AVP." />
-          <CaseFiles />
-          <Numbers />
-          <Path />
-          <Archive />
-          <Chapter id="person" n="04" title="How I am as a person" answer="How I work with people and problems, and the numbers each habit moved." />
-          <Habits />
-        </div>
-        <Recommendations />
-        <Contact />
+        <Suspense fallback={<div className="h-[400vh]" />}>
+          <Rest />
+          <Arrive />
+        </Suspense>
       </main>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
       <AskMini />
       <QuickView />
     </>

@@ -4,6 +4,9 @@
 .machine-stage { display: block; width: 100%; margin-bottom: -100svh; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity 0.7s; }
 .machine-stage.is-held { cursor: grabbing; }
 .machine[data-three="ready"] .machine-stage { opacity: 1; }
+.machine-wait { position: absolute; top: 45vh; right: max(8rem, calc(50vw - 24rem)); transition: opacity 0.4s; animation: machine-wait 1.4s ease-in-out infinite alternate; }
+@keyframes machine-wait { from { opacity: 0.35; } }
+.machine:not([data-three="waiting"]) .machine-wait { display: none; }
 .machine-a, .machine-b, .machine-c { pointer-events: none; }
 .machine :is(.machine-copy, .machine-flat, button) { pointer-events: auto; }
 .machine-a { min-height: 165vh; }
@@ -66,6 +69,7 @@
   .machine-tools { left: auto; right: 1.5rem; }
 }
 @media (max-width: 639px) {
+  .machine-wait { top: 25svh; right: 0; left: 0; text-align: center; }
   .machine-a { min-height: 0; height: 150svh; }
   .machine-b { height: 470svh; }
   .machine-c { height: 130svh; }

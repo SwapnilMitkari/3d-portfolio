@@ -3,6 +3,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* System fonts stretched to the width of the real ones, so nothing moves when those arrive. */
+@font-face { font-family: "Inter stand-in"; font-weight: 400 500; src: local("Arial"), local("Roboto"); size-adjust: 107%; ascent-override: 90.5%; descent-override: 22.5%; line-gap-override: 0%; }
+@font-face { font-family: "Inter stand-in"; font-weight: 600 700; src: local("Arial Bold"), local("Roboto Bold"); size-adjust: 101.1%; ascent-override: 95.8%; descent-override: 23.9%; line-gap-override: 0%; }
+@font-face { font-family: "Serif stand-in"; font-style: italic; src: local("Times New Roman Italic"), local("Noto Serif Italic"); size-adjust: 88.6%; ascent-override: 111.8%; descent-override: 35%; line-gap-override: 0%; }
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
@@ -380,6 +385,8 @@ body {
 
 /* Background rings turn very slowly (see src/components/Backdrop.jsx) */
 .backdrop-spin {
+  transform-origin: 50% calc(50% - max(28.47vw, 45.56vh));
+  will-change: transform;
   animation: guide-spin 240s linear infinite;
 }
 
