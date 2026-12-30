@@ -40,7 +40,7 @@ export const installTracking = () => {
   on("story:open", "Film opened");
   on("stories:open", "Stories opened", (e) => ({ chapter: e.detail?.chapter || "all" }));
   // Opened from inside a phone story.
-  on("case:open", "Case opened", (e) => ({ label: `Case ${(e.detail?.index ?? 0) + 1}`, from: "story" }));
+  on("case:open", "Case opened", (e) => ({ label: `Case ${(e.detail?.index ?? 0) + 1}`, from: e.detail?.from || "story" }));
   on("concept:open", "Concept opened", (e) => ({ label: e.detail?.brand, from: "story" }));
   on("payments:open", "Payment system opened", (e) => ({ label: e.detail?.id, from: "story" }));
 };

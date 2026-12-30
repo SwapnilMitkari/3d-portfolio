@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
+import { machineParts } from "../data/machine";
+import "./BreakPayment.css";
 
 // "Break a payment": the visitor sends ₹20 for chai over UPI, picks what goes wrong,
 // and watches how a well-designed system handles it. Every fact here comes from the
@@ -110,6 +112,7 @@ const tone = {
 };
 const mark = { go: "→", done: "✓", wait: "…", fail: "✕", undo: "↺" };
 
+// What the visitor sees if this device can't draw the 3D machine.
 const Phone = ({ screen, compact = false, onPay }) => {
   const [kind, head, sub] = screen || (compact ? ["idle", "Ready to pay chaiwala@bank", "Tap ▶ Pay ₹20 above to start"] : ["idle", "Pay chaiwala@bank", "₹20 · Masala chai"]);
   const look = {
@@ -153,13 +156,30 @@ const Phone = ({ screen, compact = false, onPay }) => {
   );
 };
 
+const STOPS = NODES.map((n) => n.label);
+const pin3d = "sticky top-0 h-[100svh]";
+
 const BreakPayment = () => {
   const [pick, setPick] = useState(0);
   const [shown, setShown] = useState(0); // frames revealed so far
+  const [turn, setTurn] = useState(0); // goes up with every payment, so the same one can be replayed
   const [running, setRunning] = useState(false);
   const [tried, setTried] = useState(false); // has the visitor pressed anything yet?
   const [broke, setBroke] = useState(false); // have they tried a failure yet?
+  const [three, setThree] = useState("waiting"); // waiting → ready, or off when 3D can't run here
+  const [active, setActive] = useState(-1); // the machine part being shown
+  const [soundOn, setSoundOn] = useState(true);
+  const [blueprint, setBlueprint] = useState(false);
   const timers = useRef([]);
+  const stage = useRef(null);
+  const wrap = useRef(null);
+  const canvas = useRef(null);
+  const ring = useRef(null);
+  const lines = useRef(null);
+  const labels = useRef([]);
+  const secA = useRef(null);
+  const secB = useRef(null);
+  const secC = useRef(null);
   const scenario = SCENARIOS[pick];
 
   const stop = () => {
@@ -170,9 +190,11 @@ const BreakPayment = () => {
 
   const run = (i) => {
     stop();
+    stage.current?.sound.start();
     setTried(true);
     if (i > 0) setBroke(true);
     setPick(i);
+    setTurn((n) => n + 1);
     const frames = SCENARIOS[i].frames;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (still) {
@@ -187,6 +209,48 @@ const BreakPayment = () => {
     });
     timers.current.push(setTimeout(() => setRunning(false), STEP_MS * frames.length));
   };
+  const runRef = useRef(run);
+  runRef.current = run;
+
+  // The machine is a separate download. It starts when the visitor is about two screens away.
+  useEffect(() => {
+    let gone = false;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        import("../machine/stage.js")
+          .then(({ createStage }) =>
+            createStage({
+              canvas: canvas.current,
+              wrap: wrap.current,
+              parts: [secA.current, secB.current, secC.current],
+              labels: () => labels.current,
+              lines: lines.current,
+              stops: STOPS,
+              onHold: (v) => ring.current && (ring.current.style.strokeDashoffset = 1 - v),
+              onHeld: () => runRef.current(0),
+              onActive: setActive,
+            })
+          )
+          .then((s) => {
+            if (gone) return s.destroy();
+            stage.current = s;
+            setThree("ready");
+            return undefined;
+          })
+          .catch(() => !gone && setThree("off"));
+      },
+      { rootMargin: "1600px 0px" }
+    );
+    io.observe(wrap.current);
+    return () => {
+      gone = true;
+      io.disconnect();
+      stage.current?.destroy();
+      stage.current = null;
+    };
+  }, []);
 
   const frames = scenario.frames.slice(0, shown);
   const current = frames.at(-1);
@@ -196,140 +260,240 @@ const BreakPayment = () => {
   const finished = shown > 0 && !running;
   // After a clean payment, point at the failures: that's the interesting part.
   const nudgeBreak = finished && pick === 0 && !broke;
+
+  // Tell the machine what just happened.
+  const lastTurn = useRef(0);
+  useEffect(() => {
+    if (!stage.current || !current) return;
+    stage.current.show({ states: state, at: current.at, view: phone, news: Boolean(current.phone), broken: pick > 0 }, lastTurn.current !== turn);
+    lastTurn.current = turn;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [turn, shown, three]);
+
+  const pay = () => {
+    if (!stage.current) return run(0);
+    stop();
+    setRunning(false);
+    setShown(0);
+    setTried(true);
+    return stage.current.hold(true);
+  };
+
   const step = (n, on) => (
     <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold text-white ${on ? "bg-accent" : "bg-ink"}`} aria-hidden="true">
       {n}
     </span>
   );
 
-  return (
-    <section id="break" className="section !pt-0">
-      <Reveal className="rounded-[2rem] border border-line bg-surface p-6 sm:p-12">
-        <p className="eyebrow">Try it · UPI simulator</p>
-        <h3 className="mt-4 text-[2.3rem] font-semibold leading-none tracking-tight sm:text-5xl">
-          Pay ₹20 for chai. <em className="font-serif font-normal text-accent">Then break it.</em>
-        </h3>
-        <p className="mt-4 max-w-2xl leading-relaxed text-muted sm:text-lg">
-          First send ₹20 and watch it pass through five stops. Then pick what goes wrong and see how UPI recovers. Product work in payments is mostly designing these moments.
-        </p>
+  const Lesson = finished && (
+    <div className={`caption-in rounded-2xl p-4 max-sm:pr-14 sm:p-6 ${scenario.lesson.mine ? "bg-accent text-white" : "bg-ink text-white"}`}>
+      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white">{scenario.lesson.mine ? "Where I sat in this" : "Why it matters"}</p>
+      <p className="mt-1.5 font-semibold leading-snug sm:mt-2 sm:text-xl">{scenario.lesson.title}</p>
+      <p className="mt-1.5 text-[13px] leading-snug text-white sm:mt-2 sm:text-base sm:leading-relaxed">{scenario.lesson.body}</p>
+    </div>
+  );
 
-        <div className="mt-6 flex flex-col gap-4 xl:flex-row xl:items-center xl:gap-6">
-          <div className="flex items-center gap-3">
-            {step(1, !tried)}
+  return (
+    <section id="break" ref={wrap} data-three={three} className="machine relative scroll-mt-14" aria-label="UPI simulator">
+      <canvas ref={canvas} className={`machine-stage ${pin3d}`} role="img" aria-label="A 3D payment machine that follows the payment. Drag to turn it." />
+
+      {/* The simulator */}
+      <div ref={secA} className="machine-a relative">
+        <div className="machine-panel mx-auto flex max-w-6xl px-6 sm:px-10">
+          <div data-tour="break" className="machine-copy min-w-0">
+            <Reveal>
+              <p className="eyebrow max-sm:!hidden">Try it · UPI simulator</p>
+              <h3 className="text-[1.9rem] font-semibold leading-none tracking-tight sm:mt-4 sm:text-5xl">
+                Pay ₹20 for chai. <em className="block font-serif font-normal text-accent">Then break it.</em>
+              </h3>
+              <p className="mt-4 max-w-xl leading-relaxed text-muted max-sm:hidden sm:text-lg">
+                First send ₹20 and watch it pass through five stops. Then pick what goes wrong and see how UPI recovers. Product work in payments is mostly designing these moments.
+              </p>
+
+              <div className="mt-4 flex items-center gap-3 sm:mt-6">
+                {step(1, !tried)}
+                <button
+                  type="button"
+                  data-track="Payment broken"
+                  data-track-label="ok"
+                  onClick={pay}
+                  className="machine-pay relative isolate flex min-h-[2.75rem] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full bg-accent pl-2 pr-5 text-sm font-semibold text-white shadow-sm transition sm:min-h-[3.25rem] sm:text-base [@media(hover:hover)]:hover:bg-accent2"
+                >
+                  {!tried && <span className="machine-ping absolute inset-0 rounded-full bg-accent" aria-hidden="true" />}
+                  <svg viewBox="0 0 44 44" className="h-8 w-8 -rotate-90 sm:h-9 sm:w-9" aria-hidden="true">
+                    <circle cx="22" cy="22" r="19" pathLength="1" />
+                    <circle ref={ring} cx="22" cy="22" r="19" pathLength="1" />
+                    <path d="M15 17h14l-7 11z" />
+                  </svg>
+                  Pay ₹20
+                  {!tried && <span className="font-normal text-white">· start here</span>}
+                </button>
+                {three === "ready" && (
+                  <button
+                    type="button"
+                    aria-pressed={soundOn}
+                    onClick={() => {
+                      stage.current?.sound.setOn(!soundOn);
+                      setSoundOn(!soundOn);
+                    }}
+                    className="ml-auto min-h-[2.75rem] rounded-full px-3 text-[13px] font-medium text-muted hover:text-ink sm:ml-0"
+                  >
+                    Sound {soundOn ? "on" : "off"}
+                  </button>
+                )}
+              </div>
+
+              <div className="mt-3 flex flex-col gap-2 sm:mt-5 sm:gap-3">
+                <div className="flex shrink-0 items-center gap-3">
+                  {step(2, nudgeBreak)}
+                  <span className={`text-sm font-semibold transition-colors ${nudgeBreak ? "text-accent2" : "text-ink"}`}>{nudgeBreak ? "Now break it" : "Then break it"}</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5 sm:gap-2" role="group" aria-label="Choose what goes wrong">
+                  {SCENARIOS.slice(1).map((s, j) => {
+                    const i = j + 1;
+                    return (
+                      <button
+                        key={s.key}
+                        type="button"
+                        data-track="Payment broken"
+                        data-track-label={s.key}
+                        onClick={() => run(i)}
+                        aria-pressed={pick === i && shown > 0}
+                        className={`min-h-[2.75rem] rounded-full px-3 text-[13px] font-medium transition sm:px-4 sm:text-sm ${
+                          pick === i && shown > 0 ? "bg-ink text-white" : `border bg-surface text-ink hover:border-ink ${nudgeBreak ? "border-accent" : "border-line"}`
+                        }`}
+                      >
+                        {s.chip}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* On phones the machine's own screen shows the five stops, so this stays one line. */}
+              <div className="mt-3 min-h-[8.6rem] sm:hidden">
+                {Lesson || (
+                  <p key={shown} className="caption-in rounded-2xl bg-surface p-4 text-sm leading-snug text-ink ring-1 ring-line">
+                    {current ? current.log : "Tap Pay and watch the machine."}
+                  </p>
+                )}
+              </div>
+
+              <div className="machine-flow mt-8 max-sm:sr-only">
+                <ol className="relative space-y-1.5 before:absolute before:bottom-5 before:left-5 before:top-5 before:w-px before:bg-line">
+                  {NODES.map((node, n) => {
+                    const s = state[n];
+                    const on = current?.at === n;
+                    return (
+                      <li key={node.label} className={`relative flex items-center gap-3 rounded-2xl py-1 pr-2 transition ${on ? "bg-surface" : ""}`}>
+                        <span
+                          className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 font-mono text-sm transition-colors duration-300 ${
+                            s ? tone[s] : "border-line bg-surface text-muted"
+                          } ${on ? "scale-110" : ""}`}
+                          aria-hidden="true"
+                        >
+                          {s ? mark[s] : n + 1}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[15px] font-semibold leading-tight">
+                            {node.label}
+                            {node.mine && <span className="ml-2 whitespace-nowrap rounded-full bg-accent-soft px-2 py-0.5 align-middle font-mono text-[11px] font-medium text-accent2">I worked here</span>}
+                          </span>
+                          <span className="block text-[13px] leading-snug text-muted">{node.sub}</span>
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ol>
+                <div className="rounded-2xl bg-surface p-4 font-mono text-xs leading-relaxed ring-1 ring-line" aria-live="polite">
+                  {shown === 0 ? (
+                    <p className="text-muted">Press Pay ₹20 to send the payment. Each stop lights up here, step by step.</p>
+                  ) : (
+                    <ul className="space-y-1.5">
+                      {frames.map((f, n) => (
+                        <li key={`${turn}-${n}`} className={`caption-in ${f.s === "fail" ? "text-accent2" : f.s === "wait" ? "text-amber-700" : "text-ink"}`}>
+                          <span className="text-muted">{mark[f.s]} </span>
+                          {f.log}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+              <div className="mt-6 min-h-[12rem] max-sm:hidden">{Lesson}</div>
+            </Reveal>
+          </div>
+          {three === "off" && (
+            <div className="machine-flat">
+              <Phone screen={phone} onPay={() => run(0)} />
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Inside the machine: each part stands for a product */}
+      <div ref={secB} className="machine-b relative">
+        <div className={`${pin3d} overflow-clip`}>
+          <h3 className="sr-only">Inside the machine: six products I worked on</h3>
+          <svg ref={lines} className="machine-lines" aria-hidden="true">
+            {machineParts.map((p) => (
+              <g key={p.part}>
+                <polyline />
+                <circle r="3" />
+              </g>
+            ))}
+          </svg>
+          {machineParts.map((p, i) => (
+            <div key={p.part} ref={(el) => (labels.current[i] = el)} className={`machine-label ${p.side} ${active === i ? "on" : ""}`} style={{ "--row": Math.floor(i / 2) }}>
+              <button type="button" onClick={() => stage.current?.goTo(i)} aria-current={active === i}>
+                <small>{p.name}</small>
+                <strong>{p.title}</strong>
+                <em>{p.metric}</em>
+              </button>
+              <div className="machine-why">
+                <p>{p.why}</p>
+                {p.index !== null && (
+                  <button type="button" tabIndex={active === i ? 0 : -1} onClick={() => window.dispatchEvent(new CustomEvent("case:open", { detail: { index: p.index, from: "machine" } }))}>
+                    Open the case →
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+          <div className="machine-dots">
+            {machineParts.map((p, i) => (
+              <button key={p.part} type="button" aria-label={p.name} className={active === i ? "on" : ""} onClick={() => stage.current?.goTo(i)} />
+            ))}
+          </div>
+          <div className="machine-tools">
             <button
               type="button"
-              data-track="Payment broken"
-              data-track-label="ok"
-              onClick={() => run(0)}
-              aria-pressed={pick === 0 && shown > 0}
-              className="relative flex min-h-[2.75rem] shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-accent px-5 text-sm font-semibold text-white shadow-sm transition [@media(hover:hover)]:hover:bg-ink"
+              aria-pressed={blueprint}
+              onClick={() => {
+                stage.current?.blueprint(!blueprint);
+                setBlueprint(!blueprint);
+              }}
             >
-              {!tried && <span className="absolute inset-0 animate-ping rounded-full bg-accent/30" aria-hidden="true" />}
-              <span aria-hidden="true">▶</span> Pay ₹20
-              {!tried && <span className="font-normal text-white/90">· start here</span>}
+              {blueprint ? "Back to the machine" : "See the blueprint"}
+            </button>
+            <button type="button" className="max-sm:!hidden" onClick={() => secC.current?.nextElementSibling?.scrollIntoView({ behavior: "smooth" })}>
+              Skip ahead ↓
             </button>
           </div>
+        </div>
+      </div>
 
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-            <div className="flex shrink-0 items-center gap-3">
-              {step(2, nudgeBreak)}
-              <span className={`text-sm font-semibold transition-colors ${nudgeBreak ? "text-accent2" : "text-ink"}`}>
-                {nudgeBreak ? "Now break it →" : "Then break it:"}
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-2 max-sm:pl-9" role="group" aria-label="Choose what goes wrong">
-              {SCENARIOS.slice(1).map((s, j) => {
-                const i = j + 1;
-                return (
-                  <button
-                    key={s.key}
-                    type="button"
-                    data-track="Payment broken"
-                    data-track-label={s.key}
-                    onClick={() => run(i)}
-                    aria-pressed={pick === i && shown > 0}
-                    className={`min-h-[2.75rem] rounded-full px-3 text-[13px] font-medium transition sm:px-4 sm:text-sm ${
-                      pick === i && shown > 0 ? "bg-ink text-white" : `border bg-paper text-ink hover:border-ink ${nudgeBreak ? "border-accent" : "border-line"}`
-                    }`}
-                  >
-                    {s.chip}
-                  </button>
-                );
-              })}
-            </div>
+      <div ref={secC} className="machine-c relative">
+        <div className={`${pin3d} mx-auto flex max-w-6xl items-end px-6 pb-10 sm:items-center sm:px-10 sm:pb-0`}>
+          <div className="machine-end w-full sm:ml-auto sm:max-w-md">
+            <h3 className="text-[2.3rem] font-semibold leading-none tracking-tight sm:text-6xl">
+              All six, back in <em className="sm:block font-serif font-normal text-accent">one.</em>
+            </h3>
+            <p className="mt-4 text-lg text-muted">People never see the parts. They pay, and it works. That is the job.</p>
           </div>
         </div>
-
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_15rem] lg:gap-12">
-          <div className="min-w-0">
-            <div className="sticky top-[4.75rem] z-20 mb-4 lg:hidden">
-              <Phone screen={phone} compact />
-            </div>
-            <ol className="relative space-y-3 before:absolute before:bottom-5 before:left-5 before:top-5 before:w-px before:bg-line">
-              {NODES.map((node, n) => {
-                const s = state[n];
-                const active = current?.at === n;
-                return (
-                  <li key={node.label} className={`relative flex items-center gap-4 rounded-2xl py-1 pr-2 transition ${active ? "bg-paper" : ""}`}>
-                    <span
-                      className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 font-mono text-sm transition-colors duration-300 ${
-                        s ? tone[s] : "border-line bg-surface text-muted"
-                      } ${active ? "scale-110" : ""}`}
-                      aria-hidden="true"
-                    >
-                      {s ? mark[s] : n + 1}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-semibold leading-tight">
-                        {node.label}
-                        {node.mine && <span className="ml-2 whitespace-nowrap rounded-full bg-accent-soft px-2 py-0.5 align-middle font-mono text-[11px] font-medium text-accent2">I worked here</span>}
-                      </span>
-                      <span className="block text-sm text-muted">{node.sub}</span>
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
-
-            <div className="mt-6 min-h-[7.5rem] rounded-2xl bg-paper p-4 font-mono text-xs leading-relaxed sm:text-[13px]" aria-live="polite">
-              {shown === 0 ? (
-                <p className="text-muted">Tap ▶ Pay ₹20 to send the payment. Each stop lights up here, step by step.</p>
-              ) : (
-                <ul className="space-y-1">
-                  {frames.map((f, n) => (
-                    <li key={n} className={`caption-in ${f.s === "fail" ? "text-accent2" : f.s === "wait" ? "text-amber-700" : "text-ink"}`}>
-                      <span className="text-muted">{mark[f.s]} </span>
-                      {f.log}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-
-          <div className="hidden lg:block">
-            <Phone screen={phone} onPay={() => run(0)} />
-          </div>
-        </div>
-
-        {finished && (
-          <div className={`caption-in mt-8 rounded-2xl p-5 sm:p-6 ${scenario.lesson.mine ? "bg-accent text-white" : "bg-ink text-white"}`}>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white">{scenario.lesson.mine ? "Where I sat in this" : "Why it matters"}</p>
-            <p className="mt-2 text-xl font-semibold leading-snug">{scenario.lesson.title}</p>
-            <p className="mt-2 leading-relaxed text-white">{scenario.lesson.body}</p>
-            <div className="mt-4 flex flex-wrap gap-3 text-sm">
-              {SCENARIOS.map((_, i) => i)
-                .filter((i) => i !== pick && i !== 0)
-                .slice(0, 2)
-                .map((i) => (
-                  <button key={SCENARIOS[i].key} type="button" onClick={() => run(i)} className="min-h-[2.75rem] rounded-full bg-white/15 px-4 font-medium transition hover:bg-white/25">
-                    Try: {SCENARIOS[i].chip}
-                  </button>
-                ))}
-            </div>
-          </div>
-        )}
-      </Reveal>
+      </div>
+      <span className="block" aria-hidden="true" />
     </section>
   );
 };

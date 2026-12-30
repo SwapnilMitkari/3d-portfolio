@@ -1,0 +1,78 @@
+/* The UPI simulator with the 3D machine behind it. The canvas is pinned to the screen while three blocks
+   scroll over it: A the simulator, B the machine taken apart, C the machine rebuilt. */
+.machine { background: var(--stage, #f6f5f2); }
+.machine-stage { display: block; width: 100%; margin-bottom: -100svh; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity 0.7s; }
+.machine-stage.is-held { cursor: grabbing; }
+.machine[data-three="ready"] .machine-stage { opacity: 1; }
+.machine-a, .machine-b, .machine-c { pointer-events: none; }
+.machine :is(.machine-copy, .machine-flat, button) { pointer-events: auto; }
+.machine-a { min-height: 165vh; }
+.machine-b { height: 560vh; }
+.machine-c { height: 150vh; }
+.machine-panel { padding-top: 6rem; padding-bottom: 6rem; }
+.machine-copy { width: min(56%, 38rem); }
+:is(.machine-copy, .machine-end) { transition: opacity 0.4s; }
+.is-dark :is(.machine-copy, .machine-end) { opacity: 0; }
+.machine-ping { z-index: -1; animation: machine-ping 1.8s ease-out infinite; }
+@keyframes machine-ping { from { opacity: 0.45; transform: none; } to { opacity: 0; transform: scale(1.14, 1.5); } }
+.machine-flow { display: grid; grid-template-columns: 15.5rem 1fr; gap: 1rem; }
+.machine-pay circle { fill: none; stroke: rgba(255, 255, 255, 0.32); stroke-width: 4; }
+.machine-pay circle + circle { stroke: #fff; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.machine-pay path { fill: #fff; }
+
+.machine-label, .machine-lines, .machine-dots, .machine-tools { opacity: 0; visibility: hidden; transition: opacity 0.45s, visibility 0.45s; }
+.is-open :is(.machine-lines, .machine-tools) { opacity: 1; visibility: visible; }
+.machine-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.machine-lines polyline { fill: none; stroke: rgba(246, 245, 242, 0.24); transition: stroke 0.3s; }
+.machine-lines circle { fill: rgba(246, 245, 242, 0.5); transition: fill 0.3s; }
+.machine-lines .on polyline { stroke: #ff5a60; stroke-width: 1.5; }
+.machine-lines .on circle { fill: #ff5a60; }
+.machine-label { --edge: max(2.5rem, calc(50vw - 33.5rem)); position: absolute; top: calc(15vh + var(--row) * 26vh); width: 16.5rem; color: #f6f5f2; }
+.machine-label.left { left: var(--edge); }
+.machine-label.right { right: var(--edge); }
+.is-open .machine-label { visibility: visible; opacity: 0.66; }
+.is-open .machine-label:is(.on, :hover, :focus-within) { opacity: 1; }
+.machine-label > button { display: block; width: 100%; text-align: left; }
+.machine-label small { display: block; font-size: 14px; color: #c4c2bd; }
+.machine-label strong { display: block; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+.machine-label em { display: block; font-style: normal; font-weight: 600; color: #ff7a80; }
+.machine-why { max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; font-size: 15px; line-height: 1.5; color: #d2d0cb; transition: max-height 0.45s, opacity 0.35s, visibility 0.35s; }
+.on .machine-why { max-height: 14rem; opacity: 1; margin-top: 6px; visibility: visible; }
+.machine-why button { min-height: 2.75rem; font-weight: 600; color: #fff; }
+.machine-why button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.machine-dots { display: none; }
+.machine-tools { position: absolute; bottom: 26px; left: max(2.5rem, calc(50vw - 33.5rem)); right: max(2.5rem, calc(50vw - 33.5rem)); display: flex; gap: 10px; }
+.machine-tools button { min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1px solid rgba(246, 245, 242, 0.3); background: rgba(12, 12, 14, 0.6); color: #f6f5f2; font-size: 14px; font-weight: 500; }
+.machine-tools button:hover { border-color: #f6f5f2; }
+
+/* No 3D on this device: the simulator keeps working with a flat phone, and the tour of the parts is left out. */
+.machine[data-three="off"] :is(.machine-stage, .machine-b, .machine-c) { display: none; }
+.machine[data-three="off"] .machine-a { min-height: 0; }
+.machine-flat { margin: auto; }
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .machine-copy { width: 100%; padding-top: 44vh; }
+  .machine-label, .machine-label.left, .machine-label.right { left: 2.5rem; right: 2.5rem; }
+}
+@media (max-width: 899px) {
+  .machine-label, .machine-label.left, .machine-label.right { left: 1.5rem; right: 1.5rem; top: auto; bottom: 88px; width: auto; }
+  .is-open .machine-label:not(.on) { opacity: 0; visibility: hidden; }
+  .machine-lines { display: none; }
+  .machine-dots { display: flex; position: absolute; left: 14px; bottom: 26px; }
+  .is-open .machine-dots { opacity: 1; visibility: visible; }
+  .machine-dots button { width: 30px; height: 44px; display: grid; place-items: center; }
+  .machine-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 9px; background: rgba(246, 245, 242, 0.35); transition: 0.3s; }
+  .machine-dots .on::before { width: 20px; background: #ff5a60; }
+  .machine-tools { left: auto; right: 1.5rem; }
+}
+@media (max-width: 639px) {
+  .machine-a { min-height: 0; height: 150svh; }
+  .machine-b { height: 470svh; }
+  .machine-c { height: 130svh; }
+  .machine-panel { position: sticky; top: 0; height: 100svh; padding-top: 0; padding-bottom: 1.25rem; align-items: flex-end; }
+  .machine-copy { width: 100%; position: relative; z-index: 0; }
+  .machine-copy::before { content: ""; z-index: -1; position: absolute; inset: -2.5rem -1.5rem -1.25rem; background: linear-gradient(transparent, var(--stage, #f6f5f2) 3.25rem); }
+  .machine-flat { display: none; }
+  .machine[data-three="off"] .machine-a, .machine[data-three="off"] .machine-panel { height: auto; position: static; padding-top: 2.5rem; }
+}
+@media (max-height: 700px) and (min-width: 900px) { .machine-label { top: calc(13vh + var(--row) * 27vh); } .machine-label .machine-why { font-size: 14px; } }
