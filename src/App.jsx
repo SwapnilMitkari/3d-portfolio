@@ -23,7 +23,7 @@ const Arrive = () => {
 const App = () => {
   return (
     <>
-      <a href="#work" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
+      <a href="#more" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
         Skip to content
       </a>
       <Backdrop />
@@ -31,6 +31,7 @@ const App = () => {
       <Navbar />
       <main>
         <Hero />
+        <div id="more" className="scroll-mt-20" />
         <Suspense fallback={<div className="h-[400vh]" />}>
           <Rest />
           <Arrive />

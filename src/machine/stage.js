@@ -145,8 +145,9 @@ export const createStage = async ({ canvas, wrap, parts: [secA, secB, secC], lab
   const print = () => {
     S.printing = true;
     S.fall = 0;
-    S.print = 0;
-    sound.printing(true);
+    S.print = still ? 1 : 0;
+    S.printing = !still;
+    if (!still) sound.printing(true);
   };
   const tear = () => {
     if (S.print > 0 && !S.fall) S.fall = 0.001;

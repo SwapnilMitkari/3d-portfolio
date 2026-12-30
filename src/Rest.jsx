@@ -12,11 +12,12 @@ import Numbers from "./components/Numbers";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Recommendations from "./components/Recommendations";
-import StoryMode from "./components/StoryMode";
+import StoryMode, { isPhone } from "./components/StoryMode";
 
 // Everything below the first screen, one section at a time, top to bottom. Each is drawn in a quiet moment,
 // so the page answers taps and scrolls while it fills in (it takes well under a second).
 // Laptop-only sections stay hidden on phones, where StoryMode plays them, but still open their pop-ups.
+// So phones skip drawing them until the visitor first touches or scrolls.
 const laptop = (node) => <div className="max-sm:hidden">{node}</div>;
 const sections = [
   <StoryMode key="stories" />,
@@ -36,7 +37,18 @@ const sections = [
   <Contact key="contact" />,
 ];
 
+const hiddenOnPhones = (section) => section.type === "div";
+
 const Rest = () => {
+  const [touched, setTouched] = useState(() => !isPhone());
+  useEffect(() => {
+    if (touched) return undefined;
+    const wake = () => setTouched(true);
+    const kinds = ["scroll", "pointerdown", "keydown", "stories:open"];
+    kinds.forEach((k) => window.addEventListener(k, wake, { passive: true }));
+    return () => kinds.forEach((k) => window.removeEventListener(k, wake));
+  }, [touched]);
+
   // Arriving at an #anchor, or part-way down after a reload, needs the full page at once.
   const [count, setCount] = useState(() => (window.location.hash || window.scrollY > 0 ? sections.length : 1));
   const done = count >= sections.length;
@@ -63,7 +75,7 @@ const Rest = () => {
   return (
     <>
       {sections.slice(0, count).map((section, i) => (
-        <Fragment key={i}>{section}</Fragment>
+        <Fragment key={i}>{touched || !hiddenOnPhones(section) ? section : null}</Fragment>
       ))}
       {!done && <div className="h-[400vh]" />}
     </>

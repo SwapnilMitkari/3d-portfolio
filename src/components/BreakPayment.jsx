@@ -156,6 +156,16 @@ const Phone = ({ screen, compact = false, onPay }) => {
   );
 };
 
+const canDraw3d = () => {
+  try {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return Boolean(gl);
+  } catch {
+    return false;
+  }
+};
+
 const STOPS = NODES.map((n) => n.label);
 const pin3d = "sticky top-0 h-[100svh]";
 
@@ -218,8 +228,9 @@ const BreakPayment = () => {
     let gone = false;
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
+        if (!entry.isIntersecting) return undefined;
         io.disconnect();
+        if (!canDraw3d()) return setThree("off");
         import("../machine/stage.js")
           .then(({ createStage }) =>
             createStage({
@@ -241,6 +252,7 @@ const BreakPayment = () => {
             return undefined;
           })
           .catch(() => !gone && setThree("off"));
+        return undefined;
       },
       { rootMargin: "1600px 0px" }
     );
@@ -337,7 +349,7 @@ const BreakPayment = () => {
                     <path d="M15 17h14l-7 11z" />
                   </svg>
                   Pay ₹20
-                  {!tried && <span className="font-normal text-white">· start here</span>}
+                  {!tried && <span className="font-normal text-white max-[359px]:hidden">· start here</span>}
                 </button>
                 {three === "ready" && (
                   <button
@@ -347,7 +359,7 @@ const BreakPayment = () => {
                       stage.current?.sound.setOn(!soundOn);
                       setSoundOn(!soundOn);
                     }}
-                    className="ml-auto min-h-[2.75rem] rounded-full px-3 text-[13px] font-medium text-muted hover:text-ink sm:ml-0"
+                    className="ml-auto min-h-[2.75rem] whitespace-nowrap rounded-full px-3 text-[13px] font-medium text-muted hover:text-ink sm:ml-0"
                   >
                     Sound {soundOn ? "on" : "off"}
                   </button>
