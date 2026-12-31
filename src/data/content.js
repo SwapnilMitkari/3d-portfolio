@@ -6,7 +6,7 @@ export const profile = {
   name: "Swapnil Mitkari",
   role: "Product Manager",
   // The chip above the hero headline: the non-standard path, on purpose.
-  origin: "Ex-AVP, Payments · RBL Bank · 6 yrs",
+  origin: "Ex-AVP, Payments · RBL Bank",
   originNote: "Now at Masters' Union.",
   // Hover the name in the hero to roll through these.
   sides: ["product builder", "pain-point hunter", "poet", "horse rider", "home cook"],
@@ -29,7 +29,7 @@ export const profile = {
 // The three numbers in the hero, so the proof is visible before anyone scrolls.
 export const proof = [
   { value: "79→92%", label: "UPI payment success, in 4 months", href: "#work" },
-  { value: "₹197 Cr+", label: "Business impact at RBL Bank", href: "#work" },
+  { value: "₹192 Cr+", label: "Business impact at RBL Bank", href: "#work" },
   { value: "320+", label: "APIs in the portfolio I managed", href: "#work" },
 ];
 
@@ -96,9 +96,9 @@ export const recommendations = [
 
 // The 30-second read under the hero: four questions a recruiter asks, answered in one line each.
 export const snapshot = [
-  { q: "Who I am", a: "A product manager in payments. Six years at RBL Bank, from trainee to AVP. Now doing a PGP at Masters' Union.", href: "#path", link: "See the path" },
+  { q: "Who I am", a: "A product manager in payments. Nearly six years at RBL Bank, from trainee to AVP, leading a pod of six. Now doing a PGP at Masters' Union.", href: "#path", link: "See the path" },
   { q: "What I can do", a: "Payments end to end, API platforms, 0-to-1 launches, partnerships and GTM, with the system design underneath.", href: "#payments", link: "See payments, globally" },
-  { q: "What I've done", a: "₹197 Cr+ business impact, 8 lakh+ customers reached, and UPI success lifted from 79% to 92%.", href: "#work", link: "Open the case files" },
+  { q: "What I've done", a: "₹192 Cr+ business impact, 8 lakh+ customers reached, and UPI success lifted from 79% to 92%.", href: "#work", link: "Open the case files" },
   { q: "How I am", a: "I start from the customer's pain and stay until it's fixed. Off the clock: horse rider, poet, cook and speaker.", href: "#habits", link: "Meet the person" },
 ];
 
@@ -112,6 +112,7 @@ export const guide = [
   { id: "numbers", title: "At scale", note: "The numbers behind the work" },
   { id: "path", title: "The path", note: "From trainee to AVP" },
   { id: "archive", title: "The archive", note: "More work, told quickly" },
+  { id: "team", title: "How I lead", note: "A pod of six, one board" },
   { id: "habits", title: "How I work", note: "Six habits, all with receipts" },
   { id: "contact", title: "Say hello", note: "My inbox is open" },
 ];
@@ -287,6 +288,16 @@ export const beyond = {
   volunteer: { title: "Volunteer", body: "Managed hostel logistics for 1,000+ visitors at ISHA Foundation's Maha Shivratri. Tutored 50 children weekly with Bhoomi Foundation." },
 };
 
+// How Swapnil leads. Every figure is from his resume.
+export const team = {
+  intro: "At RBL Bank I led a cross-functional pod of six, with all our work on one JIRA board. Together we shipped 25+ user stories and cut release delays in half.",
+  delay: { label: "Release delay", before: 12, after: 6 },
+  facts: [
+    { value: "40→72%", label: "Sprint velocity, after I started a Buddy Program and a Holiday Planner to lift team engagement." },
+    { value: "100+", label: "People in the college tech community I led, as President of IEEE '18 and Vice President of Inc '19." },
+  ],
+};
+
 export const habitsQuote =
   "My focus is simple: turn complex banking problems into clean, scalable digital solutions that people actually use.";
 
@@ -337,7 +348,7 @@ export const habits = [
 ];
 
 export const numbers = {
-  hero: { value: "₹197 Cr+", label: "Business impact through GTM strategy, partnerships, platform modernisation and cross-functional execution." },
+  hero: { value: "₹192 Cr+", label: "Business impact through GTM strategy, partnerships, platform modernisation and cross-functional execution." },
   tiles: [
     { value: "8 lakh+", label: "Customers reached by 3 product launches" },
     { value: "80+", label: "Product features owned" },
@@ -391,9 +402,9 @@ export const tourSteps = [
   { target: "#playground", title: "Playground", text: "Eight everyday apps, and the small pains they still miss. Each concept shows what he would change as their product manager." },
   { target: "#work", title: "Case files", text: "Five case files. Every one starts with a customer pain point." },
   { target: '[data-tour="case-1"]', title: "Inside a case", text: "Open one to see the pain, what he did, and what changed." },
-  { target: "#numbers", title: "At scale", text: "The receipts: ₹197 Cr+ impact, 8 lakh+ customers and a few awards." },
+  { target: "#numbers", title: "At scale", text: "The receipts: ₹192 Cr+ impact, 8 lakh+ customers and a few awards." },
   { target: "#path", title: "The path", text: "From Technology Trainee to AVP at RBL Bank, and now back in the classroom." },
-  { target: "#archive", title: "The archive", text: "Fifteen more pieces of work, from Darpan to a grocery startup he co-founded." },
+  { target: "#team", title: "How he leads", text: "He led a pod of six. Release delays went from 12 days to 6." },
   { target: "#habits", title: "How he works", text: "Six habits, each on its own card. Pick one: its name is on the front, the story on the back." },
   { target: "#people", title: "What people say", text: "Three recommendations, word for word, from a VP at IndusInd Bank, Product at NPCI International and PwC India." },
   { target: "#contact", title: "That's the tour", text: "That's everything. His inbox is open." },

@@ -145,10 +145,10 @@ const Hero = () => {
           <div className="mt-7 flex animate-rise items-start gap-3">
             <span className="mt-1 flex flex-col items-center font-mono text-[10px] text-accent" aria-hidden="true">
               <span className="h-5 w-px bg-accent" />
-              6+ yrs
+              ~6 yrs
             </span>
             <p className="max-w-xl text-lg leading-relaxed text-muted">
-              Payments product manager. Six years at RBL Bank, from trainee to AVP. I take a customer complaint, trace it to its root cause, and ship the fix.
+              Payments product manager. Nearly six years at RBL Bank, from trainee to AVP. I take a customer complaint, trace it to its root cause, and ship the fix.
             </p>
           </div>
 
@@ -205,8 +205,7 @@ const Hero = () => {
 
       <div className="relative mx-auto flex max-w-page items-center justify-between px-6 pb-4 sm:px-10">
         <button type="button" onClick={() => window.dispatchEvent(new Event("chat:open"))} className="flex min-h-[2.75rem] items-center gap-2 text-sm text-muted transition hover:text-ink">
-          <span className="h-2 w-2 rounded-full bg-green-500" aria-hidden="true" />
-          Questions? <span className="font-medium text-accent2 underline-offset-4 hover:underline">Ask about my work</span>
+          Questions? <span className="font-medium text-accent2 underline-offset-4 hover:underline">Ask me directly</span>
         </button>
         <Coords />
       </div>

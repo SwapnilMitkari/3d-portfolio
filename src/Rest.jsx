@@ -6,6 +6,7 @@ import Payments from "./components/Payments";
 import BreakPayment from "./components/BreakPayment";
 import Path from "./components/Path";
 import Habits from "./components/Habits";
+import Team from "./components/Team";
 import Playground from "./components/Playground";
 import Numbers from "./components/Numbers";
 import Contact from "./components/Contact";
@@ -25,11 +26,12 @@ const sections = [
   laptop(<Payments />),
   <BreakPayment key="break" />,
   laptop(<Playground />),
-  laptop(<Chapter id="done" n="03" title="What I've done" answer="Five products built from customer pain, the numbers they moved, and six years from trainee to AVP." />),
+  laptop(<Chapter id="done" n="03" title="What I've done" answer="Five products built from customer pain, the numbers they moved, and the climb from trainee to AVP." />),
   laptop(<CaseFiles />),
   laptop(<Numbers />),
   laptop(<Path />),
   laptop(<Chapter id="person" n="04" title="How I am as a person" answer="How I work with people and problems, and the numbers each habit moved." />),
+  <Team key="team" />,
   laptop(<Habits />),
   <Recommendations key="people" />,
   <Contact key="contact" />,

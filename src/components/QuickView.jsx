@@ -10,7 +10,7 @@ const CARDS = [
   {
     k: "Who",
     big: "Trainee → AVP",
-    body: "Product manager in payments. Six years at RBL Bank, now doing a PGP in Technology & Business Management at Masters' Union.",
+    body: "Product manager in payments. Nearly six years at RBL Bank, where I led a pod of six. Now doing a PGP in Technology & Business Management at Masters' Union.",
     href: "#path",
     link: "The path",
   },
@@ -18,7 +18,7 @@ const CARDS = [
     k: "Impact",
     stats: [
       ["79% → 92%", "UPI success in 4 months"],
-      ["₹197 Cr+", "business impact"],
+      ["₹192 Cr+", "business impact"],
       ["8 lakh+", "customers, 3 launches"],
     ],
     href: "#work",

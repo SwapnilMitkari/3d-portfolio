@@ -27,6 +27,7 @@ export const installTracking = () => {
       const device = phone() ? "phone" : "desktop";
       if (/\.pdf$/i.test(href) && /resume/i.test(href)) track("Resume downloaded", { device });
       else if (href.includes("calendar.google.com")) track("Book 15 min clicked", { device });
+      else if (href.startsWith("https://wa.me/")) track("WhatsApp clicked", { device });
       else if (href.startsWith("mailto:")) track("Email clicked", { device });
       else if (href.includes("linkedin.com/in/swapnil")) track("LinkedIn clicked", { device });
     },
@@ -35,7 +36,7 @@ export const installTracking = () => {
 
   const on = (event, name, pick) => window.addEventListener(event, (e) => track(name, pick?.(e)));
   on("quick:open", "60-second view opened");
-  on("chat:open", "Chat opened");
+  on("chat:open", "Ask me opened");
   on("tour:start", "Tour started", () => ({ device: phone() ? "phone" : "desktop" }));
   on("story:open", "Film opened");
   on("stories:open", "Stories opened", (e) => ({ chapter: e.detail?.chapter || "all" }));

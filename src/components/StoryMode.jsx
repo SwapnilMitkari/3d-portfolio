@@ -78,7 +78,7 @@ const Stat = ({ value, label, dark, hidden }) => (
     <p className="text-3xl font-semibold tracking-tight">
       {hidden ? (
         <span aria-label="Kept confidential">
-          ₹<span className="select-none blur-md" aria-hidden="true">88 Cr+</span>
+          ₹<span className="mx-1 inline-block h-[0.62em] w-[2.6em] rounded-md bg-current opacity-60 blur-[7px]" aria-hidden="true" />
         </span>
       ) : (
         <Count>{value}</Count>

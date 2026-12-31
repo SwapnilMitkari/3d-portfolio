@@ -12,5 +12,5 @@ export const receiptRows = [
   ["UPI payments that went through", "79 → 92%"],
   ["Gave up after a failed payment", "18 → 12%"],
   ["Shops live on Paytm machines", "400+"],
-  ["Business impact", "₹197 Cr+"],
+  ["Business impact", "₹192 Cr+"],
 ];

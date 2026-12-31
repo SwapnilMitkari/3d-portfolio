@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-// Counts a figure up the first time it is seen: "₹197 Cr+", "79→92%" or "−72%".
+// Counts a figure up the first time it is seen: "₹192 Cr+", "79→92%" or "−72%".
 // In "79→92%" the first number stays and the second one climbs from it. Screen readers get the final text.
 const Count = ({ children, ms = 1400, className = "" }) => {
   const text = String(children);

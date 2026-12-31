@@ -45,10 +45,10 @@ const pictures = [
   <Marks key="branches" cols={40} rows={10} />,
 ];
 
-// One square for each crore: 197 of them.
+// One square for each crore: 192 of them.
 const Crores = () => (
   <svg viewBox="0 0 330 60" className="crores mt-8 w-full sm:mt-10" aria-hidden="true">
-    {Array.from({ length: 197 }, (_, i) => (
+    {Array.from({ length: 192 }, (_, i) => (
       <rect key={i} x={(i % 33) * 10 + 1} y={Math.floor(i / 33) * 10 + 1} width="7.4" height="7.4" rx="1.6" style={{ transitionDelay: `${i * 7}ms` }} />
     ))}
   </svg>

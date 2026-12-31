@@ -1,0 +1,17 @@
+/* The pod: six people who start apart and end up around one board. */
+.pod { width: 100%; max-width: 30rem; margin: 1.25rem auto; overflow: visible; }
+.pod line { stroke: #e1262d; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.35s; }
+.pod.is-together line { stroke-dashoffset: 0; transition: stroke-dashoffset 0.6s calc(0.65s + var(--i) * 70ms) ease-out; }
+.pod-board > rect { fill: #1d1d1f; stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.5; }
+.pod-cards rect { fill: rgba(255, 255, 255, 0.22); transition: fill 0.4s calc(var(--i) * 90ms); }
+.is-together .pod-cards rect { fill: #fff; transition-delay: calc(1s + var(--i) * 120ms); }
+.pod-person { transition: transform 1s calc(var(--i) * 45ms) cubic-bezier(0.3, 1.25, 0.5, 1); }
+.pod-person > circle:first-child { fill: #3a3a3d; stroke: #111; stroke-width: 4; transition: fill 0.5s; }
+.pod-person .pod-face { fill: #cfcdc8; transition: fill 0.5s; }
+.is-together .pod-person > circle:first-child { fill: #e1262d; transition-delay: 0.7s; }
+.is-together .pod-person .pod-face { fill: #fff; transition-delay: 0.7s; }
+.pod-day { background: rgba(255, 255, 255, 0.12); transition: background-color 0.3s calc(var(--i) * 60ms); }
+.pod-day.is-late { background: #e1262d; }
+@media (prefers-reduced-motion: reduce) {
+  .pod *, .pod-day { transition: none !important; }
+}

@@ -52,6 +52,13 @@
 .machine-tools button { min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1px solid rgba(246, 245, 242, 0.3); background: rgba(12, 12, 14, 0.6); color: #f6f5f2; font-size: 14px; font-weight: 500; }
 .machine-tools button:hover { border-color: #f6f5f2; }
 
+/* Still loading: the parts are left out until the machine is there, so nobody scrolls through empty screens.
+   Laptops get the flat phone meanwhile, and it already works. */
+.machine[data-three="waiting"] :is(.machine-b, .machine-c) { display: none; }
+.machine[data-three="waiting"] .machine-a { min-height: 100vh; }
+@media (min-width: 900px) { .machine-wait { display: none; } }
+@media (max-width: 899px) { .machine[data-three="waiting"] .machine-flat { display: none; } }
+
 /* No 3D on this device: the simulator keeps working with a flat phone, and the tour of the parts is left out. */
 .machine[data-three="off"] :is(.machine-stage, .machine-b, .machine-c) { display: none; }
 .machine[data-three="off"] .machine-a { min-height: 0; }

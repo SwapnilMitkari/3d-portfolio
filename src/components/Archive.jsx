@@ -63,7 +63,7 @@ const ArchiveModal = ({ onClose }) => {
             <h3 id="archive-title" className="mt-2 text-3xl font-semibold tracking-tight">
               More stories, some best told <em className="font-serif font-normal text-accent">in person.</em>
             </h3>
-            <p className="mt-2 text-muted">Six years of work that didn't fit in five case files.</p>
+            <p className="mt-2 text-muted">Work that didn't fit in five case files.</p>
           </div>
           <button ref={closeRef} type="button" onClick={onClose} className="shrink-0 rounded-full border border-line px-3 py-1 text-sm hover:border-ink">
             Close ✕

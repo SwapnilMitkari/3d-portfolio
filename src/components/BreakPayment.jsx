@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import canDraw3d from "./canDraw3d";
 import * as sound from "../machine/sound";
 import { useEffect, useRef, useState } from "react";
@@ -161,6 +162,17 @@ const Phone = ({ screen, compact = false, onPay }) => {
 const STOPS = NODES.map((n) => n.label);
 const pin3d = "sticky top-0 h-[100svh]";
 
+// Runs `go` once the page has stopped scrolling, so a scroll in progress is never knocked off course.
+const whenStill = (go) => {
+  let last = window.scrollY;
+  const look = () => {
+    if (window.scrollY === last) return go();
+    last = window.scrollY;
+    return setTimeout(look, 140);
+  };
+  setTimeout(look, 140);
+};
+
 const BreakPayment = () => {
   const [pick, setPick] = useState(0);
   const [shown, setShown] = useState(0); // frames revealed so far
@@ -218,6 +230,16 @@ const BreakPayment = () => {
   // and is about two screens away, so nobody waits for it on the first screen.
   useEffect(() => {
     let gone = false;
+    // The section grows when the machine arrives. If the visitor has already gone past it, keep their place.
+    const unfold = () => {
+      const page = document.documentElement;
+      const { bottom } = wrap.current.getBoundingClientRect();
+      const before = wrap.current.offsetHeight;
+      page.style.overflowAnchor = "none";
+      flushSync(() => setThree("ready"));
+      if (bottom < window.innerHeight * 0.6) window.scrollBy({ top: wrap.current.offsetHeight - before, behavior: "instant" });
+      requestAnimationFrame(() => requestAnimationFrame(() => (page.style.overflowAnchor = "")));
+    };
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return undefined;
@@ -240,8 +262,7 @@ const BreakPayment = () => {
           .then((s) => {
             if (gone) return s.destroy();
             stage.current = s;
-            setThree("ready");
-            return undefined;
+            return whenStill(() => !gone && unfold());
           })
           .catch(() => !gone && setThree("off"));
         return undefined;
@@ -250,7 +271,9 @@ const BreakPayment = () => {
     );
     const moved = () => {
       window.removeEventListener("scroll", moved);
-      if (!gone) io.observe(wrap.current);
+      if (gone) return;
+      if (canDraw3d()) import("../machine/stage.js").catch(() => {}); // download first, ahead of the films further down
+      io.observe(wrap.current);
     };
     if (window.scrollY > 0) moved();
     else window.addEventListener("scroll", moved, { passive: true });
@@ -439,7 +462,7 @@ const BreakPayment = () => {
               <div className="mt-6 min-h-[12rem] max-sm:hidden">{Lesson}</div>
             </Reveal>
           </div>
-          {three === "off" && (
+          {three !== "ready" && (
             <div className="machine-flat">
               <Phone screen={phone} onPay={() => run(0)} />
             </div>

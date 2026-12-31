@@ -99,7 +99,7 @@ const Path = () => {
     <section id="path" className="section">
       <Reveal className="grid gap-6 md:grid-cols-2 md:items-end">
         <div>
-          <p className="eyebrow">Six years</p>
+          <p className="eyebrow">Nearly six years</p>
           <h3 className="title">
             The <em>path.</em>
           </h3>
