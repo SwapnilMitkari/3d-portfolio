@@ -109,11 +109,11 @@ const AskMini = () => {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="chat-launch group fixed bottom-24 right-3 z-30 flex items-center rounded-full bg-surface p-1.5 text-sm font-semibold text-ink shadow-xl ring-1 ring-ink/10 transition hover:scale-105 sm:bottom-6 sm:right-6"
+          className="chat-launch group fixed bottom-6 right-6 z-30 hidden items-center rounded-full bg-surface p-1.5 text-sm font-semibold text-ink shadow-xl ring-1 ring-ink/10 transition hover:scale-105 sm:flex"
           aria-label="Ask me directly"
         >
           <Mark className="h-10 w-10" />
-          {/* Only on wide screens or on hover, so it never sits on top of the text. */}
+          {/* Phones open this from "Hello" in the menu instead, so nothing floats over the text. Label: only on wide screens or on hover, so it never sits on top of the text. */}
           <span className="hidden whitespace-nowrap px-2.5 group-hover:sm:inline group-focus-visible:sm:inline min-[1600px]:inline">Ask me directly</span>
         </button>
       )}

@@ -188,7 +188,7 @@ const CaseFiles = () => {
             <h3 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
               Five products, each built from a customer <em className="font-serif font-normal text-accent">pain.</em>
             </h3>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/70">Pick any case to see the pain, what I did and what changed. Each one takes about two minutes to read.</p>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/70">Pick any case to see the pain, what I did and what changed. Each one is a one-minute read.</p>
           </div>
           <dl className="grid grid-cols-[1.25fr_1fr_1.1fr] gap-2 sm:gap-3">
             {[

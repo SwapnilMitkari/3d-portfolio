@@ -8,7 +8,7 @@ import "./Team.css";
 const BEFORE = [[52, 44], [214, 26], [338, 62], [84, 196], [236, 214], [352, 178]];
 const AFTER = [[110, 58], [200, 28], [290, 58], [110, 182], [200, 212], [290, 182]];
 
-const Pod = ({ together }) => (
+export const Pod = ({ together }) => (
   <svg viewBox="0 0 400 240" className={`pod ${together ? "is-together" : ""}`} role="img" aria-label={together ? "Six people joined around one board" : "Six people working apart"}>
     {AFTER.map(([x, y], i) => (
       <line key={i} x1="200" y1="120" x2={x} y2={y} pathLength="1" style={{ "--i": i }} />

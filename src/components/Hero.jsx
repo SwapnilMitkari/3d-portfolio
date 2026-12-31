@@ -4,30 +4,6 @@ import NameSides from "./NameSides";
 import HeroEndorsement from "./HeroEndorsement";
 import { film, profile, proof } from "../data/content";
 
-// Live cursor position, shown like a design tool's coordinate readout.
-const Coords = () => {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-
-  useEffect(() => {
-    let frame = 0;
-    const onMove = (e) => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => setPos({ x: Math.round(e.clientX), y: Math.round(e.clientY) }));
-    };
-    window.addEventListener("mousemove", onMove);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("mousemove", onMove);
-    };
-  }, []);
-
-  return (
-    <span className="font-mono text-xs text-muted">
-      x {pos.x}&nbsp;&nbsp;y {pos.y}
-    </span>
-  );
-};
-
 const asset = (path) => import.meta.env.BASE_URL + path.replace(/^\//, "");
 
 // A silent, looping glimpse of the film. Reduced-motion visitors get the still frame.
@@ -100,7 +76,6 @@ const Hero = () => {
     window.addEventListener("story:open", openStory);
     return () => window.removeEventListener("story:open", openStory);
   }, [openStory]);
-  const storySeconds = film.seconds.toString();
 
   return (
     <section id="home" className="relative overflow-hidden">
@@ -148,8 +123,20 @@ const Hero = () => {
               ~6 yrs
             </span>
             <p className="max-w-xl text-lg leading-relaxed text-muted">
-              Payments product manager. Nearly six years at RBL Bank, from trainee to AVP. I take a customer complaint, trace it to its root cause, and ship the fix.
+              Payments product manager. Nearly six years at RBL Bank, from trainee to AVP, leading a pod of six. I take a customer complaint, trace it to its root cause, and ship the fix.
             </p>
+          </div>
+
+          {/* One clear place to start. The film sits beside it; everything else is in the menu. */}
+          <div className="mt-6 flex animate-rise flex-wrap items-center gap-x-5 gap-y-2">
+            <button type="button" data-cursor="tour" onClick={() => window.dispatchEvent(new Event("tour:start"))} className="btn-dark !bg-accent !px-6 !py-3 hover:!bg-ink">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20">▶</span>
+              Start here: the tour
+              <span className="border-l border-white/40 pl-3 font-mono text-xs text-white">1:05</span>
+            </button>
+            <a href="#can-do" className="py-2 text-sm font-medium text-accent2 hover:underline">
+              or see what I can do →
+            </a>
           </div>
 
           {/* The proof, readable without scrolling: each number opens the work behind it. */}
@@ -166,20 +153,6 @@ const Hero = () => {
 
           {/* Social proof in the first screen: who vouches for me, linking to the full recommendations. */}
           <HeroEndorsement />
-
-          <div className="mt-6 flex animate-fade-up flex-wrap items-center gap-5 [animation-delay:300ms]">
-            <button type="button" data-cursor="tour" onClick={() => window.dispatchEvent(new Event("tour:start"))} className="btn-dark !bg-accent !px-6 !py-3 hover:!bg-ink">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20">▶</span>
-              Take the tour
-              <span className="border-l border-white/40 pl-3 font-mono text-xs text-white">1:05</span>
-            </button>
-            <a href="#can-do" className="py-2 text-sm font-medium text-accent2 hover:underline">
-              or jump to what I can do →
-            </a>
-            <button type="button" onClick={() => window.dispatchEvent(new Event("quick:open"))} className="flex min-h-[2.75rem] items-center gap-2 rounded-full bg-surface px-4 text-sm font-medium text-ink ring-1 ring-line transition hover:ring-ink">
-              Short on time? The 60-second version
-            </button>
-          </div>
         </div>
 
         <div ref={cardRef} data-tour="story" className="relative animate-fade-up rounded-3xl border border-line bg-surface/80 p-6 shadow-sm backdrop-blur [animation-delay:250ms]">
@@ -190,24 +163,7 @@ const Hero = () => {
           <p className="mt-4 text-center text-sm font-medium text-ink/80">
             One minute on what I build, how I fix things, and who I am off the clock.
           </p>
-          <button
-            type="button"
-            data-cursor="play"
-            onClick={openStory}
-            className="mt-4 flex w-full items-center justify-center gap-3 rounded-full bg-paper px-4 py-3 text-sm font-medium text-accent2 transition hover:bg-accent-soft"
-          >
-            <span className="cta-ping relative flex h-6 w-6 items-center justify-center rounded-full bg-accent text-[10px] text-white">▶</span>
-            Who was it built for?
-            <span className="font-mono text-xs text-muted">{storySeconds}s</span>
-          </button>
         </div>
-      </div>
-
-      <div className="relative mx-auto flex max-w-page items-center justify-between px-6 pb-4 sm:px-10">
-        <button type="button" onClick={() => window.dispatchEvent(new Event("chat:open"))} className="flex min-h-[2.75rem] items-center gap-2 text-sm text-muted transition hover:text-ink">
-          Questions? <span className="font-medium text-accent2 underline-offset-4 hover:underline">Ask me directly</span>
-        </button>
-        <Coords />
       </div>
 
       {storyOpen && (

@@ -336,9 +336,9 @@ const Navbar = () => {
           </a>
         </nav>
 
-        <a href="#contact" className="btn-dark !px-4 !py-2 md:hidden">
+        <button type="button" onClick={() => window.dispatchEvent(new Event("chat:open"))} className="btn-dark !px-4 !py-2 md:hidden">
           Hello
-        </a>
+        </button>
 
         {touring && !tour.modalOpen && <TourPanel tour={tour} />}
       </div>

@@ -8,7 +8,8 @@ import ExperimentScene from "./ExperimentScene";
 import useBackToClose from "./useBackToClose";
 import { track } from "../track";
 import HabitCard from "./HabitCard";
-import { archive, caseFiles, habits, habitsQuote, numbers, path, profile, quotes, snapshot } from "../data/content";
+import { Pod } from "./Team";
+import { archive, caseFiles, habits, habitsQuote, numbers, path, profile, quotes, snapshot, team } from "../data/content";
 import { experiments } from "../data/experiments";
 import { paymentOverviews, paymentsHero, paymentSystems } from "../data/payments";
 
@@ -87,6 +88,33 @@ const Stat = ({ value, label, dark, hidden }) => (
     <p className={`mt-1 text-xs leading-snug ${dark ? "text-white/60" : "text-muted"}`}>{label}</p>
   </div>
 );
+
+// The pod pulls together a moment after its frame opens.
+const TeamFrame = () => {
+  const [together, setTogether] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setTogether(true), 900);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <>
+      <div className="rounded-3xl bg-ink px-5 py-1">
+        <Pod together={together} />
+      </div>
+      <div className="mt-6">
+        <Kicker>How I lead</Kicker>
+      </div>
+      <Big>
+        Six people. <span className="block"><Em>One board.</Em></span>
+      </Big>
+      <p className="mt-4 text-lg leading-relaxed text-muted">{team.intro}</p>
+      <div className="mt-5 grid grid-cols-2 gap-3">
+        <Stat value={`${team.delay.before}→${team.delay.after}`} label="Days of release delay" />
+        <Stat value={team.facts[0].value} label="Sprint velocity" />
+      </div>
+    </>
+  );
+};
 
 /* ---------- Chapters ---------- */
 
@@ -354,6 +382,7 @@ const chapters = [
           <p className="mt-6 font-serif text-3xl italic leading-snug text-ink">“{habitsQuote}”</p>
         </>
       ),
+      () => <TeamFrame />,
       ...habits.map((h, i) => () => (
         <>
           <span className="hc-story">

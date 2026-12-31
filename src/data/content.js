@@ -141,6 +141,7 @@ export const caseFiles = [
       "UPI transaction success sat at 79%, so roughly one payment in five failed. Roadmap decision cycle time across digital channels stood at 65%.",
     steps: [
       "Took ownership of the 6–12 month product roadmap for UPI payments.",
+      "Tracked failed payments in Tableau, to see where they were breaking.",
       "Built a RICE-based prioritisation framework across digital channels, scoring every request on the same reach, impact, confidence and effort.",
     ],
     results: [
