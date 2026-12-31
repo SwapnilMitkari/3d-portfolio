@@ -195,6 +195,7 @@ const Habits = () => {
           .then(({ createCards }) => createCards({ canvas: canvas.current, habits, onLost: lost }))
           .then((m) => {
             if (gone) return m.destroy();
+            sound.prepare();
             L.metal = m;
             if (window.__m3test) window.__cards = m;
             setMetal(true);

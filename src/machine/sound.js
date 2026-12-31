@@ -1,14 +1,21 @@
 // Sound is made live in the browser. It only starts after the visitor presses something.
 import { useSyncExternalStore } from "react";
-let ctx, out, buzz;
+let ctx, out, buzz, spare;
 let on = true;
 export const isOn = () => on;
 
+// Creating the audio system can freeze the page for a third of a second. Doing it early, while the cards
+// load, keeps the first click smooth. It stays silent and unused until start().
+export const prepare = () => {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!ctx && !spare && AC) spare = new AC();
+};
 export const start = () => {
   if (ctx) return ctx.resume();
-  const AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC) return undefined;
-  ctx = new AC();
+  prepare();
+  if (!spare) return undefined;
+  ctx = spare;
+  ctx.resume();
   out = ctx.createGain();
   out.gain.value = on ? 0.5 : 0;
   out.connect(ctx.destination);
