@@ -24,7 +24,8 @@ const Panel = ({ onClose }) => {
   const [waiting, setWaiting] = useState(false);
   const listRef = useRef(null);
   const inputRef = useRef(null);
-  useBackToClose(onClose);
+  // On a phone the chat fills the screen; on a laptop it sits in the corner.
+  useBackToClose(onClose, window.matchMedia("(max-width: 639px)").matches);
 
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();

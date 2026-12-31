@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 
 import Mark from "./Mark";
 import { createSynth, tourBlip } from "./synth";
+import { dropTurn, takeTurn } from "./soundTurn";
 import { guide, navLinks, profile, tourSteps } from "../data/content";
 import { isPhone } from "./StoryMode";
 
@@ -94,8 +95,13 @@ const useTour = () => {
     });
     // Content can shift while the scroll runs (sections fading in, images loading): re-aim once it settles.
     const settle = setTimeout(() => scrollToStep(step), 900);
+    // The blip gets the sound to itself for a moment, then gives it back.
+    takeTurn("tour", () => {});
     tourBlip(synthRef.current);
+    const done = setTimeout(() => dropTurn("tour"), 300);
     return () => {
+      clearTimeout(done);
+      dropTurn("tour");
       cancelAnimationFrame(frame);
       clearTimeout(settle);
       node?.classList.remove("tour-spot");

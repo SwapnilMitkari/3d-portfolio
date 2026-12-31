@@ -5,6 +5,7 @@ import useBackToClose from "./useBackToClose";
 import PayRoute from "./PayRoute";
 import BrandLogo from "./BrandLogo";
 import { createSynth, playPayFilmSound, playTileTicks } from "./synth";
+import { askTurn, dropTurn, takeTurn } from "./soundTurn";
 import Reveal from "./Reveal";
 import PhoneStack from "./PhoneStack";
 import { blueprint, blueprintAlways, paymentOverviews, paymentsHero, paymentSystems } from "../data/payments";
@@ -30,17 +31,21 @@ const PayFilm = ({ onSystem, onOverview }) => {
   const [sound, setSound] = useState(false);
   const synthRef = useRef(null);
 
+  const quiet = useCallback(() => synthRef.current?.hush(), []);
+
   // Sound only starts after a tap (browsers require it) and stops when turned off or unmounted.
   const toggleSound = () => {
     if (sound) {
+      dropTurn("payfilm");
+      synthRef.current?.hush();
       synthRef.current?.ctx.close();
       synthRef.current = null;
-      window.speechSynthesis?.cancel();
       setSound(false);
       return;
     }
     synthRef.current = createSynth(0.5);
     setSound(Boolean(synthRef.current));
+    if (synthRef.current) takeTurn("payfilm", quiet);
     if (synthRef.current && phase === "film" && videoRef.current) {
       videoRef.current.currentTime = 0;
       playPayFilmSound(synthRef.current);
@@ -48,8 +53,9 @@ const PayFilm = ({ onSystem, onOverview }) => {
   };
   useEffect(
     () => () => {
+      dropTurn("payfilm");
+      synthRef.current?.hush();
       synthRef.current?.ctx.close();
-      window.speechSynthesis?.cancel();
     },
     [],
   );
@@ -65,7 +71,7 @@ const PayFilm = ({ onSystem, onOverview }) => {
   useEffect(() => {
     const box = boxRef.current;
     if (!box) return;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.25 });
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.4 });
     // Fetch the film only when the reader is getting close, not on first load.
     const soon = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "800px 0px" });
     io.observe(box);
@@ -120,21 +126,21 @@ const PayFilm = ({ onSystem, onOverview }) => {
     }
     if (!active) {
       video?.pause();
-      window.speechSynthesis?.cancel();
+      dropTurn("payfilm");
       return;
     }
     if (phase === "film") {
       if (video) {
         video.currentTime = 0;
         video.play().catch(() => setPhase("grid"));
-        if (synthRef.current) playPayFilmSound(synthRef.current);
+        if (synthRef.current && askTurn("payfilm", quiet)) playPayFilmSound(synthRef.current);
       }
       return;
     }
-    if (synthRef.current) playTileTicks(synthRef.current, paymentSystems.length + paymentOverviews.length);
+    if (synthRef.current && askTurn("payfilm", quiet)) playTileTicks(synthRef.current, paymentSystems.length + paymentOverviews.length);
     const id = setTimeout(() => setPhase("film"), GRID_MS);
     return () => clearTimeout(id);
-  }, [phase, active, still]);
+  }, [phase, active, still, quiet]);
 
   const tiles = [
     ...paymentSystems.map((s) => ({ key: s.id, logo: s.id, name: s.name, flag: flags[s.country], open: () => onSystem(s.id) })),

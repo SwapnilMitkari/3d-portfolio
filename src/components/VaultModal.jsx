@@ -47,7 +47,7 @@ const VaultModal = ({ caseTitle, onClose }) => {
     return () => {
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKey);
-      setTimeout(() => ctx?.close(), 1600);
+      ctx?.close(); // closing the card stops its sound
     };
   }, [onClose]);
 

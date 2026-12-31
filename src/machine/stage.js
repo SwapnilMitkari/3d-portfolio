@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { buildMachine } from "./model.js";
 import * as T from "./textures.js";
 import * as sound from "./sound.js";
+import { askTurn, dropTurn, takeTurn } from "../components/soundTurn.js";
 import { machineParts, receiptRows } from "../data/machine.js";
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -140,6 +141,10 @@ export const createStage = async ({ canvas, wrap, parts: [secA, secB, secC], lab
     window.scrollTo({ top, behavior: still ? "auto" : "smooth" });
   };
 
+  // The machine is only heard while it is the section in the middle of the screen.
+  let here = false;
+  const play = (name, ...rest) => here && askTurn("machine", sound.quiet) && sound.wake() && sound[name](...rest);
+
   /* The payment. `sim` is what the simulator last told us: which stops are lit, and what to say. */
   const S = { hold: 0, holding: false, paid: false, print: 0, printing: false, fall: 0, tap: 0, tapFor: 0, shake: 0, zoom: 0, blueprint: false, sim: null };
   const print = () => {
@@ -147,7 +152,7 @@ export const createStage = async ({ canvas, wrap, parts: [secA, secB, secC], lab
     S.fall = 0;
     S.print = still ? 1 : 0;
     S.printing = !still;
-    if (!still) sound.printing(true);
+    if (!still) play("printing", true);
   };
   const tear = () => {
     if (S.print > 0 && !S.fall) S.fall = 0.001;
@@ -166,9 +171,9 @@ export const createStage = async ({ canvas, wrap, parts: [secA, secB, secC], lab
     const kind = sim?.view?.[0];
     if (!sim?.news || !kind) {
       /* nothing to announce */
-    } else if (kind === "ok") sound.approved();
-    else if (kind === "fail") sound.declined();
-    else if (kind === "wait") sound.tick(0.6);
+    } else if (kind === "ok") play("approved");
+    else if (kind === "fail") play("declined");
+    else if (kind === "wait") play("tick", 0.6);
     if (!sim?.news) return;
     if (kind === "fail") S.shake = 1;
     if (kind === "ok" && !sim.broken) {
@@ -424,7 +429,7 @@ export const createStage = async ({ canvas, wrap, parts: [secA, secB, secC], lab
         if (m.userData.color && !m.userData.led) m.color.copy(m.userData.color).multiplyScalar(tint);
       });
     });
-    if (landed !== lastTicks && dt < 0.2 && time > 1) sound.tick(0.8 + landed * 0.07);
+    if (landed !== lastTicks && dt < 0.2 && time > 1) play("tick", 0.8 + landed * 0.07);
     lastTicks = landed;
     M.keys.forEach(({ g, z: z0, i }) => {
       g.position.z = z0 + Math.sin(clamp(apart) * Math.PI) * (6 + (i % 4) * 4) + (active === 1 ? Math.max(0, Math.sin(time * 3 - i * 0.45)) * 3 : 0);
@@ -537,19 +542,27 @@ export const createStage = async ({ canvas, wrap, parts: [secA, secB, secC], lab
     if (onScreen && !document.hidden) {
       last = performance.now();
       raf = requestAnimationFrame(loop);
-    } else sound.quiet();
+    } else dropTurn("machine");
   };
   const io = new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting;
     wake();
   });
   io.observe(canvas);
+  const middle = new IntersectionObserver(
+    ([entry]) => {
+      here = entry.isIntersecting;
+      if (!here) dropTurn("machine");
+    },
+    { rootMargin: "-50% 0px -50% 0px" }
+  );
+  middle.observe(wrap);
   document.addEventListener("visibilitychange", wake);
   step(0.016);
 
   const api = {
     hold: (on) => {
-      if (on) sound.start();
+      if (on) api.sound.start();
       if (on && (S.sim || S.print)) {
         tear();
         S.sim = null;
@@ -559,15 +572,21 @@ export const createStage = async ({ canvas, wrap, parts: [secA, secB, secC], lab
     },
     show,
     goTo,
-    sound,
+    sound: {
+      start: () => {
+        if (here) takeTurn("machine", sound.quiet);
+        sound.start();
+      },
+    },
     blueprint: (on) => (S.blueprint = M.setBlueprint(on)),
     destroy: () => {
       cancelAnimationFrame(raf);
       io.disconnect();
+      middle.disconnect();
       ro.disconnect();
       document.removeEventListener("visibilitychange", wake);
       window.removeEventListener("pointermove", look);
-      sound.quiet();
+      dropTurn("machine");
       scene.traverse((o) => {
         o.geometry?.dispose();
         [o.material].flat().forEach((m) => m?.dispose());

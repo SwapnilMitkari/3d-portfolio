@@ -6,9 +6,27 @@ export const createSynth = (volume = 0.35) => {
   if (!AudioCtx) return null;
 
   const ctx = new AudioCtx();
-  const master = ctx.createGain();
-  master.gain.value = volume;
-  master.connect(ctx.destination);
+  let master;
+  const plug = () => {
+    master = ctx.createGain();
+    master.gain.value = volume;
+    master.connect(ctx.destination);
+  };
+  plug();
+  const timers = [];
+
+  // Silence, now, including everything already queued up and any spoken line.
+  const hush = () => {
+    if (timers.length) {
+      timers.splice(0).forEach(clearTimeout);
+      window.speechSynthesis?.cancel();
+    }
+    if (ctx.state === "closed") return;
+    const old = master;
+    old.gain.setTargetAtTime(0, ctx.currentTime, 0.015);
+    setTimeout(() => old.disconnect(), 90);
+    plug();
+  };
 
   const tone = (freq, at, dur, { type = "sine", gain = 0.3, slideTo } = {}) => {
     const osc = ctx.createOscillator();
@@ -44,7 +62,7 @@ export const createSynth = (volume = 0.35) => {
     src.stop(at + dur);
   };
 
-  return { ctx, master, tone, whoosh };
+  return { ctx, tone, whoosh, hush, later: (fn, ms) => timers.push(setTimeout(fn, ms)) };
 };
 
 // Vault card: the dial clicks round, the bolt clunks shut, then a cheeky "nope".
@@ -74,6 +92,7 @@ export const tourBlip = (synth) => {
 // Payments opener, timed to the 5-second chai stall film.
 // Pour, tap, time stops, the money whooshes through, the sound box chimes and speaks, pour again.
 export const playPayFilmSound = (synth) => {
+  synth.hush(); // never on top of the last round
   const { ctx, tone, whoosh } = synth;
   const t = ctx.currentTime + 0.02;
   whoosh(t, 1.5, { gain: 0.07, from: 700, to: 1200, type: "bandpass" });
@@ -85,7 +104,7 @@ export const playPayFilmSound = (synth) => {
   tone(1318.5, t + 3.68, 0.45, { type: "triangle", gain: 0.22 });
   whoosh(t + 3.8, 1.2, { gain: 0.06, from: 700, to: 1100, type: "bandpass" });
   if ("speechSynthesis" in window) {
-    setTimeout(() => {
+    synth.later(() => {
       const say = new SpeechSynthesisUtterance("Received ten rupees");
       say.lang = "en-IN";
       say.rate = 1.05;

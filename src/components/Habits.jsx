@@ -3,6 +3,7 @@ import HabitCard from "./HabitCard";
 import Reveal from "./Reveal";
 import canDraw3d from "./canDraw3d";
 import * as sound from "../machine/sound";
+import { askTurn, dropTurn, takeTurn } from "./soundTurn";
 import { habits, habitsQuote } from "../data/content";
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -29,6 +30,9 @@ const plan = (w) => {
   return { side, card, slotW, slotH, step, top, left, pocket, bottom, height: bottom + 14, openX, openY: side ? (bottom - card * RATIO) / 2 : 12 };
 };
 
+// Heard only while the cards have the sound turn: it is dropped when they leave the screen.
+const play = (name, ...rest) => askTurn("cards", sound.quiet) && sound.wake() && sound[name](...rest);
+
 const Habits = () => {
   const [open, setOpen] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -40,7 +44,7 @@ const Habits = () => {
   const canvas = useRef(null);
   const slots = useRef([]);
   // p: 0 in the wallet, 1 in front. yaw: how far it's turned, in degrees, heading for `to`. bob: the little bounce on landing.
-  const live = useRef({ cards: habits.map((_, i) => ({ p: i === 0 ? 1 : 0, yaw: 0, spin: 0, to: 0, tip: 0, bob: 0, hop: 0 })), tilt: [0, 0], aim: [0, 0], frame: 0, drag: null, loud: false, metal: null, dt: 0 });
+  const live = useRef({ cards: habits.map((_, i) => ({ p: i === 0 ? 1 : 0, yaw: 0, spin: 0, to: 0, tip: 0, bob: 0, hop: 0 })), tilt: [0, 0], aim: [0, 0], frame: 0, drag: null, loud: false, seen: false, metal: null, dt: 0 });
   const want = useRef({});
   want.current = { open, flipped, size };
 
@@ -119,13 +123,13 @@ const Habits = () => {
           busy = true;
           if (c.p === 1 && !still) {
             c.hop = 90; // it lands
-            if (L.loud) sound.clink();
+            if (L.loud && L.seen) play("clink");
           }
         }
         if (L.drag?.card !== c) {
           const side = Math.round(c.yaw / 180);
           spring(c, "yaw", "spin", c.to, 62, 10.5);
-          if (L.loud && Math.round(c.yaw / 180) !== side) sound.tick(1.2);
+          if (L.loud && L.seen && Math.round(c.yaw / 180) !== side) play("tick", 1.2);
           if (c.yaw === c.to && Math.abs(c.to) >= 360) c.yaw = c.to = c.to % 360;
           if (c.tip) {
             c.tip = Math.abs(c.tip) < 0.05 ? 0 : c.tip * Math.exp(-dt * 7);
@@ -171,9 +175,19 @@ const Habits = () => {
     const io = new IntersectionObserver(([entry]) => setAuto((on) => (on === null ? null : entry.isIntersecting)), { threshold: 0.45 });
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setAuto(null);
     io.observe(stage.current);
+    const ears = new IntersectionObserver(
+      ([entry]) => {
+        live.current.seen = entry.isIntersecting;
+        if (!entry.isIntersecting) dropTurn("cards");
+      },
+      { threshold: 0.3 }
+    );
+    ears.observe(stage.current);
     return () => {
       ro.disconnect();
       io.disconnect();
+      ears.disconnect();
+      dropTurn("cards");
     };
   }, []);
 
@@ -244,12 +258,13 @@ const Habits = () => {
     setAuto(null);
     clearTimeout(turnLater.current);
     live.current.loud = true;
+    takeTurn("cards", sound.quiet);
     sound.start();
   };
   const choose = (i) => {
     takeOver();
     if (i === open) return setFlipped((f) => !f);
-    sound.slide();
+    play("slide");
     setFlipped(false);
     setOpen(i);
     turnLater.current = setTimeout(() => setFlipped(true), 1700);
@@ -287,7 +302,7 @@ const Habits = () => {
       const side = Math.round(c.yaw / 180);
       c.yaw = from.yaw + dx * perPx;
       c.tip = clamp((from.y - m.clientY) * 0.12, -20, 20);
-      if (Math.round(c.yaw / 180) !== side) sound.tick(1.2);
+      if (Math.round(c.yaw / 180) !== side) play("tick", 1.2);
     };
     const drop = () => {
       window.removeEventListener("pointermove", move);

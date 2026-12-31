@@ -1,7 +1,8 @@
 // Sound is made live in the browser. It only starts after the visitor presses something.
 import { useSyncExternalStore } from "react";
-let ctx, out, buzz, spare;
+let ctx, main, out, buzz, spare;
 let on = true;
+let rest; // the audio system sleeps a moment after it goes quiet
 export const isOn = () => on;
 
 // Creating the audio system can freeze the page for a third of a second. Doing it early, while the cards
@@ -10,15 +11,23 @@ export const prepare = () => {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!ctx && !spare && AC) spare = new AC();
 };
+export const wake = () => {
+  if (!ctx) return false;
+  clearTimeout(rest);
+  if (ctx.state === "suspended") ctx.resume();
+  return true;
+};
 export const start = () => {
-  if (ctx) return ctx.resume();
+  if (ctx) return wake();
   prepare();
   if (!spare) return undefined;
   ctx = spare;
   ctx.resume();
+  main = ctx.createGain();
+  main.gain.value = on ? 0.5 : 0;
+  main.connect(ctx.destination);
   out = ctx.createGain();
-  out.gain.value = on ? 0.5 : 0;
-  out.connect(ctx.destination);
+  out.connect(main);
   return undefined;
 };
 // Two places have a sound button (the card machine and the wallet). They always agree.
@@ -28,7 +37,7 @@ export const useSound = () => useSyncExternalStore(listen, isOn);
 export const setOn = (v) => {
   on = v;
   listeners.forEach((f) => f());
-  if (out) out.gain.setTargetAtTime(v ? 0.5 : 0, ctx.currentTime, 0.02);
+  if (main) main.gain.setTargetAtTime(v ? 0.5 : 0, ctx.currentTime, 0.02);
 };
 
 const tone = (freq, at, len, vol = 0.3, type = "sine") => {
@@ -135,7 +144,15 @@ export const clink = (vol = 1) => {
     o.stop(t + len + 0.02);
   });
 };
+// Silence, now. Sounds already queued go out through `out`, so it is faded, unplugged and replaced.
 export const quiet = () => {
+  if (!ctx) return;
   printing(false);
-  ctx?.suspend();
+  const old = out;
+  old.gain.setTargetAtTime(0, ctx.currentTime, 0.015);
+  setTimeout(() => old.disconnect(), 90);
+  clearTimeout(rest);
+  rest = setTimeout(() => ctx.suspend(), 250);
+  out = ctx.createGain();
+  out.connect(main);
 };
