@@ -4,7 +4,6 @@ import Chapter from "./components/Chapter";
 import CaseFiles from "./components/CaseFiles";
 import Payments from "./components/Payments";
 import BreakPayment from "./components/BreakPayment";
-import Archive from "./components/Archive";
 import Path from "./components/Path";
 import Habits from "./components/Habits";
 import Playground from "./components/Playground";
@@ -30,7 +29,6 @@ const sections = [
   laptop(<CaseFiles />),
   laptop(<Numbers />),
   laptop(<Path />),
-  laptop(<Archive />),
   laptop(<Chapter id="person" n="04" title="How I am as a person" answer="How I work with people and problems, and the numbers each habit moved." />),
   laptop(<Habits />),
   <Recommendations key="people" />,

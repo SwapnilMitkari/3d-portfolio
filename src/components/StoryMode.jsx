@@ -7,6 +7,7 @@ import BrandLogo, { logosFor } from "./BrandLogo";
 import ExperimentScene from "./ExperimentScene";
 import useBackToClose from "./useBackToClose";
 import { track } from "../track";
+import HabitCard from "./HabitCard";
 import { archive, caseFiles, habits, habitsQuote, numbers, path, profile, quotes, snapshot } from "../data/content";
 import { experiments } from "../data/experiments";
 import { paymentOverviews, paymentsHero, paymentSystems } from "../data/payments";
@@ -355,12 +356,10 @@ const chapters = [
       ),
       ...habits.map((h, i) => () => (
         <>
-          <p className="flex items-center gap-3 font-serif text-6xl italic leading-none text-accent">
-            {String(i + 1).padStart(2, "0")}
-            {h.tag && <span className="rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[11px] not-italic uppercase tracking-wide text-accent2">{h.tag}</span>}
-          </p>
+          <span className="hc-story">
+            <HabitCard habit={h} index={i} total={habits.length} />
+          </span>
           <Big>{h.title}</Big>
-          <p className="mt-4 text-lg leading-relaxed text-ink/80">{h.body}</p>
           <div className="mt-6">
             <Stat value={h.metric} label={h.metricLabel} />
           </div>

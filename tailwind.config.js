@@ -3,6 +3,8 @@ export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
+      // The page column. Grows with the screen, so wide monitors aren't mostly margin.
+      maxWidth: { page: "var(--page)" },
       colors: {
         paper: "#F6F5F2",
         surface: "#FFFFFF",

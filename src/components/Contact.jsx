@@ -17,7 +17,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="mx-auto max-w-6xl px-6 py-12 sm:px-10 sm:py-16">
+    <section id="contact" className="mx-auto max-w-page px-6 py-8 sm:px-10 sm:py-10">
       <Reveal className="relative overflow-hidden rounded-[2rem] border border-line bg-surface p-6 text-ink sm:p-10">
         <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full border border-accent/15" aria-hidden="true" />
 

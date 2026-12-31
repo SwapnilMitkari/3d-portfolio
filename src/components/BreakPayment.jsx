@@ -324,7 +324,7 @@ const BreakPayment = () => {
 
       {/* The simulator */}
       <div ref={secA} className="machine-a relative">
-        <div className="machine-panel mx-auto flex max-w-6xl px-6 sm:px-10">
+        <div className="machine-panel mx-auto flex max-w-page px-6 sm:px-10">
           <div data-tour="break" className="machine-copy min-w-0">
             <Reveal>
               <p className="eyebrow max-sm:!hidden">Try it · UPI simulator</p>
@@ -511,7 +511,7 @@ const BreakPayment = () => {
       </div>
 
       <div ref={secC} className="machine-c relative">
-        <div className={`${pin3d} mx-auto flex max-w-6xl items-end px-6 pb-10 sm:items-center sm:px-10 sm:pb-0`}>
+        <div className={`${pin3d} mx-auto flex max-w-page items-end px-6 pb-10 sm:items-center sm:px-10 sm:pb-0`}>
           <div className="machine-end w-full max-sm:pr-12 sm:ml-auto sm:max-w-md">
             <h3 className="text-[2.3rem] font-semibold leading-none tracking-tight sm:text-6xl">
               All six, back in <em className="sm:block font-serif font-normal text-accent">one.</em>

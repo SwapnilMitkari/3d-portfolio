@@ -2,7 +2,7 @@ import Reveal from "./Reveal";
 
 // A chapter divider. Each one answers a recruiter's question in one line.
 const Chapter = ({ id, n, title, answer }) => (
-  <section id={id} aria-label={title} className="mx-auto max-w-6xl scroll-mt-20 px-6 pt-24 sm:px-10">
+  <section id={id} aria-label={title} className="mx-auto max-w-page scroll-mt-20 px-6 pt-12 sm:px-10">
     <Reveal className="chapter relative grid gap-4 pt-6 md:grid-cols-[auto_1fr] md:items-baseline md:gap-10">
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Chapter {n}</p>
       <div>

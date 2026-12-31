@@ -394,7 +394,7 @@ export const tourSteps = [
   { target: "#numbers", title: "At scale", text: "The receipts: ₹197 Cr+ impact, 8 lakh+ customers and a few awards." },
   { target: "#path", title: "The path", text: "From Technology Trainee to AVP at RBL Bank, and now back in the classroom." },
   { target: "#archive", title: "The archive", text: "Fifteen more pieces of work, from Darpan to a grocery startup he co-founded." },
-  { target: "#habits", title: "How he works", text: "Six habits, each with the number it moved." },
+  { target: "#habits", title: "How he works", text: "Six habits, each on its own card. Pick one: its name is on the front, the story on the back." },
   { target: "#people", title: "What people say", text: "Three recommendations, word for word, from a VP at IndusInd Bank, Product at NPCI International and PwC India." },
   { target: "#contact", title: "That's the tour", text: "That's everything. His inbox is open." },
 ];

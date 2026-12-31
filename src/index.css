@@ -14,6 +14,8 @@
 @font-face { font-family: "Instrument Serif"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/serif.woff2") format("woff2"); unicode-range: U+0-FF, U+2010-2060, U+20AC, U+2122, U+2191, U+2193, U+2212; }
 @font-face { font-family: "Instrument Serif"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/serif-extra.woff2") format("woff2"); unicode-range: U+20B9; }
 
+:root { --page: clamp(72rem, 90vw, 90rem); }
+
 /* System fonts stretched to the width of the real ones, so nothing moves when those arrive. */
 @font-face { font-family: "Inter stand-in"; font-weight: 400 500; src: local("Arial"), local("Roboto"); size-adjust: 107%; ascent-override: 90.5%; descent-override: 22.5%; line-gap-override: 0%; }
 @font-face { font-family: "Inter stand-in"; font-weight: 600 700; src: local("Arial Bold"), local("Roboto Bold"); size-adjust: 101.1%; ascent-override: 95.8%; descent-override: 23.9%; line-gap-override: 0%; }
@@ -30,7 +32,7 @@ body {
 
 @layer components {
   .section {
-    @apply mx-auto max-w-6xl px-6 py-14 sm:px-10 sm:py-20;
+    @apply mx-auto max-w-page px-6 py-8 sm:px-10 sm:py-10;
   }
 
   /* Small label above a section title, e.g. "— SELECTED WORK" */
@@ -843,3 +845,12 @@ a.rise.chip { transition: opacity 0.5s ease var(--d, 0ms), transform 0.6s cubic-
 .film-word { display: inline-block; animation: film-word 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) calc(var(--i) * 65ms) both; }
 em.film-word { display: inline; }
 @keyframes film-word { from { opacity: 0; transform: translateY(0.4em); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* The archive logo: the lid lifts and the files rise when you point at it */
+.archive-box .lid, .archive-box .files { transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+.archive-box .lid { transform-origin: 42px 14px; }
+.archive-logo:is(:hover, :focus-visible) .lid { transform: translateY(-5px) rotate(14deg); }
+.archive-logo:is(:hover, :focus-visible) .files { transform: translateY(-9px); }
+.archive-file { animation: archive-file 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) var(--d, 0ms) both; }
+@keyframes archive-file { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .archive-file { animation: none; } .archive-box * { transition: none; } }

@@ -61,7 +61,7 @@ const Teaser = ({ onOpen }) => {
       data-cursor="play"
       data-track="Film opened"
       onClick={onOpen}
-      className="group relative block aspect-video w-full overflow-hidden rounded-2xl bg-paper"
+      className="group relative block aspect-video md:aspect-[5/4] w-full overflow-hidden rounded-2xl bg-paper"
     >
       {still ? (
         <img src={asset(film.poster)} alt="" className="h-full w-full object-cover" />
@@ -110,7 +110,7 @@ const Hero = () => {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto grid max-w-6xl gap-14 px-6 pb-10 pt-16 sm:px-10 md:grid-cols-[1.35fr_1fr] md:items-center md:pt-16">
+      <div className="relative mx-auto grid max-w-page gap-10 px-6 pb-6 pt-12 sm:px-10 md:grid-cols-[1.35fr_1fr] md:items-center xl:grid-cols-[1.2fr_1fr] md:pt-10 lg:gap-14">
         <div>
           <div data-tour="origin" className="flex animate-fade-up flex-wrap items-center gap-x-3 gap-y-1">
             <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-line bg-surface px-2 py-1 font-mono text-[10.5px] min-[380px]:px-2.5 min-[380px]:text-xs">
@@ -142,7 +142,7 @@ const Hero = () => {
             </span>
           </h1>
 
-          <div className="mt-10 flex animate-rise items-start gap-3">
+          <div className="mt-7 flex animate-rise items-start gap-3">
             <span className="mt-1 flex flex-col items-center font-mono text-[10px] text-accent" aria-hidden="true">
               <span className="h-5 w-px bg-accent" />
               6+ yrs
@@ -167,7 +167,7 @@ const Hero = () => {
           {/* Social proof in the first screen: who vouches for me, linking to the full recommendations. */}
           <HeroEndorsement />
 
-          <div className="mt-8 flex animate-fade-up flex-wrap items-center gap-5 [animation-delay:300ms]">
+          <div className="mt-6 flex animate-fade-up flex-wrap items-center gap-5 [animation-delay:300ms]">
             <button type="button" data-cursor="tour" onClick={() => window.dispatchEvent(new Event("tour:start"))} className="btn-dark !bg-accent !px-6 !py-3 hover:!bg-ink">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20">▶</span>
               Take the tour
@@ -203,7 +203,7 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className="relative mx-auto flex max-w-6xl items-center justify-between px-6 pb-8 sm:px-10">
+      <div className="relative mx-auto flex max-w-page items-center justify-between px-6 pb-4 sm:px-10">
         <button type="button" onClick={() => window.dispatchEvent(new Event("chat:open"))} className="flex min-h-[2.75rem] items-center gap-2 text-sm text-muted transition hover:text-ink">
           <span className="h-2 w-2 rounded-full bg-green-500" aria-hidden="true" />
           Questions? <span className="font-medium text-accent2 underline-offset-4 hover:underline">Ask about my work</span>

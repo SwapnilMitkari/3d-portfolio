@@ -4,7 +4,7 @@ import { profile, snapshot } from "../data/content";
 
 // The 30-second read: four answers a recruiter needs, each linking to its chapter.
 const Snapshot = () => (
-  <section id="snapshot" aria-labelledby="snapshot-title" className="mx-auto max-w-6xl scroll-mt-20 px-6 pt-4 sm:px-10">
+  <section id="snapshot" aria-labelledby="snapshot-title" className="mx-auto max-w-page scroll-mt-20 px-6 pt-4 sm:px-10">
     <Reveal className="rounded-[2rem] border border-line bg-surface p-6 sm:p-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>

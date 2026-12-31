@@ -1,0 +1,51 @@
+/* The six habit credit cards, and the wallet they live in */
+.hc { --shine: 50%; display: block; position: relative; width: 35em; height: 22.05em; transform-style: preserve-3d; text-align: left; }
+.hc-face { position: absolute; inset: 0; display: flex; flex-direction: column; border-radius: 1.35em; overflow: hidden; backface-visibility: hidden; color: var(--fg); background: var(--bg); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0.5em 1.4em rgba(17, 17, 17, 0.22); }
+.hc-back { transform: rotateY(180deg); }
+/* Fine rings, and a band of light that follows the pointer */
+.hc-front::before { content: ""; position: absolute; inset: 0; background: repeating-radial-gradient(circle at 88% 118%, transparent 0 1.55em, var(--ring) 1.55em 1.62em); }
+.hc-front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, transparent calc(var(--shine) - 22%), rgba(255, 255, 255, 0.2) var(--shine), transparent calc(var(--shine) + 22%)); }
+.hc-front > * { position: relative; z-index: 1; }
+.hc-name { padding: 0.92em 1.25em 0; font-size: 1.27em; line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
+.hc-row { display: flex; align-items: center; gap: 0.9em; padding: 2.5em 1.6em 0; }
+.hc-chip { width: 3.5em; height: 2.6em; border-radius: 0.45em; background: linear-gradient(135deg, #f7e2a4, #d1a548 50%, #f0d58c); }
+.hc-waves { width: 1.9em; height: 1.9em; opacity: 0.85; }
+.hc-number { padding: 0.42em 0.72em 0; font-family: "JetBrains Mono", monospace; font-size: 2.2em; line-height: 1.2; font-weight: 500; letter-spacing: 0.02em; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.18), 0 -1px 0 rgba(0, 0, 0, 0.35); }
+.hc-foot { margin-top: auto; display: flex; align-items: flex-end; gap: 2.4em; padding: 0 1.6em 1.35em; font-size: 1em; font-weight: 500; }
+.hc-foot > span { display: block; }
+.hc-foot small { display: block; margin-bottom: 0.15em; font-family: "JetBrains Mono", monospace; font-size: 0.7em; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.78; }
+.hc-mark { margin-left: auto; font-size: 2em; line-height: 1; font-weight: 700; }
+.hc-mark i { font-style: normal; color: var(--dot); }
+.hc-stripe { flex: none; height: 3.1em; margin-top: 1.35em; background: #0a0a0b; }
+.hc-body { padding: 1.05em 1.5em 0; font-size: 1.12em; line-height: 1.5; }
+.hc-tag { display: block; margin-bottom: 0.3em; font-family: "JetBrains Mono", monospace; font-size: 0.7em; text-transform: uppercase; letter-spacing: 0.14em; opacity: 0.85; }
+.hc-sign { margin: auto 1.6em 1.4em; display: flex; align-items: center; gap: 1em; padding: 0.55em 1em; border-radius: 0.4em; color: #111; background: repeating-linear-gradient(-45deg, #fbfaf7 0 0.5em, #f1eee7 0.5em 1em); }
+.hc-sign b { flex: none; font-size: 1.75em; letter-spacing: -0.03em; white-space: nowrap; }
+.hc-sign > span { font-size: 0.9em; line-height: 1.35; color: #4c4c53; }
+
+.hc-0 { --bg: linear-gradient(130deg, #2b2b2f, #111 60%); --fg: #f6f5f2; --ring: rgba(255, 255, 255, 0.07); --dot: #ff5a60; }
+.hc-1 { --bg: linear-gradient(130deg, #cf2229, #a3151b 70%); --fg: #fff; --ring: rgba(255, 255, 255, 0.14); --dot: #111; }
+.hc-2 { --bg: linear-gradient(130deg, #fffdf8, #e4dccd 75%); --fg: #1b1917; --ring: rgba(17, 17, 17, 0.08); --dot: #e1262d; }
+.hc-3 { --bg: linear-gradient(130deg, #5b5e66, #363940 70%); --fg: #fff; --ring: rgba(255, 255, 255, 0.1); --dot: #ff8a8e; }
+.hc-4 { --bg: linear-gradient(130deg, #1f6b46, #0f4029 70%); --fg: #fff; --ring: rgba(255, 255, 255, 0.12); --dot: #f3d37a; }
+.hc-5 { --bg: linear-gradient(130deg, #6a1418, #35090c 70%); --fg: #fff; --ring: rgba(255, 255, 255, 0.1); --dot: #ff8a8e; }
+
+.habit-stage { position: relative; }
+.habit-slot { position: absolute; left: 0; top: 0; display: block; border-radius: 1.35em; transform-origin: 0 0; will-change: transform; }
+.habit-slot:focus-visible { outline: 3px solid #e1262d; outline-offset: 4px; }
+.habit-wallet { position: absolute; z-index: 20; display: flex; flex-direction: column; justify-content: space-between; border-radius: 0.9rem 0.9rem 1.8rem 1.8rem; color: #f6f5f2; background: radial-gradient(120% 90% at 30% 0, #35302d, #1b1817 70%); box-shadow: 0 -0.6rem 1.2rem rgba(17, 17, 17, 0.28), 0 1.6rem 2.4rem -1rem rgba(17, 17, 17, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16); }
+.habit-wallet::before { content: ""; position: absolute; inset: 0.6rem; border: 1.5px dashed rgba(225, 90, 94, 0.6); border-radius: 0.55rem 0.55rem 1.35rem 1.35rem; pointer-events: none; }
+.habit-shadow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(17, 17, 17, 0.28), transparent); }
+
+/* In the phone story the card shows its name, then turns over by itself */
+.hc-story { display: block; font-size: calc((min(100vw, 30rem) - 3rem) / 35); perspective: 60em; }
+.hc-story .hc { height: 24em; animation: hc-turn 0.9s cubic-bezier(0.5, 0, 0.2, 1) 1.5s both; }
+.hc-story .hc-name { font-size: 1.75em; }
+.hc-story .hc-row { padding-top: 1.7em; }
+.hc-story .hc-body { font-size: 1.5em; line-height: 1.42; padding-top: 0.75em; }
+.hc-story .hc-stripe { height: 2.4em; margin-top: 1.1em; }
+.hc-story .hc-foot { font-size: 1.2em; }
+.hc-story .hc-sign { display: none; }
+@keyframes hc-turn { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
+
+@media (prefers-reduced-motion: reduce) { .hc-story .hc { animation: none; transform: rotateY(180deg); } }

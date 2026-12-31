@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
+import Archive from "./Archive";
 import Reveal from "./Reveal";
 import { path } from "../data/content";
 
@@ -169,9 +170,12 @@ const Path = () => {
             {step.period}
           </span>
         </div>
-        <p className="mt-3 font-mono text-[11px] text-muted">
-          {active + 1} / {climb.length} · hover or tap any step
-        </p>
+        <div className="mt-4 flex items-center justify-between gap-4">
+          <p className="font-mono text-[11px] text-muted">
+            {active + 1} / {climb.length} · hover or tap any step
+          </p>
+          <Archive />
+        </div>
       </div>
     </section>
   );
