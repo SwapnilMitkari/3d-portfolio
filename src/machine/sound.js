@@ -1,4 +1,5 @@
 // Sound is made live in the browser. It only starts after the visitor presses something.
+import { useSyncExternalStore } from "react";
 let ctx, out, buzz;
 let on = true;
 export const isOn = () => on;
@@ -13,8 +14,13 @@ export const start = () => {
   out.connect(ctx.destination);
   return undefined;
 };
+// Two places have a sound button (the card machine and the wallet). They always agree.
+const listeners = new Set();
+const listen = (f) => (listeners.add(f), () => listeners.delete(f));
+export const useSound = () => useSyncExternalStore(listen, isOn);
 export const setOn = (v) => {
   on = v;
+  listeners.forEach((f) => f());
   if (out) out.gain.setTargetAtTime(v ? 0.5 : 0, ctx.currentTime, 0.02);
 };
 
@@ -90,6 +96,37 @@ export const declined = () => {
   const t = ctx.currentTime + 0.01;
   tone(330, t, 0.16, 0.22, "triangle");
   tone(247, t + 0.2, 0.26, 0.22, "triangle");
+};
+// A card drawn out of leather: a short breath of noise that opens up.
+export const slide = () => {
+  if (!ctx || !on) return;
+  const t = ctx.currentTime;
+  const n = noise(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  f.type = "bandpass";
+  f.Q.value = 0.9;
+  f.frequency.setValueAtTime(700, t);
+  f.frequency.exponentialRampToValueAtTime(3600, t + 0.26);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(0.16, t + 0.09);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+  n.connect(f).connect(g).connect(out);
+  n.start(t, Math.random() * 0.6);
+  n.stop(t + 0.36);
+};
+// A metal card set down: a click, and a short ring.
+export const clink = (vol = 1) => {
+  if (!ctx || !on) return;
+  tick(1.5);
+  const t = ctx.currentTime;
+  [[2140, 0.07, 0.16], [3390, 0.05, 0.11], [5270, 0.03, 0.07]].forEach(([freq, v, len]) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(v * vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0005, t + len);
+    o.connect(g).connect(out);
+    o.start(t);
+    o.stop(t + len + 0.02);
+  });
 };
 export const quiet = () => {
   printing(false);

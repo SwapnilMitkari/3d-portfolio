@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import * as T from "./textures.js";
 
-const round = (w, h, r, cx = 0, cy = 0, P = THREE.Shape) => {
+export const round = (w, h, r, cx = 0, cy = 0, P = THREE.Shape) => {
   const s = new P();
   const x = cx - w / 2, y = cy - h / 2;
   s.moveTo(x + r, y);
@@ -21,7 +21,7 @@ const round = (w, h, r, cx = 0, cy = 0, P = THREE.Shape) => {
 const hole = (w, h, r, cx = 0, cy = 0) => round(w, h, r, cx, cy, THREE.Path);
 
 // A flat outline becomes a solid with a small polished edge: that edge is where the light sits.
-const solid = (shape, z0, z1, bevel = 0.4, seg = 10, pillow = false) => {
+export const solid = (shape, z0, z1, bevel = 0.4, seg = 10, pillow = false) => {
   const g = new THREE.ExtrudeGeometry(shape, {
     depth: z1 - z0 - bevel * 2,
     bevelEnabled: bevel > 0,

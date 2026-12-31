@@ -32,6 +32,13 @@
 
 .habit-stage { position: relative; }
 .habit-slot { position: absolute; left: 0; top: 0; display: block; border-radius: 1.35em; transform-origin: 0 0; will-change: transform; }
+.habit-slot[aria-pressed="true"] { cursor: grab; touch-action: pan-y; user-select: none; }
+.habit-stage.is-held, .habit-stage.is-held * { cursor: grabbing; }
+/* Real metal: the 3D cards are drawn here, and the flat ones become see-through buttons on top of them */
+.habit-canvas { position: absolute; z-index: 10; pointer-events: none; opacity: 0; transition: opacity 0.35s; }
+.habit-stage .hc { transition: opacity 0.35s; }
+.is-metal .habit-canvas { opacity: 1; }
+.is-metal .hc { opacity: 0; }
 .habit-slot:focus-visible { outline: 3px solid #e1262d; outline-offset: 4px; }
 .habit-wallet { position: absolute; z-index: 20; display: flex; flex-direction: column; justify-content: space-between; border-radius: 0.9rem 0.9rem 1.8rem 1.8rem; color: #f6f5f2; background: radial-gradient(120% 90% at 30% 0, #35302d, #1b1817 70%); box-shadow: 0 -0.6rem 1.2rem rgba(17, 17, 17, 0.28), 0 1.6rem 2.4rem -1rem rgba(17, 17, 17, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16); }
 .habit-wallet::before { content: ""; position: absolute; inset: 0.6rem; border: 1.5px dashed rgba(225, 90, 94, 0.6); border-radius: 0.55rem 0.55rem 1.35rem 1.35rem; pointer-events: none; }

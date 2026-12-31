@@ -1,3 +1,5 @@
+import canDraw3d from "./canDraw3d";
+import * as sound from "../machine/sound";
 import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
 import { machineParts } from "../data/machine";
@@ -156,16 +158,6 @@ const Phone = ({ screen, compact = false, onPay }) => {
   );
 };
 
-const canDraw3d = () => {
-  try {
-    const gl = document.createElement("canvas").getContext("webgl2");
-    gl?.getExtension("WEBGL_lose_context")?.loseContext();
-    return Boolean(gl);
-  } catch {
-    return false;
-  }
-};
-
 const STOPS = NODES.map((n) => n.label);
 const pin3d = "sticky top-0 h-[100svh]";
 
@@ -178,7 +170,7 @@ const BreakPayment = () => {
   const [broke, setBroke] = useState(false); // have they tried a failure yet?
   const [three, setThree] = useState("waiting"); // waiting → ready, or off when 3D can't run here
   const [active, setActive] = useState(-1); // the machine part being shown
-  const [soundOn, setSoundOn] = useState(true);
+  const soundOn = sound.useSound();
   const [blueprint, setBlueprint] = useState(false);
   const timers = useRef([]);
   const stage = useRef(null);
@@ -358,8 +350,7 @@ const BreakPayment = () => {
                     type="button"
                     aria-pressed={soundOn}
                     onClick={() => {
-                      stage.current?.sound.setOn(!soundOn);
-                      setSoundOn(!soundOn);
+                      sound.setOn(!soundOn);
                     }}
                     className="ml-auto min-h-[2.75rem] whitespace-nowrap rounded-full px-3 text-[13px] font-medium text-muted hover:text-ink sm:ml-0"
                   >
